@@ -42,3 +42,8 @@ build_saas_dashboard.py
 Thumbs.db
 .vscode/
 .idea/
+
+# credenciales OAuth YouTube (nunca subir)
+client_secret*.json
+token*.json
+*.pickle

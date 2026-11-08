@@ -546,6 +546,110 @@ def get_task_status(task_id: str):
         raise HTTPException(status_code=404, detail="Tarea no encontrada")
     return TASKS_DB[task_id]
 
+# ---------------------------------------------------------------- DIRECTOR
+# Producción completa (largo + 5 Shorts) con pausas de aprobación.
+# La lógica vive en director.py; aquí solo se expone por HTTP.
+import director
+
+class ProduceRequest(BaseModel):
+    tema: str
+    fecha: Optional[str] = None
+
+class ProduceApproveRequest(BaseModel):
+    etapa: str  # "guiones" (PAUSA 1) o "imagenes" (PAUSA 2)
+
+class ProduceRenderRequest(BaseModel):
+    pieza: Optional[str] = None       # None = todas; "largo" o "S1".."S5"
+    placeholders: bool = False        # permitir render sin clips/imágenes (solo pruebas)
+
+def _produccion(slug: str) -> str:
+    """Resuelve el slug SOLO dentro de output/ (sin rutas ni '..')."""
+    if not re.fullmatch(r"[A-Za-z0-9_\-]+", slug or ""):
+        raise HTTPException(status_code=400, detail="Slug de producción inválido")
+    carpeta = os.path.join(director.OUTPUT_DIR, slug)
+    if not os.path.isfile(os.path.join(carpeta, "manifest.json")):
+        raise HTTPException(status_code=404, detail=f"No existe la producción '{slug}'")
+    director.asegurar_dentro_de_output(carpeta)
+    return carpeta
+
+def _director_call(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except director.DirectorError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+@app.get("/api/produce")
+def produce_list():
+    items = []
+    if os.path.isdir(director.OUTPUT_DIR):
+        for nombre in sorted(os.listdir(director.OUTPUT_DIR), reverse=True):
+            mf = os.path.join(director.OUTPUT_DIR, nombre, "manifest.json")
+            if os.path.isfile(mf):
+                m = director.leer_manifest(os.path.dirname(mf))
+                items.append({"slug": nombre, "tema": m.get("tema"),
+                              "etapas": {k: v.get("estado") for k, v in m.get("etapas", {}).items()}})
+    return {"producciones": items}
+
+@app.post("/api/produce")
+def produce_new(req: ProduceRequest):
+    carpeta = _director_call(director.cmd_new, req.tema, req.fecha)
+    return {"slug": os.path.basename(carpeta),
+            "siguiente": "Escribe guion/guion.json y llama a /validate (PAUSA 1)."}
+
+@app.get("/api/produce/{slug}")
+def produce_get(slug: str):
+    carpeta = _produccion(slug)
+    estado = _director_call(director.cmd_status, carpeta)
+    m = director.leer_manifest(carpeta)
+    inv = []
+    try:
+        inv = director.inventario(carpeta, director.leer_guion(carpeta))
+    except director.DirectorError:
+        pass
+    return {"slug": slug, "manifest": m, "estado": estado, "inventario": inv}
+
+@app.post("/api/produce/{slug}/validate")
+def produce_validate(slug: str):
+    carpeta = _produccion(slug)
+    resumen, avisos = _director_call(director.cmd_validate, carpeta)
+    return {"estado": "esperando_aprobacion", "resumen": resumen, "avisos": avisos,
+            "revisar": f"/output/{slug}/guion/GUION.md"}
+
+@app.post("/api/produce/{slug}/prompts")
+def produce_prompts(slug: str):
+    carpeta = _produccion(slug)
+    _director_call(director.cmd_prompts, carpeta)
+    return {"hoja": f"/output/{slug}/flow/HOJA_FLOW.md"}
+
+@app.post("/api/produce/{slug}/approve")
+def produce_approve(slug: str, req: ProduceApproveRequest):
+    carpeta = _produccion(slug)
+    _director_call(director.cmd_approve, carpeta, req.etapa)
+    return {"aprobado": req.etapa}
+
+def _produce_render_task(task_id, carpeta, pieza, placeholders):
+    TASKS_DB[task_id]["status"] = "running"
+    try:
+        render = director.cmd_render(carpeta, pieza, placeholders)
+        TASKS_DB[task_id].update(status="completed", result=render)
+    except director.DirectorError as e:
+        TASKS_DB[task_id].update(status="failed", error=str(e))
+    except Exception as e:  # error inesperado: se informa tal cual
+        TASKS_DB[task_id].update(status="failed", error=f"{type(e).__name__}: {e}")
+
+@app.post("/api/produce/{slug}/render")
+def produce_render(slug: str, req: ProduceRenderRequest, background_tasks: BackgroundTasks):
+    carpeta = _produccion(slug)
+    m = director.leer_manifest(carpeta)
+    if m["etapas"]["guiones"]["estado"] != "aprobado":
+        raise HTTPException(status_code=409, detail="Los guiones no están aprobados (PAUSA 1).")
+    if m["etapas"]["imagenes"]["estado"] != "aprobado" and not req.placeholders:
+        raise HTTPException(status_code=409, detail="Las imágenes clave no están aprobadas (PAUSA 2).")
+    task_id = str(uuid.uuid4())
+    TASKS_DB[task_id] = {"status": "queued", "tipo": "produce_render", "slug": slug, "pieza": req.pieza}
+    background_tasks.add_task(_produce_render_task, task_id, carpeta, req.pieza, req.placeholders)
+    return {"task_id": task_id, "seguimiento": f"/api/task/{task_id}"}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=8585, reload=False)

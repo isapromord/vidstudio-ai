@@ -1,0 +1,13 @@
+{
+  "la_mente_observadora": {
+    "youtube": {"handle": "@lamenteobservadora", "channel_id": "UCXGyhNMxudnwj8-po90wldg", "activo": true},
+    "instagram": {"handle": "lamenteobservadora", "ig_user_id": "", "activo": false},
+    "tiktok": {"handle": "lamenteobservadora", "activo": false}
+  },
+  "alveare": {
+    "youtube": {"handle": "@howard.alveare", "channel_id": "", "activo": false},
+    "instagram": {"handle": "howard.alveare", "ig_user_id": "", "activo": false},
+    "facebook": {"pagina": "howard.alveare", "page_id": "", "activo": false},
+    "tiktok": {"handle": "howard.alveare", "activo": false}
+  }
+}

@@ -7,5 +7,5 @@
 - Publicación: Santo Domingo (UTC-4); largo domingo 19:30, Shorts 19:00 diarios (S1 domingo 18:30; S2-S7 lunes a sábado).
 - Producciones: 2026-11-06_maquiavelo-contra-los-estoicos (programada 8-12 nov 2026; largo -vZT4_x6Ips; playlist PLCX0vE_TfGp0).
 - Producciones: 2026-11-11_como-vencer-a-tu-enemigo-sin-tocarlo (largo 15:39, 62 escenas, 9 leyes + ley final; 7 Shorts S1-S7 aprobados; en Flow).
-- Siguiente tema: "Las 10 estrategias para manipular a una población".
+- Producciones: 2026-11-11_las-10-estrategias-para-manipular-a-una-poblacion (largo 2255 palabras ~15:40, 58 escenas, 10 estrategias; 7 Shorts S1-S7 escritos; pendiente PAUSA 1).
 - Pendiente: borrar video equivocado en Alveare (U462QQg2U9U).

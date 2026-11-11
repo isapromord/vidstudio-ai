@@ -56,6 +56,7 @@ SEG_POR_CLIP_FLOW = 8.0        # duración típica de un clip de Flow
 MAX_RALENTI = 1.5              # máximo estiramiento de un clip (setpts)
 # Duración media de plano (ASL) medida en los referentes del nicho (vidIQ, nov-2026):
 # largos ~5-8 s por plano, Shorts ~1-1.5 s. Usamos 5.5 s y 2.2 s (imagen + Ken Burns).
+N_SHORTS = 7                   # Shorts por producción (1 al día durante una semana)
 ASL = {"16:9": 3.5, "9:16": 2.2}   # ritmo rápido (referente 2.5M vistas: cortes de 2.5-3.5 s)
 ORO_ASS = "&H0058C1E5"         # #E5C158 en formato ASS (&HAABBGGRR)
 # Encuadre de cada imagen extra de una escena, para que cada corte muestre algo distinto.
@@ -69,7 +70,7 @@ ENCUADRES = [
 ]
 MOVIMIENTOS = ["in", "der", "out", "izq"]   # Ken Burns alternado por plano
 
-LARGO_PALABRAS = (1200, 1400)
+LARGO_PALABRAS = (2200, 2800)
 SHORT_PALABRAS = (100, 130)    # ~45-55 s
 
 FORMATOS = {"16:9": (1920, 1080), "9:16": (1080, 1920)}
@@ -211,7 +212,7 @@ def md5(ruta):
 # --------------------------------------------------------------- estructura
 
 def piezas(guion):
-    """Devuelve lista de (pieza_id, formato, datos) — 'largo' primero y luego S1..S5."""
+    """Devuelve lista de (pieza_id, formato, datos) — 'largo' primero y luego S1..S7."""
     out = [("largo", "16:9", guion["largo"])]
     for s in guion.get("shorts", []):
         out.append((s["id"], "9:16", s))
@@ -259,8 +260,8 @@ def validar_guion(guion):
         errores.append("Falta el bloque 'largo'.")
         return errores, avisos
     shorts = guion.get("shorts", [])
-    if len(shorts) != 5:
-        avisos.append(f"Se esperan 5 Shorts; hay {len(shorts)}.")
+    if len(shorts) != N_SHORTS:
+        avisos.append(f"Se esperan {N_SHORTS} Shorts; hay {len(shorts)}.")
 
     ids, visuales = {}, {}
     for pid, fmt, datos in piezas(guion):
@@ -945,7 +946,7 @@ def cmd_render(carpeta, pieza=None, permitir_placeholders=False):
 
     lista = [p for p in piezas(guion) if pieza in (None, p[0])]
     if not lista:
-        raise DirectorError(f"No existe la pieza '{pieza}'. Usa largo o S1..S5.")
+        raise DirectorError(f"No existe la pieza '{pieza}'. Usa largo o S1..S{N_SHORTS}.")
     render = m["etapas"]["render"].get("piezas", {})
     set_etapa(m, "render", "en_curso", piezas=render)
     guardar_manifest(carpeta, m)
@@ -1048,7 +1049,7 @@ def crear_miniatura(fondo, texto, palabra, fmt, salida, marca_nombre, duelo=Fals
     mask = Image.new("L", (w, h), 0)
     md = ImageDraw.Draw(mask)
     if vertical:
-        md.rectangle((0, 0, w, int(h * 0.42)), fill=175)
+        md.rectangle((0, 0, w, int(h * 0.48)), fill=175)
     else:
         md.rectangle((0, int(h * 0.55), w, h), fill=170)
     mask = mask.filter(ImageFilter.GaussianBlur(120 if not vertical else 160))
@@ -1070,7 +1071,7 @@ def crear_miniatura(fondo, texto, palabra, fmt, salida, marca_nombre, duelo=Fals
     f = _fuente(size)
     paso = size * 1.18
     alto = len(lineas) * paso
-    y = 170 if vertical else h - alto - 50
+    y = 290 if vertical else h - alto - 50
     for i, l in enumerate(lineas):
         t = " ".join(l)
         x = (w - f.getlength(t)) / 2
@@ -1249,7 +1250,7 @@ CRITERIOS_TEMA = {
     "demanda": "evidencia real: outliers del nicho y volumen de búsqueda",
     "emocion": "toca miedo, ego, envidia, traición o poder personal",
     "brecha": "poca competencia buena en español para ese ángulo (5 = hueco claro)",
-    "shorts": "da para 5 Shorts distintos, cada uno con su propio gancho",
+    "shorts": "da para 7 Shorts distintos, cada uno con su propio gancho",
     "marca": "encaja con estoicismo / psicología defensiva / límites y el busto romano",
 }
 
@@ -1326,7 +1327,7 @@ def cmd_temas(fecha=None):
         if t.get("por_que"):
             L.append(f"- **Por qué funciona:** {t['por_que']}")
         if t.get("shorts"):
-            L.append("- **5 Shorts posibles:** " + " · ".join(t["shorts"]))
+            L.append("- **Shorts posibles:** " + " · ".join(t["shorts"]))
         for e in t.get("evidencia") or []:
             L.append(f"  - Evidencia: «{e.get('titulo')}» ({e.get('canal', '?')}): {e.get('vistas', '?')} vistas"
                      + (f", x{e['multiplicador']} sobre su media" if e.get("multiplicador") else "")

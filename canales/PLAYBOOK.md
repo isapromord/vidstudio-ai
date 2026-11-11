@@ -8,12 +8,14 @@ Lo aprendido, separado de lo propio de cada canal. Perfil del canal: `canales/<c
 - Respaldo antes de modificar archivos existentes; no borrar fuera de `output/`; errores: texto exacto, sin adivinar.
 
 ## 2. Producción (formato)
-- 1 largo 16:9 (8-10 min, cortes ~5.5 s) + 5 Shorts 9:16 (45-55 s, cortes ~2.2 s). Ninguna escena visual repetida entre piezas.
+- 1 largo 16:9 de 15-20 min (2.200-2.800 palabras, 8-10 leyes de ~2 min; 8-12 min rinde menos en el nicho; cortes ~5.5 s) + 7 Shorts 9:16 (45-55 s, cortes ~2.2 s), 1 Short al día durante la semana. `N_SHORTS` en `director.py` controla la cantidad. Ninguna escena visual repetida entre piezas.
+- Shorts: cada uno de una ley DISTINTA del largo, texto y visuales nuevos (no recortes). 5 escenas: hook, diagnóstico, diagnóstico, contraste ("el débil… / la mente observadora…"), cta "Guarda esto". 100-130 palabras; 105-118 dan ~44-49 s. Visuales en inglés que empiezan por "Vertical frame:". Título termina en `#estoicismo`; 5 tags; hashtags `#shorts` + 2.
+- Frecuencia: los canales del nicho publican de ~1 a ~7 Shorts/día (RSS, nov 2026) y más volumen NO garantiza vistas; el usuario eligió 7 por producción. Medir gratis con los RSS `youtube.com/feeds/videos.xml?channel_id=`.
 - Gancho con AVANCE en el inicio y pago en el cierre. Subtítulos amarillos con borde, títulos de capítulo en caja roja, música oscura sin ritmo, boom de apertura y whoosh por capítulo.
 - Pausas: largo 0.8 s/escena (cola 1.5); Shorts 0.3 s (cola 0.5) para ≤55 s.
 - Audio: loudnorm de una pasada da -15.5/-16 LUFS (aceptado); dos pasadas llegarían a -14.
 - Subtítulos: Whisper omite tildes → `corregir_con_guion`. Cuidado con `sed` sobre regex.
-- Render completo ~25-30 min, en segundo plano. Verificar siempre duración, LUFS, un fotograma de subtítulos y de título.
+- Render completo (largo + 7 Shorts) ~30-40 min, en segundo plano. Verificar siempre duración, LUFS, un fotograma de subtítulos y de título.
 
 ## 3. Miniaturas (patrón top, verificado con vidIQ)
 - Rostros/bustos enormes, duelo rojo/dorado, 2 líneas Impact: la de la palabra clave en caja amarilla (255,225,0) con texto negro; otra blanca con borde negro. Sin nombre de canal. JPG <2 MB.

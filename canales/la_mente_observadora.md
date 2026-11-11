@@ -4,6 +4,8 @@
 - Tono: solemne, frío, analítico; "tú"; español neutro. Voz es-US-AlonsoNeural, rate -7 %, pitch -4 Hz.
 - Visual: busto romano estoico de piedra; paleta #0B0C10, #E5C158, #66FCF1, #EAEAEA (fuente: `brands_db.json`).
 - Referencia principal: video de 2.5M vistas `FrnvSaw9qSY`.
-- Publicación: Santo Domingo (UTC-4); largo domingo 19:30, Shorts 19:00 diarios (S1 domingo 18:30).
+- Publicación: Santo Domingo (UTC-4); largo domingo 19:30, Shorts 19:00 diarios (S1 domingo 18:30; S2-S7 lunes a sábado).
 - Producciones: 2026-11-06_maquiavelo-contra-los-estoicos (programada 8-12 nov 2026; largo -vZT4_x6Ips; playlist PLCX0vE_TfGp0).
+- Producciones: 2026-11-11_como-vencer-a-tu-enemigo-sin-tocarlo (largo 15:39, 62 escenas, 9 leyes + ley final; 7 Shorts S1-S7 aprobados; en Flow).
+- Siguiente tema: "Las 10 estrategias para manipular a una población".
 - Pendiente: borrar video equivocado en Alveare (U462QQg2U9U).

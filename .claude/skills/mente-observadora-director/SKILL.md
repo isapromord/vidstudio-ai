@@ -1,13 +1,13 @@
 ---
 name: mente-observadora-director
-description: Director de producción de VidStudio para La Mente Observadora. Úsalo cuando el usuario pida, dentro del repo vidstudio-ai, una producción completa a partir de un tema ("produce X", "director", "orden de producción", "video largo + 5 shorts"), aprobar una pausa ("apruebo guiones", "apruebo imágenes"), revisar el estado de una producción en output/, o renderizar con director.py. NO es para el flujo de episodios largos de 28-60 min del STUDIO (ese es el skill la-mente-observadora).
+description: Director de producción de VidStudio para La Mente Observadora. Úsalo cuando el usuario pida, dentro del repo vidstudio-ai, una producción completa a partir de un tema ("produce X", "director", "orden de producción", "video largo + 7 shorts"), aprobar una pausa ("apruebo guiones", "apruebo imágenes"), revisar el estado de una producción en output/, o renderizar con director.py. NO es para el flujo de episodios largos de 28-60 min del STUDIO (ese es el skill la-mente-observadora).
 ---
 
 # Director — La Mente Observadora (VidStudio)
 
 > **Estructura del conocimiento:** lo universal (válido para cualquier canal/tema) está en `canales/PLAYBOOK.md`; lo propio de cada canal en `canales/<canal>.md` (plantilla `canales/_plantilla.md`). Este skill = flujo + lo específico de La Mente Observadora. Si se aprende algo nuevo, actualizar el playbook (universal) o el perfil (propio). Para otro canal: crear su perfil y pasar `--canal <ID>` a `publicar.py`.
 
-A partir de un tema, `director.py` produce un **video largo 16:9 de 8-10 min**, **5 Shorts 9:16 de 45-55 s**, las miniaturas y el copy (títulos, descripción, tags, hashtags y capítulos). Todo queda en `output/<fecha>_<slug>/` para revisión. **Nunca se publica** desde aquí.
+A partir de un tema, `director.py` produce un **video largo 16:9 de 15-20 min**, **7 Shorts 9:16 de 45-55 s** (1 al día durante una semana), las miniaturas y el copy (títulos, descripción, tags, hashtags y capítulos). Todo queda en `output/<fecha>_<slug>/` para revisión. **Nunca se publica** desde aquí.
 
 ## Reglas que no se negocian
 
@@ -48,7 +48,7 @@ python director.py prompts <carpeta>               # flow/HOJA_FLOW.md + prompts
 python director.py status <carpeta>                # inventario de lo que falta
 ✋ PAUSA 2: el usuario aprueba las imágenes clave
 python director.py approve <carpeta> imagenes
-python director.py render <carpeta> [--pieza largo|S1..S5]   # en background si es largo
+python director.py render <carpeta> [--pieza largo|S1..S7]   # en background si es largo
 # → render: voz, subtítulos, música, montaje, miniaturas, copy y REVISION.md
 ```
 
@@ -65,7 +65,7 @@ python director.py render <carpeta> [--pieza largo|S1..S5]   # en background si 
 ```json
 {"resumen": "patrones observados",
  "temas": [{"tema": "…", "angulo": "…", "titulo_gancho": "…", "miniatura_texto": "…",
-            "por_que": "…", "shorts": ["5 ganchos"],
+            "por_que": "…", "shorts": ["7 ganchos"],
             "evidencia": [{"titulo": "…", "canal": "…", "vistas": 0, "multiplicador": 0, "url": "…"}],
             "keywords": [{"kw": "…", "volumen": 0, "competencia": 0}], "riesgos": "…",
             "puntuacion": {"curiosidad": 1-5, "demanda": 1-5, "emocion": 1-5,
@@ -93,16 +93,16 @@ Pesos (sobre 100): curiosidad 25, demanda 25, emoción 15, brecha 15, shorts 10,
 }
 ```
 
-**Largo:** 1.200-1.400 palabras en 4 fases:
+**Largo:** 2.200-2.800 palabras (15-20 min; el rango 8-12 min rinde menos en el nicho) en 4 fases:
 
 1. Hook de retención (0:00-1:15).
-2. 5 leyes, de unos 90 s cada una y con un microgancho al final de cada una.
+2. 8-10 leyes, de unos 2 min cada una y con un microgancho al final de cada una.
 3. Cierre estoico.
 4. Llamado a guardar y suscribirse.
 
 Debe tener al menos 3 capítulos, y la primera escena lleva `capitulo`. Una escena dura entre 8 y 25 s de narración, unas 20-60 palabras.
 
-**Shorts:** 5 Shorts de 100-130 palabras cada uno. Cada uno sale de una ley distinta del largo, pero con **texto y escenas nuevas**, no recortadas del largo. La estructura es:
+**Shorts:** 7 Shorts de 100-130 palabras cada uno. Cada uno sale de una ley distinta del largo, pero con **texto y escenas nuevas**, no recortadas del largo. La estructura es:
 
 1. Hook de 3 s.
 2. Diagnóstico.
@@ -116,7 +116,7 @@ Debe tener al menos 3 capítulos, y la primera escena lleva `capitulo`. Una esce
 Cada producción deja estos archivos en su carpeta:
 
 - `largo/largo_16x9.mp4` y `largo/largo_miniatura.jpg`.
-- `shorts/S1_9x16.mp4` a `S5_9x16.mp4`, cada uno con su miniatura.
+- `shorts/S1_9x16.mp4` a `S7_9x16.mp4`, cada uno con su miniatura.
 - `.srt`, `copy/<pieza>.md` y `copy/paquete.json`.
 - `REVISION.md`, la checklist para el usuario.
 - `manifest.json`, con el estado de cada etapa. Es reanudable.
@@ -152,7 +152,7 @@ Ya están en `director.py`; no reinventarlos. Respaldos en `.backup/`.
 - **Acentos en subtítulos:** Whisper omite tildes (TU por TÚ). `corregir_con_guion` toma la grafía del guion en las palabras iguales. Cuidado con `sed` sobre regex: una vez dañó `[^a-z0-9ñ]` y rompió el alineado en `_norm_pal`, `slug` y otra función. Tras editar, probar `corregir_con_guion(["SI TU ERES"],"Si tú eres")`.
 - **AVANCE en el gancho (L01) y su pago en el cierre (L26):** replica la técnica de la referencia. Los guiones se cambian solo con aprobación del usuario.
 - **Verificación obligatoria tras renderizar:** duración de cada pieza (Shorts ≤55 s), LUFS/true peak con `ffmpeg -af loudnorm=print_format=summary`, un fotograma de subtítulos y de título, y recordar al usuario que no se ha escuchado.
-- **Render completo** (largo + 5 Shorts) tarda unos 25-30 min: lanzarlo en segundo plano.
+- **Render completo** (largo + 7 Shorts) tarda unos 30-40 min: lanzarlo en segundo plano.
 
 ### Enlazar Shorts con el largo (obligatorio en cada producción)
 Tras subir todas las piezas: `python publicar.py output/<produccion> --enlazar` (antepone "▶ Análisis completo: <link largo>" a la descripción de cada Short y crea/llena la playlist con largo + Shorts; idempotente, guarda `playlist.json`).

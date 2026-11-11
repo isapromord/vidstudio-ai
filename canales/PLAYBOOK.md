@@ -17,7 +17,22 @@ Lo aprendido, separado de lo propio de cada canal. Perfil del canal: `canales/<c
 - Subtítulos: Whisper omite tildes → `corregir_con_guion`. Cuidado con `sed` sobre regex.
 - Render completo (largo + 7 Shorts) ~30-40 min, en segundo plano. Verificar siempre duración, LUFS, un fotograma de subtítulos y de título.
 
-## 3. Miniaturas (patrón top, verificado con vidIQ)
+## 2b. Cadena de fuentes de investigación (con cambio automático)
+Regla: por cada tarea se prueba la fuente 1; si devuelve `rate_limited`, `access_denied`, 0 créditos, error o resultado vacío, se pasa SIN preguntar a la siguiente y se anota qué fuente dio cada evidencia (`fuentes` en `temas.json`). La evidencia es siempre real, nunca inventada. Si una fuente falla, no reintentar más de una vez.
+
+| Tarea | 1ª | 2ª | 3ª | Último recurso |
+|---|---|---|---|---|
+| Outliers largo/Shorts (qué temas funcionan) | NexLev `faceless_outliers_videos` (`languages:["spanish"]`, `videoType` long/shorts) | vidIQ `outliers` | NexLev `search_viral_videos_small_channels` / `youtube_search` | RSS de canales top + WebSearch |
+| Nichos y canales a copiar | NexLev `search_niche_finder_channels` (+`get_similar_channels`) | vidIQ `similar_channels` / `channel_search` | NexLev `youtube_search type=channel` | WebSearch |
+| Demanda de keyword (volumen/competencia) | vidIQ `keyword_research` | NexLev `search_youtube_suggested_videos` + `googleTrendsKeyword` | Google Trends (web, Chrome) | autocompletado de YouTube |
+| Transcripción/estructura de un top | NexLev `get_video_transcript` | vidIQ `video_transcript` | Whisper local sobre audio descargado (skill `analizar-referencia`) | — |
+| Miniaturas top | NexLev `get_similar_thumbnails` | vidIQ `similar_thumbnails` / `title_thumbnail_wins` | `youtube_search` + ver imagen | — |
+| Analítica del canal propio | NexLev `get_my_*` | YouTube Studio en Chrome | YouTube Data API v3 (`YOUTUBE_API_KEY` del usuario) | RSS propio |
+| Estacionalidad/tendencia | Google Trends (Chrome) | vidIQ `trending_videos` | NexLev `latest_discovered_faceless_niches` | — |
+
+Estado conocido: NexLev conectado (OAuth, cuotas por herramienta y 24 h); vidIQ sin créditos hasta 2026-12-05 (comprobar con `vidiq_balance`, 0 = saltar); el resto, gratis. Cuotas: ~10 consultas NexLev por PAUSA 0 bastan (outliers largo, Shorts, nichos, 2-3 transcripciones, miniaturas).
+
+## 3. Miniaturas (patrón top, verificado con vidIQ/NexLev)
 - Rostros/bustos enormes, duelo rojo/dorado, 2 líneas Impact: la de la palabra clave en caja amarilla (255,225,0) con texto negro; otra blanca con borde negro. Sin nombre de canal. JPG <2 MB.
 - Antes de subir: ver y comparar con las de los canales top; si no está a la par, rehacer. `miniatura.escena` = imagen con rostros claros.
 

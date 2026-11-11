@@ -1238,7 +1238,7 @@ def escribir_revision(carpeta):
 
 # ------------------------------------------------------------- PAUSA 0: temas
 #
-# Claude investiga (vidIQ: outliers, keyword_research, trending) y escribe
+# Claude investiga (cadena de fuentes: canales/PLAYBOOK.md §2b; NexLev -> vidIQ -> ...) y escribe
 # output/_temas/<fecha>/temas.json. Este módulo valida, puntúa, marca temas ya
 # producidos y escribe TEMAS.md para que el usuario elija.
 

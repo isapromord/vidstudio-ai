@@ -29,8 +29,9 @@ A partir de un tema, `director.py` produce un **video largo 16:9 de 8-10 min**, 
 
 ```
 # PAUSA 0 — elegir tema (automático)
-# → investigar con vidIQ (outliers largo + Shorts en español, keyword_research; ~5 créditos c/u)
-#   y escribir output/_temas/<fecha>/temas.json (esquema abajo)
+# → investigar siguiendo la CADENA DE FUENTES de canales/PLAYBOOK.md §2b (NexLev → vidIQ → Trends/Studio/API → RSS/web;
+#   salta sola a la siguiente ante rate_limited/access_denied/0 créditos/vacío; anotar la fuente de cada evidencia)
+#   (outliers largo + Shorts en español, keyword demanda) y escribir output/_temas/<fecha>/temas.json (esquema abajo)
 python director.py temas [--fecha F]               # puntúa, ordena y escribe TEMAS.md
 ✋ PAUSA 0: el usuario elige un número
 python director.py elegir <n> [--fecha F]          # = new + guion/tema.json con el ángulo y los ganchos

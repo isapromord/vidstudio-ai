@@ -20,5 +20,28 @@
     },
     "flow_rules": "ancient Roman stoic stone bust @LaMente, chiaroscuro film noir lighting, volumetric mist, vertical rain streaks, antique gold and cyan rim lights, slow continuous push-in zoom, zero camera shake",
     "created_at": "2026-10-24"
+  },
+  "watchful_stoic_mind": {
+    "id": "watchful_stoic_mind",
+    "name": "Watchful Stoic Mind",
+    "handle": "@watchfulstoicmind",
+    "idioma": "en",
+    "niche": "Stoic psychology, power dynamics and emotional control for an English-speaking (US) audience",
+    "archetype": "The Distant Sage / The Unmoved Observer",
+    "thesis": "Real strength is not arguing or reacting, but observing without reacting, holding unbreakable boundaries and mastering the unwritten laws of power.",
+    "colors": {
+      "primary": "#0B0C10",
+      "gold": "#E5C158",
+      "cyan": "#66FCF1",
+      "white": "#EAEAEA"
+    },
+    "voice": {
+      "name": "en-US-ChristopherNeural",
+      "rate": "-7%",
+      "pitch": "-4Hz",
+      "description": "Deep documentary American male narrator (edge-tts Christopher)"
+    },
+    "flow_rules": "ancient Roman stoic stone bust @WatchfulStoic, chiaroscuro film noir lighting, volumetric mist, vertical rain streaks, antique gold and cyan rim lights, slow continuous push-in zoom, zero camera shake",
+    "created_at": "2026-11-17"
   }
 }

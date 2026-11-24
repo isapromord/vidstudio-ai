@@ -27,3 +27,10 @@ Mismo tema y casi el mismo título: la diferencia es de 13 a 35 veces. El tema p
 ## Cautelas
 - Solo 3 casos. Psych Loop publicó el último y su canal ya tenía hits (mediana 6.3K vs 1.05K / 1.3K), así que parte de la diferencia es el canal, no el video.
 - Prueba barata antes del largo: un Short con el gancho de la ducha en Watchful; mirar la retención a los 3 días.
+
+## Prueba en curso
+- Short S1 "Why The Perfect Sentence Comes 6 Hours Too Late" (Watchful), https://youtu.be/N0zRd6O5Jg0. Programado para 2026-11-25 18:00 UTC.
+- Producción: output/2026-11-24_verbal-intelligence-short-test. Dura 0:47, -14.1 LUFS.
+- Qué se prueba: el gancho del ganador (dato + escena de la ducha) y el bloque de miedo/ansiedad que pedían los comentarios.
+- Lectura el 2026-11-28 (3 días): % que sigue viendo vs swipe, vistas y retención media, comparado con los S1-S7 de Maquiavelo de la misma semana.
+- Decisión: si supera la mediana de esos Shorts, se hace el largo del tema.

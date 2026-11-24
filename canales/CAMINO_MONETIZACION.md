@@ -34,3 +34,10 @@ Patrones: afirmación concreta de estatus/dinero/soledad + etiqueta Machiavelli/
 - Canal 'Dark Psyche Philos' (2.76K subs, NexLev lo marca isAiContent): de sus 23 videos largos de Machiavelli, 1 tiene 433K vistas, 1 tiene 57K, 1 tiene 5.3K y el resto 153-2.7K (mediana ~450). El éxito es un caso entre ~23, no la norma.
 - Gancho del viral de 433K (primeros 75 s): dolor personal en segunda persona ('You were too available'), relaciones/atención, sin citas históricas; promete en 'silence' y 'Machiavelli' al final del gancho.
 - Hipótesis NO probada: que citas históricas exactas diferencien. Se mide con retención y CTR a los 3 días.
+
+## Estudio de pequeños con muchas vistas (NexLev, 2026-11-23, datos reales)
+Canales <10K subs con videos >100K en 90 días (todos marcados IA salvo indicación): MindToAct 1.05M (10K subs, 31 videos), Psychology Decoded 506K, Mind Upgrade 445K (17 videos), Psych Loop 270K/201K/171K (6.9K subs, 21 videos, "hand-drawn animations"), ALEX Decoded 195K (634 subs, 11 videos), Dark Psyche Philos 433K (2.8K subs).
+- Tasa de aciertos por canal (de sus últimos videos): Dark Psyche 1/23 (433K), ALEX Decoded 1/11 (195K; el resto 117-1.4K, otro 15K), Psych Loop 3/21 >100K y 5 más de 24-34K (mediana ~5K), MindToAct 1/31 >1M, 62K y 22K (los 8 más recientes: 235-4K).
+- Patrón común en los hits: título "Psychology of X" (Intelligence, Life, Verbal Intelligence, Not Giving a F*ck) o promesa personal; 15-30 min; subidas casi diarias; marca 'Decoded/Loop/Mind'. Los hits de Machiavelli puro son los menos.
+- Saturación Machiavelli (búsqueda 'Machiavelli rules of power', largos del último mes por vistas): solo 4 de 20 pasan 9K (59K, 44K, 12K, 9.7K); 12 de 20 tienen <1.6K. Copia exacta del patrón 'IGNORE THEM. NEVER REACT. NEVER EXPLAIN. | 7 Rules of Power' = 19 vistas.
+- Hora de salida: sin patrón entre pequeños (02:30 a 18:00 ET).

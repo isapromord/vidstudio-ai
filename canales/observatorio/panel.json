@@ -1,0 +1,75 @@
+{
+  "nota": "Panel FIJO. Cambiar solo con motivo escrito en 'cambios'. Elegidos 2026-11-23 desde NexLev (virales de canales <10K subs en 90 dias) + referencias grandes del nicho.",
+  "canales": [
+    {
+      "id": "UCA9dxPME2zmsv2LhHdmOHNg",
+      "nombre": "Psych Loop",
+      "tipo": "pequeño",
+      "por_que": "3 videos >170K en nov-2026, animación dibujada"
+    },
+    {
+      "id": "UCOpAZi8PX8V5v0vx9_gyoEg",
+      "nombre": "MindToAct",
+      "tipo": "pequeño",
+      "por_que": "1.05M 'Psychology of Intelligence'"
+    },
+    {
+      "id": "UC-JsncTv1hj0iV1-R09zggQ",
+      "nombre": "ALEX Decoded",
+      "tipo": "pequeño",
+      "por_que": "195K con 634 subs y 11 videos"
+    },
+    {
+      "id": "UChMrMzP1iRBBnA5c-SQJDpA",
+      "nombre": "Psychology Decoded",
+      "tipo": "pequeño",
+      "por_que": "506K y 140K"
+    },
+    {
+      "id": "UCUkLkWZW1eq1bQJsJzaAPyA",
+      "nombre": "Mind Upgrade",
+      "tipo": "pequeño",
+      "por_que": "445K Machiavelli sales, 17 videos"
+    },
+    {
+      "id": "UCmZLnuIpTzQHosSDwkOHJGw",
+      "nombre": "Dark Psyche Philos",
+      "tipo": "pequeño",
+      "por_que": "433K Machiavelli, mismo nicho que el nuestro"
+    },
+    {
+      "id": "UCZqZWu3zb3iSHneTrwj68vg",
+      "nombre": "Behavior Decoded with Greene",
+      "tipo": "pequeño",
+      "por_que": "296K Machiavelli/Greene"
+    },
+    {
+      "id": "UCT3aYSVsf3beVD8OFACy3_A",
+      "nombre": "The Machavellian Law",
+      "tipo": "pequeño",
+      "por_que": "44K reciente en Machiavelli"
+    },
+    {
+      "id": "UCSa00XXwEvE8-c8Ifa6EdxA",
+      "nombre": "Dark Philosophy Coded",
+      "tipo": "pequeño",
+      "por_que": "59K reciente, 41 min (1.66K subs: era pequeño, no grande)"
+    },
+    {
+      "id": "UCDYq8s2gxA-TshcZ8SbNj2Q",
+      "nombre": "Dark Psychology Coded",
+      "tipo": "grande",
+      "por_que": "272K subs, mediana 30K, Machiavelli (grande)"
+    },
+    {
+      "id": "UC6shovtsiRBN5gLz6K8Jw5g",
+      "nombre": "Machiavellian Stoic",
+      "tipo": "mediano",
+      "por_que": "48.7K subs, mediana 7.5K, Machiavelli"
+    }
+  ],
+  "cambios": [
+    "2026-11-23: Dark Philosophy Coded reclasificado a pequeño (1.66K subs); añadidos Dark Psychology Coded, Pure Wisdom, Machiavellian Stoic para cubrir grandes",
+    "2026-11-23: quitado Pure Wisdom (2.47K subs, max 496 vistas: no aporta); Machiavellian Stoic = mediano (48.7K)"
+  ]
+}

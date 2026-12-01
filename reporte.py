@@ -56,11 +56,11 @@ def q(an, **kw):
     return [dict(zip(cols, row)) for row in r.get("rows", [])]
 
 
-def reach(perfil):
+def reach(perfil, interactivo=True):
     """Impresiones y CTR por video desde la Reporting API. Devuelve ({video: {...}}, nota)."""
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaIoBaseDownload
-    rp = build("youtubereporting", "v1", credentials=publicar.credenciales(perfil))
+    rp = build("youtubereporting", "v1", credentials=publicar.credenciales(perfil, interactivo))
     jobs = [j for j in rp.jobs().list().execute().get("jobs", []) if j["reportTypeId"] == "channel_reach_basic_a1"]
     if not jobs:
         rp.jobs().create(body={"reportTypeId": "channel_reach_basic_a1", "name": "reach_basic"}).execute()
@@ -98,10 +98,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--perfil")
     ap.add_argument("--dias", type=int, default=28, help="ventana para la tabla por video")
+    ap.add_argument("--no-interactivo", action="store_true",
+                    help="no abre el navegador: si el token falla escribe canales/reportes/ALERTA.json y sale con código 2")
     a = ap.parse_args()
+    alerta = os.path.join("canales", "reportes", "ALERTA.json")
+    try:
+        return generar(a)
+    except publicar.TokenInvalido as e:
+        os.makedirs(os.path.dirname(alerta), exist_ok=True)
+        json.dump({"fecha": dt.datetime.now().isoformat(timespec="minutes"), "tipo": "token", "detalle": str(e)},
+                  open(alerta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("ALERTA:", e)
+        return 2
+
+
+def generar(a):
+    inter = not a.no_interactivo
     slug, nombre = CANALES[a.perfil]
     hoy = dt.date.today()
-    yt, an = publicar.servicio(a.perfil), publicar.analytics(a.perfil)
+    yt, an = publicar.servicio(a.perfil, inter), publicar.analytics(a.perfil, inter)
     ch, vids = videos_del_canal(yt)
     subs = int(ch["statistics"]["subscriberCount"])
     d = lambda n: (hoy - dt.timedelta(days=n)).isoformat()
@@ -132,7 +147,9 @@ def main():
           metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained",
           sort="-views", maxResults=200)}
     try:
-        rch, nota_reach = reach(a.perfil)
+        rch, nota_reach = reach(a.perfil, inter)
+    except publicar.TokenInvalido:
+        raise
     except Exception as e:
         rch, nota_reach = {}, f"Reach no disponible: {str(e)[:120]}"
 
@@ -211,6 +228,9 @@ def main():
                "shorts_90d": shorts90, "semana": s_act, "semana_anterior": s_ant, "videos": filas,
                "trafico_largos": trafico, "nota_reach": nota_reach},
               open(base + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    alerta = os.path.join(out, "ALERTA.json")
+    if os.path.exists(alerta):
+        os.remove(alerta)  # la alerta anterior quedó resuelta
     print(base + ".md")
 
 

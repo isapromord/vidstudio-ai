@@ -158,3 +158,9 @@ Ya están en `director.py`; no reinventarlos. Respaldos en `.backup/`.
 ### Enlazar Shorts con el largo (obligatorio en cada producción)
 Tras subir todas las piezas: `python publicar.py output/<produccion> --enlazar` (antepone "▶ Análisis completo: <link largo>" a la descripción de cada Short y crea/llena la playlist con largo + Shorts; idempotente, guarda `playlist.json`).
 Pasos manuales que debes recordarle al usuario: (1) en Studio, S1 → "Video relacionado" = el largo (solo cuando el largo sea público); (2) comentario fijado en cada Short con el link al largo, y en el largo con la playlist.
+
+## Piloto automático (desde 2026-12-01)
+El ciclo semanal completo (medir → aprender → investigar → guion → imágenes → render → subir) está en `canales/AUTOPILOTO.md`. Lo ejecuta una tarea programada de Claude los lunes, después de que Windows genere el informe (`reporte.py --no-interactivo`, 08:00).
+- Decisiones: aplicar las reglas CONFIRMADAS de `canales/aprendizaje/reglas.md` (generadas por `aprendizaje.py` con las vistas a 7 días) y una sola prueba nueva por producción (`"prueba"` en guion.json).
+- Modo en `canales/autopiloto.json` (`supervisado` = pide "apruebo" del guion).
+- Si hay `canales/reportes/ALERTA.json` (token caducado), se avisa y se para.

@@ -34,3 +34,15 @@ Mismo tema y casi el mismo título: la diferencia es de 13 a 35 veces. El tema p
 - Qué se prueba: el gancho del ganador (dato + escena de la ducha) y el bloque de miedo/ansiedad que pedían los comentarios.
 - Lectura el 2026-11-28 (3 días): % que sigue viendo vs swipe, vistas y retención media, comparado con los S1-S7 de Maquiavelo de la misma semana.
 - Decisión: si supera la mediana de esos Shorts, se hace el largo del tema.
+
+### Lectura 2026-12-01 (API YouTube Data, perfil watchful)
+| Video | Publicado (UTC) | Vistas | Likes |
+|---|---|---|---|
+| TEST verbal intelligence | 11-25 18:00 | 2 | 0 |
+| Maquiavelo S1–S7 | 11-25 a 12-01, 13:00 | 3, 0, 6, 1, 0, 13, 72 (mediana 3) | S6: 1, S7: 2 |
+| Largo 0SSf3JBNays | 11-24 | 14 | 0 |
+Canal: 66 vistas en total, 0 suscriptores.
+- **No se puede decidir.** El test tiene 2 vistas frente a una mediana de 3, una diferencia de 1 vista, que es ruido. Para leer bien el "viewed vs swiped" hacen falta cientos de impresiones.
+- No hay datos de retención ni de CTR: NexLev no los da en el plan FREE (get_my_video_analytics da ACCESS DENIED), y el token no incluye el scope yt-analytics. Las alternativas son YouTube Studio o añadir el scope `yt-analytics.readonly`.
+- Señal a vigilar (HIPÓTESIS): S7, "Marcus Aurelius's Counter-Rule To Stop Seeking Approval", tuvo 72 vistas el mismo día de su publicación, más que todos los demás juntos. Falta ver de dónde vino el tráfico.
+- Regla nueva: el umbral del test pasa a ser ≥100 vistas en el grupo de comparación. Con menos se considera "sin señal" y no se decide.

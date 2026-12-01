@@ -34,12 +34,17 @@ El modo está en `canales/autopiloto.json`: `"supervisado"` pide aprobación del
    - Ejecutar `python director.py validate <carpeta>` y corregir hasta que pase.
 6. **Aprobación (solo en modo `supervisado`).** Enviar la notificación "Guion listo: <tema>. Responde 'apruebo' en esta sesión (o dime qué cambiar)". **Esperar** la respuesta en esta sesión. No seguir sin un "apruebo".
    Después: `python director.py approve <carpeta> guiones` y `python director.py prompts <carpeta>`.
-7. **Imágenes en Flow desde Chrome.**
-   - Seguir el método documentado en la memoria `reference-flow-chrome-metodo`: cola JS, Nano Banana 2 Lite, descargas a `~/Downloads` con prefijo de la producción, y conversión webp a `imagenes/<ID>.png`.
-   - Medir primero un lote de 3. Si una imagen es rechazada, reintentar con el sufijo seguro.
-   - Si fallan 3 seguidas, Flow pide pago o cambió la interfaz: notificar y parar.
-   - Comprobar con `python director.py status <carpeta>` que no falta nada. Después `python director.py approve <carpeta> imagenes`.
-8. **Render.** Ejecutar `python director.py render <carpeta>` en segundo plano (30–40 min). Verificar:
+7. **Visuales SIN Flow (decisión del usuario, 2026-12-01).** Motor **Remotion**: las escenas son animaciones generadas en código. Es el método de las producciones de Watchful (`--engine remotion`, `script_dna.py plan`).
+   - Ejecutar `python script_dna.py plan <carpeta> --hero-budget 8`, que crea `guion/scene_plan.json`. Solo las escenas hero (unas 15: 8 del largo y la 1.ª de cada Short) necesitan imagen; el resto es animación en código.
+   - **Imágenes hero:** se toman de nuestra biblioteca propia (`output/*/imagenes/*.png`, unas 1,750 imágenes de bustos y escenas del canal).
+     - Elegirlas **mirándolas** y según el `visual` de cada escena.
+     - No repetir una imagen dentro de la misma producción.
+     - Copiarlas a `imagenes/<ID>.png`. Las del largo en 16:9 y las de los Shorts en 9:16; recortar o reencuadrar con ffmpeg si hace falta.
+   - **No usar Flow.**
+   - Revisar `scene_plan.json` para que ningún texto por defecto de las plantillas quede fuera de tema o en inglés. Rellenar `headline`, `quote` {text, author, era} y `comparison` en español, porque la plantilla trae "MARCUS AURELIUS / MEDITATIONS" y "MANUFACTURED URGENCY". Los titulares deben ser cortos para que no se corten.
+   - **Probar primero 1 Short** con `python director.py render <carpeta> --pieza S1 --engine remotion` y revisar sus fotogramas antes de renderizar el resto.
+   - Ejecutar `python director.py approve <carpeta> imagenes`.
+8. **Render.** Ejecutar `python director.py render <carpeta> --engine remotion` en segundo plano (30–40 min). Verificar:
    - duración (Shorts ≤55 s);
    - LUFS y true peak;
    - un fotograma de subtítulos de cada pieza;

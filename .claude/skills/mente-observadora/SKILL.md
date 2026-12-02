@@ -25,6 +25,11 @@ Modo en `canales/autopiloto.json`: `supervisado` = **una sola pausa, el guion**;
 
 **1. Datos.** `python aprendizaje.py actualizar --no-interactivo`. Leer `canales/aprendizaje/reglas.md` y el informe de hoy y el anterior.
 Anotar qué funcionó en la producción previa (vistas a 7 días contra la mediana). → `references/datos.md`
+**Miniaturas:**
+- La API no da el resultado de la A/B. Hay que leerlo en Studio con Chrome: largo anterior → A/B Testing → la ganadora y su % de watch time.
+- Guardarlo en `output/<prod>/ab_resultado.json` y anotar la idea y el estilo ganadores (lateral / franja + ilustración) en `canales/aprendizaje/reglas.md`.
+- Con 3 resultados en la misma dirección, la regla pasa a CONFIRMADA y se actualiza `references/estilo.md`.
+- Revisar también las top nuevas del panel fijo (snapshot del Observatorio de hoy) por si apareció otro patrón.
 
 **2. Tema.** Skill `observatorio` (`python observatorio.py actualizar`, panel `canales/observatorio/panel_es.json`).
 Si NexLev o vidIQ fallan, cadena de fuentes de `canales/PLAYBOOK.md` §2b.

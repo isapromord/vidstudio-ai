@@ -47,7 +47,7 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 BRANDS_DB = os.path.join(BASE_DIR, "brands_db.json")
 
-BRAND_ID = "la_mente_observadora"
+BRAND_ID = os.environ.get("VIDSTUDIO_MARCA", "la_mente_observadora")  # --marca o variable; render usa la marca del manifest
 FPS = 30
 PAUSA_ENTRE_ESCENAS = 0.8      # s de silencio entre escenas (ficha técnica)
 COLA_FINAL = 1.5               # s de silencio al final de cada pieza
@@ -123,6 +123,13 @@ def resolver_carpeta(carpeta):
     candidatos = [carpeta, os.path.join(OUTPUT_DIR, carpeta), os.path.join(BASE_DIR, carpeta)]
     for c in candidatos:
         if os.path.isfile(os.path.join(c, "manifest.json")):
+            global BRAND_ID
+            try:
+                mid = json.load(open(os.path.join(c, "manifest.json"), encoding="utf-8")).get("marca")
+                if mid:
+                    BRAND_ID = mid  # cada producción se renderiza con su propia marca/voz/idioma
+            except (OSError, ValueError):
+                pass
             return os.path.abspath(c)
     raise DirectorError(f"No encuentro manifest.json en '{carpeta}' (ni dentro de output/).")
 
@@ -783,7 +790,7 @@ def subtitulos(carpeta, voz, fmt, trabajo, datos=None, tiempos=None):
     ass = os.path.join(trabajo, "subs.ass")
     srt = os.path.join(trabajo, "subs.srt")
     try:
-        engine.generate_subtitles_whisper(voz, ass, srt, language="es")
+        engine.generate_subtitles_whisper(voz, ass, srt, language=cargar_marca().get("idioma", "es"))
     except Exception as ex:
         raise DirectorError(f"faster-whisper falló al generar subtítulos: {type(ex).__name__}: {ex}")
     with open(ass, "r", encoding="utf-8") as f:
@@ -872,6 +879,12 @@ def render_pieza(carpeta, pid, fmt, datos, marca, permitir_placeholders, offset_
         out = os.path.join(trabajo, f"seg_{e['id']}.mp4")
         clips = buscar_clips(carpeta, e["id"])
         imgs = buscar_imagenes(carpeta, e["id"])
+        if i == 0 and fmt == "9:16":
+            # Opción B automática: la miniatura vertical con gancho y caja de contraste se inserta
+            # como primer plano del Short (fotograma 0) para que YouTube la tome como portada por defecto.
+            mini_portada = os.path.join(destino, f"{pid}_miniatura.jpg")
+            if os.path.isfile(mini_portada):
+                imgs = [mini_portada] + [im for im in imgs if os.path.abspath(im) != os.path.abspath(mini_portada)]
         if clips or imgs:
             # En Shorts el primer fotograma ya muestra imagen (sin fundido desde negro): retiene el swipe.
             info = segmento_escena(carpeta, fmt, clips, imgs, tm["duracion"], w, h, out, trabajo, e["id"],
@@ -923,9 +936,11 @@ def render_pieza(carpeta, pid, fmt, datos, marca, permitir_placeholders, offset_
             "ts": ahora()}
 
 
-def comprobar_clips_unicos(carpeta, guion):
+def comprobar_clips_unicos(carpeta, guion, pieza=None):
     vistos = {}
     for i in inventario(carpeta, guion):
+        if pieza and i["pieza"] != pieza:
+            continue
         for c in i["clips"] + list(i.get("imagenes") or ([i["imagen"]] if i["imagen"] else [])):
             h = md5(c)
             if h in vistos and vistos[h][0] != i["id"]:
@@ -934,15 +949,148 @@ def comprobar_clips_unicos(carpeta, guion):
             vistos[h] = (i["id"], os.path.basename(c))
 
 
-def cmd_render(carpeta, pieza=None, permitir_placeholders=False):
+def verify_render_qa(carpeta, pid, final_mp4, fmt):
+    """QA automático post-render: duración, LUFS y 4 fotogramas de control."""
+    import whisper_remotion_bridge as wrb
+    trabajo = os.path.join(carpeta, "trabajo", pid)
+    qa_dir = os.path.join(trabajo, "qa_frames")
+    os.makedirs(qa_dir, exist_ok=True)
+    dur = duracion(final_mp4)
+    lufs = wrb.measure_lufs(final_mp4)
+    stamps = [max(0.5, dur * f) for f in (0.08, 0.35, 0.65, 0.88)]
+    frames = []
+    for idx, ts in enumerate(stamps, 1):
+        out_png = os.path.join(qa_dir, f"qa_{idx}.png")
+        ffmpeg(carpeta, f"qa frame {pid} #{idx}", ["-ss", f"{ts:.2f}", "-i", final_mp4, "-frames:v", "1", out_png])
+        frames.append(os.path.relpath(out_png, carpeta).replace(os.sep, "/"))
+    warnings = []
+    if fmt == "9:16" and dur > 56.0:
+        warnings.append(f"Short dura {dur:.1f}s (>56s)")
+    if fmt == "16:9" and dur < 30.0:
+        warnings.append(f"Largo demasiado corto ({dur:.1f}s)")
+    lufs_i = float(lufs["input_i"])
+    if not (-15.5 <= lufs_i <= -12.5):
+        warnings.append(f"LUFS fuera de rango óptimo (-14±1.5): {lufs_i:.2f}")
+    return {"duracion": round(dur, 2), "lufs": lufs_i, "true_peak": float(lufs["input_tp"]), "frames": frames, "warnings": warnings}
+
+
+def render_pieza_remotion(carpeta, pid, fmt, datos, marca):
+    """Renderiza una pieza (16:9 o 9:16) usando el motor híbrido Remotion v2."""
+    import script_dna
+    import whisper_remotion_bridge as wrb
+
+    plan_path = os.path.join(carpeta, "guion", "scene_plan.json")
+    if not os.path.isfile(plan_path):
+        script_dna.plan_production(carpeta)
+    with open(plan_path, encoding="utf-8") as f:
+        scene_plan = json.load(f)
+
+    destino = os.path.join(carpeta, "largo" if pid == "largo" else "shorts")
+    trabajo = os.path.join(carpeta, "trabajo", pid)
+    if os.path.isdir(trabajo):
+        shutil.rmtree(asegurar_dentro_de_output(trabajo))
+    os.makedirs(trabajo, exist_ok=True)
+    os.makedirs(destino, exist_ok=True)
+
+    escenas_plan = scene_plan.get("piezas", {}).get(pid, {}).get("escenas", [])
+    mini_portada = os.path.join(destino, f"{pid}_miniatura.jpg") if fmt == "9:16" else None
+
+    bundle = wrb.prepare_remotion_bundle(
+        production_id=os.path.basename(carpeta),
+        piece_id=pid,
+        fmt=fmt,
+        marca=marca,
+        escenas_guion=datos["escenas"],
+        escenas_plan=escenas_plan,
+        work_dir=trabajo,
+        base_prod_dir=carpeta,
+        short_cover_abs=mini_portada if (mini_portada and os.path.isfile(mini_portada)) else None,
+    )
+
+    comp_id = "StoicLong16x9" if fmt == "16:9" else "StoicShort9x16"
+    nombre = "largo_16x9.mp4" if pid == "largo" else f"{pid}_9x16.mp4"
+    final = os.path.join(destino, nombre)
+    remotion_dir = os.path.join(BASE_DIR, "remotion-engine")
+    npx_bin = "npx.cmd" if os.name == "nt" else "npx"
+    cmd = [
+        npx_bin, "remotion", "render", comp_id, final,
+        "--props=./public/active_render/remotion_props.json",
+    ]
+    _log(carpeta, f"remotion render {pid}: {' '.join(cmd)}")
+    res = subprocess.run(cmd, cwd=remotion_dir, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if res.returncode != 0:
+        raise DirectorError(f"Remotion falló en '{pid}' ({res.returncode}):\n{(res.stderr or res.stdout)[-1500:]}")
+
+    qa = verify_render_qa(carpeta, pid, final, fmt)
+    detalle = {t["id"]: {"fuente": "remotion_hybrid", **t} for t in bundle["timings"]}
+    return {
+        "archivo": os.path.relpath(final, carpeta).replace(os.sep, "/"),
+        "duracion": qa["duracion"],
+        "formato": fmt,
+        "engine": "remotion",
+        "lufs": qa["lufs"],
+        "true_peak": qa["true_peak"],
+        "qa_frames": qa["frames"],
+        "qa_warnings": qa["warnings"],
+        "escenas": detalle,
+        "placeholders": [],
+        "bucles": [],
+        "ts": ahora(),
+    }
+
+
+def cmd_package(carpeta):
+    """Módulo 4 — PAUSA ÚNICA (2 min): genera scene_plan.json, miniaturas v2 y PAUSA_UNICA.md."""
+    import script_dna
+    plan_path = os.path.join(carpeta, "guion", "scene_plan.json")
+    if not os.path.isfile(plan_path):
+        script_dna.plan_production(carpeta)
+    with open(plan_path, encoding="utf-8") as f:
+        plan = json.load(f)
+    guion = leer_guion(carpeta)
+    thumbs = cmd_thumbs(carpeta)
+    largo = guion["largo"]
+    hook_txt = " ".join(e.get("narracion", "") for e in largo["escenas"][:2])[:420]
+    md = [
+        f"# ✋ PAUSA ÚNICA DE APROBACIÓN (2 min) — {guion['tema']}",
+        "",
+        "Aprueba estos 3 puntos y el sistema renderiza y programa todo en automático:",
+        "",
+        "## 1. Títulos candidatos (elige o confirma el principal)",
+        f"- **Principal:** `{largo['titulo']}`",
+    ] + [f"- Alternativa: {t}" for t in largo.get("titulo_opciones", [])[:4]] + [
+        "",
+        "## 2. Gancho 0–30 segundos",
+        f"> {hook_txt}...",
+        "",
+        "## 3. Miniaturas v2 y presupuesto de Imágenes Hero",
+        f"- **Imágenes Hero requeridas:** `{len(plan.get('hero_scenes', []))}` (en vez de ~434): `{', '.join(plan.get('hero_scenes', []))}`",
+        f"- **Hoja de prompts Hero:** `flow/HOJA_HERO_V2.md`",
+    ] + [f"- `{pid}`: `{info['archivo']}`" for pid, info in thumbs.items()] + [
+        "",
+        "---",
+        "Cuando estés listo: `python director.py render <carpeta> --engine remotion`",
+    ]
+    out_md = os.path.join(carpeta, "PAUSA_UNICA.md")
+    with open(out_md, "w", encoding="utf-8") as f:
+        f.write("\n".join(md))
+    return out_md
+
+
+def cmd_render(carpeta, pieza=None, permitir_placeholders=False, engine_mode="auto"):
     m = leer_manifest(carpeta)
     if m["etapas"]["guiones"]["estado"] != "aprobado":
         raise DirectorError("Los guiones no están aprobados (PAUSA 1).")
-    if m["etapas"]["imagenes"]["estado"] != "aprobado" and not permitir_placeholders:
+    use_remotion = (
+        engine_mode == "remotion"
+        or (engine_mode == "auto" and os.path.isfile(os.path.join(carpeta, "guion", "scene_plan.json")))
+    )
+    if not use_remotion and m["etapas"]["imagenes"]["estado"] != "aprobado" and not permitir_placeholders:
         raise DirectorError("Las imágenes clave no están aprobadas (PAUSA 2).")
     guion = leer_guion(carpeta)
     marca = cargar_marca()
-    comprobar_clips_unicos(carpeta, guion)
+    if not use_remotion:
+        comprobar_clips_unicos(carpeta, guion, pieza=pieza)
 
     lista = [p for p in piezas(guion) if pieza in (None, p[0])]
     if not lista:
@@ -951,9 +1099,12 @@ def cmd_render(carpeta, pieza=None, permitir_placeholders=False):
     set_etapa(m, "render", "en_curso", piezas=render)
     guardar_manifest(carpeta, m)
     for n, (pid, fmt, datos) in enumerate(lista):
-        print(f"→ Renderizando {pid} ({fmt})...", flush=True)
+        print(f"→ Renderizando {pid} ({fmt}) [engine={'remotion' if use_remotion else 'ffmpeg'}]...", flush=True)
         try:
-            render[pid] = render_pieza(carpeta, pid, fmt, datos, marca, permitir_placeholders, offset_base=n * 2.3)
+            if use_remotion:
+                render[pid] = render_pieza_remotion(carpeta, pid, fmt, datos, marca)
+            else:
+                render[pid] = render_pieza(carpeta, pid, fmt, datos, marca, permitir_placeholders, offset_base=n * 2.3)
         except DirectorError:
             m = leer_manifest(carpeta)
             set_etapa(m, "render", "error", piezas=render, pieza_fallida=pid)
@@ -961,7 +1112,7 @@ def cmd_render(carpeta, pieza=None, permitir_placeholders=False):
             raise
         m = leer_manifest(carpeta)
         set_etapa(m, "render", "en_curso", piezas=render)
-        evento(m, f"Render listo: {pid}")
+        evento(m, f"Render listo: {pid} ({'remotion' if use_remotion else 'ffmpeg'})")
         guardar_manifest(carpeta, m)
 
     m = leer_manifest(carpeta)
@@ -1014,76 +1165,252 @@ def _dos_lineas(palabras, clave):
     return mejor[1]
 
 
+def crear_miniatura_lateral(fondo, lineas, salida, clave=-1, zoom=1.4, fx=0.5, fy=0.2, figura_izq=True):
+    """16:9 con el patrón de las miniaturas top del nicho (estudio 2026-12-02: FrnvSaw9qSY 2.5M, yByI5qv30Sw 1.1M,
+    vvh6RV-1wf0 1M, TJ8XmXuHL04 470K, dcRKRP7jKC0 284K): fondo negro, figura grande a un lado con luz dramática
+    que se funde en negro, y al otro lado 2-4 líneas ENORMES con una promesa/emoción hacia "tú"
+    ("HAZ QUE TU AUSENCIA DUELA", "SÉ FRÍO CON QUIEN TE DESPRECIA"). La línea `clave` va en amarillo; el resto blanco.
+    Nunca repetir el título; nunca franja arriba. (fx, fy) = posición del rostro en la imagen, 0-1."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+    W, H = 1920, 1080
+    PW = 1020                                   # ancho del panel de la figura
+    img = Image.new("RGB", (W, H), (6, 6, 8))
+    im = Image.open(fondo).convert("RGB")
+    esc = max(PW * zoom / im.width, H / im.height)
+    im = im.resize((math.ceil(im.width * esc), math.ceil(im.height * esc)), Image.LANCZOS)
+    x0 = int(min(max(im.width * fx - PW / 2, 0), im.width - PW))
+    y0 = int(min(max(im.height * fy - H * 0.40, 0), im.height - H))
+    fig = im.crop((x0, y0, x0 + PW, y0 + H))
+    fig = ImageEnhance.Contrast(ImageEnhance.Brightness(fig).enhance(1.18)).enhance(1.32)
+    fig = ImageEnhance.Color(fig).enhance(1.15)
+    fig = fig.filter(ImageFilter.UnsharpMask(radius=3, percent=90, threshold=2))
+    # se funde en negro hacia el lado del texto
+    mask = Image.new("L", (PW, H), 255)
+    md = ImageDraw.Draw(mask)
+    ini = int(PW * 0.62)
+    for x in range(ini, PW):
+        v = int(255 * (1 - (x - ini) / (PW - ini)) ** 1.6)
+        md.line([(x if figura_izq else PW - 1 - x, 0), (x if figura_izq else PW - 1 - x, H)], fill=v)
+    px = 0 if figura_izq else W - PW
+    img.paste(fig, (px, 0), mask)
+    # texto: cada línea al mayor tamaño que quepa; la clave un poco más grande
+    tx0, tx1 = (900, W - 60) if figura_izq else (60, W - 900)
+    ancho = tx1 - tx0
+    draw = ImageDraw.Draw(img)
+    lineas = [l.upper() for l in lineas]
+    fuentes = []
+    for i, l in enumerate(lineas):
+        tope = 300 if i == (clave % len(lineas)) else 210
+        s = tope
+        while s > 60 and _fuente(s).getlength(l) > ancho:
+            s -= 4
+        fuentes.append(_fuente(s))
+    alto = [f.getbbox(l)[3] - f.getbbox(l)[1] for f, l in zip(fuentes, lineas)]
+    gap = 26
+    y = (H - (sum(alto) + gap * (len(lineas) - 1))) / 2
+    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sombra)
+    pos = []
+    for i, (f, l, a) in enumerate(zip(fuentes, lineas, alto)):
+        lw = f.getlength(l)
+        x = tx0 + (ancho - lw) / 2
+        yy = y - f.getbbox(l)[1]
+        pos.append((x, yy, f, l, i))
+        sd.text((x + 8, yy + 10), l, font=f, fill=(0, 0, 0, 220))
+        y += a + gap
+    img = Image.alpha_composite(img.convert("RGBA"), sombra.filter(ImageFilter.GaussianBlur(10))).convert("RGB")
+    draw = ImageDraw.Draw(img)
+    for x, yy, f, l, i in pos:
+        color = (255, 226, 0) if i == (clave % len(lineas)) else (255, 255, 255)
+        draw.text((x, yy), l, font=f, fill=color, stroke_width=7, stroke_fill=(0, 0, 0))
+    img.save(salida, "JPEG", quality=92)
+    return salida
+
+
+def crear_portada_short(fondo, lineas, salida, clave=-1, zoom=1.0, fx=0.5, fy=0.3):
+    """9:16 (portada de Short). Las portadas top del nicho (TfqzUNxWt0I 18M, jI8tmsamDqI 67K, OsQWEola0r0 52K;
+    estudio 2026-12-02) son una CARA o figura grande que llena la pantalla, con texto en el centro. Aquí: rostro
+    arriba ocupando ~60 % del alto, degradado negro abajo y 2 líneas ENORMES en y≈980-1400 (zona segura:
+    libre arriba y<200, abajo y>1440 y la columna de botones x>900). Nunca objetos sin rostro."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+    W, H = 1080, 1920
+    im = Image.open(fondo).convert("RGB")
+    esc = max(W * zoom / im.width, H / im.height)
+    im = im.resize((math.ceil(im.width * esc), math.ceil(im.height * esc)), Image.LANCZOS)
+    x0 = int(min(max(im.width * fx - W / 2, 0), im.width - W))
+    y0 = int(max(im.height * fy - H * 0.30, 0))  # sin tope abajo: si el rostro está bajo, el hueco queda negro bajo el degradado
+    img = im.crop((x0, y0, x0 + W, y0 + H))
+    img = ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(1.15)).enhance(1.3)
+    img = ImageEnhance.Color(img).enhance(1.15).filter(ImageFilter.UnsharpMask(radius=3, percent=80, threshold=2))
+    sombra = Image.new("L", (W, H), 0)
+    sd = ImageDraw.Draw(sombra)
+    for y in range(int(H * 0.45), H):
+        sd.line([(0, y), (W, y)], fill=int(235 * min(1, (y - H * 0.45) / (H * 0.25))))
+    img = Image.composite(Image.new("RGB", (W, H), (5, 5, 7)), img, sombra)
+    lineas = [l.upper() for l in lineas]
+    k = clave % len(lineas)
+    ancho = 880  # x 100-980: deja libre la columna de botones al reproducirse
+    fuentes = []
+    for i, l in enumerate(lineas):
+        s = 230 if i == k else 170
+        while s > 60 and _fuente(s).getlength(l) > ancho:
+            s -= 4
+        fuentes.append(_fuente(s))
+    alto = [f.getbbox(l)[3] - f.getbbox(l)[1] for f, l in zip(fuentes, lineas)]
+    y = 1190 - (sum(alto) + 24 * (len(lineas) - 1)) / 2
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(capa)
+    pos = []
+    for i, (f, l, a) in enumerate(zip(fuentes, lineas, alto)):
+        x = 100 + (ancho - f.getlength(l)) / 2
+        yy = y - f.getbbox(l)[1]
+        pos.append((x, yy, f, l, i))
+        cd.text((x + 7, yy + 9), l, font=f, fill=(0, 0, 0, 230))
+        y += a + 24
+    img = Image.alpha_composite(img.convert("RGBA"), capa.filter(ImageFilter.GaussianBlur(9))).convert("RGB")
+    d = ImageDraw.Draw(img)
+    for x, yy, f, l, i in pos:
+        d.text((x, yy), l, font=f, fill=(255, 226, 0) if i == k else (255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0))
+    img.save(salida, "JPEG", quality=92)
+    return salida
+
+
 def crear_miniatura(fondo, texto, palabra, fmt, salida, marca_nombre, duelo=False):
-    """Estilo canales top (verificado con vidIQ): rostro/s enormes, colores saturados, 2 líneas de gancho
-    con CAJA AMARILLA en la línea de la palabra clave, SIN nombre de canal.
-    duelo=True: imagen con dos rostros enfrentados -> izquierda roja, derecha dorada."""
+    """Estilo editorial de canales millonarios (2M-14M vistas, verificado YouTube API):
+    - CERO caja rectangular amarilla plana.
+    - 16:9: banda negra editorial arriba (~22%) con tipografía gigante limpia (palabra clave en rojo/oro + resto blanco)
+      y el 78% inferior 100% libre con rostros bien iluminados (duelo rojo/dorado con fusión suave sin corte recto).
+    - 9:16: franja negra ahumada suave (estilo AureliusPulse 1.9M) en zona segura y>=480 con texto limpio blanco + oro/rojo."""
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
     w, h = FORMATOS[fmt]
     vertical = fmt == "9:16"
-    if fondo and os.path.isfile(fondo):
-        img = Image.open(fondo).convert("RGB")
-        escala = max(w / img.width, h / img.height)
-        img = img.resize((math.ceil(img.width * escala), math.ceil(img.height * escala)), Image.LANCZOS)
-        x0, y0 = (img.width - w) // 2, (img.height - h) // 2
-        img = img.crop((x0, y0, x0 + w, y0 + h))
-    else:
-        img = Image.new("RGB", (w, h), (11, 12, 16))
 
-    def tinte(parte, color, k):
-        parte = ImageEnhance.Contrast(ImageEnhance.Brightness(parte).enhance(1.5)).enhance(1.25)
-        g = ImageEnhance.Contrast(parte.convert("L")).enhance(1.2)
+    def cargar_recorte(ruta, tw, th):
+        if ruta and os.path.isfile(ruta):
+            im = Image.open(ruta).convert("RGB")
+            escala = max(tw / im.width, th / im.height)
+            im = im.resize((math.ceil(im.width * escala), math.ceil(im.height * escala)), Image.LANCZOS)
+            x0, y0 = (im.width - tw) // 2, (im.height - th) // 2
+            return im.crop((x0, y0, x0 + tw, y0 + th))
+        return Image.new("RGB", (tw, th), (11, 12, 16))
+
+    def lift_gamma(im, gamma):
+        lut = [min(255, int(((i / 255.0) ** gamma) * 255.0 + 0.5)) for i in range(256)]
+        return im.point(lut * 3)
+
+    def tinte_luminoso(parte, color, k, gamma=0.72, bri=1.28, con=1.28):
+        p = lift_gamma(parte, gamma)
+        p = ImageEnhance.Contrast(ImageEnhance.Brightness(p).enhance(bri)).enhance(con)
+        g = ImageEnhance.Contrast(p.convert("L")).enhance(1.15)
         col = Image.merge("RGB", [g.point(lambda v, c=c: int(v * c / 255)) for c in color])
-        return Image.blend(parte, col, k)
+        return Image.blend(p, col, k)
 
-    if duelo and not vertical:
-        izq = tinte(img.crop((0, 0, w // 2, h)), (255, 70, 50), 0.8)
-        der = tinte(img.crop((w // 2, 0, w, h)), (255, 200, 70), 0.55)
-        img.paste(izq, (0, 0))
-        img.paste(der, (w // 2, 0))
-    else:
-        img = ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(1.35)).enhance(1.2)
-    img = ImageEnhance.Color(img).enhance(1.4)
-
-    # degradado oscuro bajo (horizontal) o alto (vertical) para que el texto se lea
-    mask = Image.new("L", (w, h), 0)
-    md = ImageDraw.Draw(mask)
-    if vertical:
-        md.rectangle((0, 0, w, int(h * 0.48)), fill=175)
-    else:
-        md.rectangle((0, int(h * 0.55), w, h), fill=170)
-    mask = mask.filter(ImageFilter.GaussianBlur(120 if not vertical else 160))
-    img = Image.composite(Image.new("RGB", (w, h), (0, 0, 0)), img, mask)
-    draw = ImageDraw.Draw(img)
-
-    palabras = texto.upper().split()
     clave = norm_texto(palabra)
-    lineas = _dos_lineas(palabras, clave)
-    # orden natural de lectura; la línea con la palabra clave lleva la caja amarilla
-    idx = next((i for i, l in enumerate(lineas) if any(norm_texto(p) == clave for p in l)), 0)
-    ancho_max = w - (120 if vertical else 260)
-    size = 200 if vertical else 190
-    while size > 70:
-        f = _fuente(size)
-        if all(f.getlength(" ".join(l)) <= ancho_max - 60 for l in lineas):
-            break
-        size -= 6
-    f = _fuente(size)
-    paso = size * 1.18
-    alto = len(lineas) * paso
-    y = 290 if vertical else h - alto - 50
-    for i, l in enumerate(lineas):
-        t = " ".join(l)
-        x = (w - f.getlength(t)) / 2
-        if i == idx:
-            draw.rectangle((x - 30, y + size * 0.03, x + f.getlength(t) + 30, y + size * 1.13), fill=(255, 225, 0))
-            draw.text((x, y), t, font=f, fill=(0, 0, 0))
+
+    if not vertical:
+        # 16:9 — Banda negra editorial superior (22%) + escena limpia 78% inferior
+        bar_h = int(h * 0.22)
+        scene_h = h - bar_h
+        escena = cargar_recorte(fondo, w, scene_h)
+        if duelo:
+            # Lado izquierdo suele ser más oscuro: levantamos gamma para que el rostro sea 100% legible en móvil
+            rojo_full = tinte_luminoso(escena, (255, 62, 48), 0.72, gamma=0.58, bri=1.42, con=1.22)
+            oro_full = tinte_luminoso(escena, (255, 204, 72), 0.52, gamma=0.78, bri=1.24, con=1.25)
+            # Fusión horizontal suave en el centro (sin línea dura)
+            grad = Image.new("L", (w, scene_h), 0)
+            gd = ImageDraw.Draw(grad)
+            x_ini, x_fin = int(w * 0.36), int(w * 0.64)
+            for x in range(w):
+                val = 0 if x <= x_ini else (255 if x >= x_fin else int(255 * (x - x_ini) / (x_fin - x_ini)))
+                gd.line([(x, 0), (x, scene_h)], fill=val)
+            escena = Image.composite(oro_full, rojo_full, grad)
         else:
-            draw.text((x, y), t, font=f, fill=(255, 255, 255), stroke_width=max(6, size // 19), stroke_fill=(0, 0, 0))
-        y += paso
-    img.save(salida, quality=90)
+            escena = ImageEnhance.Contrast(ImageEnhance.Brightness(lift_gamma(escena, 0.85)).enhance(1.22)).enhance(1.22)
+        escena = ImageEnhance.Color(escena).enhance(1.25)
+
+        img = Image.new("RGB", (w, h), (5, 6, 8))
+        img.paste(escena, (0, bar_h))
+
+        # Transición suave de 36px entre banda negra y escena para integración cinematográfica
+        seam = Image.new("L", (w, h), 0)
+        sd = ImageDraw.Draw(seam)
+        sd.rectangle((0, 0, w, bar_h + 10), fill=255)
+        seam = seam.filter(ImageFilter.GaussianBlur(18))
+        img = Image.composite(Image.new("RGB", (w, h), (5, 6, 8)), img, seam)
+
+        draw = ImageDraw.Draw(img)
+        palabras = texto.upper().split()
+        ancho_max = w - 110
+        size = 178
+        while size > 76:
+            f = _fuente(size)
+            if f.getlength(" ".join(palabras)) <= ancho_max:
+                break
+            size -= 4
+        f = _fuente(size)
+        espacio = f.getlength(" ")
+        total_w = sum(f.getlength(p) for p in palabras) + espacio * max(0, len(palabras) - 1)
+        x = (w - total_w) / 2
+        bbox_ref = draw.textbbox((0, 0), "MACHIAVELLI", font=f)
+        text_h = bbox_ref[3] - bbox_ref[1]
+        y = (bar_h - text_h) / 2 - bbox_ref[1]
+
+        for idx_p, p in enumerate(palabras):
+            np = norm_texto(p)
+            if duelo and idx_p == 0:
+                color_txt = (255, 66, 54)      # Rojo duelo para el primer nombre
+            elif duelo and idx_p == len(palabras) - 1 and len(palabras) >= 3:
+                color_txt = (255, 212, 64)     # Oro duelo para el segundo nombre
+            elif clave and np == clave:
+                color_txt = (255, 212, 64)     # Oro vibrante para la palabra clave
+            else:
+                color_txt = (255, 255, 255)    # Blanco puro editorial
+            draw.text((x, y), p, font=f, fill=color_txt)
+            x += f.getlength(p) + espacio
+    else:
+        # 9:16 Shorts — Estilo AureliusPulse (1.9M) / Stoic Sage (2.4M):
+        # Escena nítida + banda negra ahumada suave + texto limpio blanco/oro (CERO caja amarilla)
+        img = cargar_recorte(fondo, w, h)
+        img = ImageEnhance.Contrast(ImageEnhance.Brightness(lift_gamma(img, 0.88)).enhance(1.20)).enhance(1.22)
+        img = ImageEnhance.Color(img).enhance(1.25)
+
+        palabras = texto.upper().split()
+        lineas = _dos_lineas(palabras, clave)
+        idx_clave = next((i for i, l in enumerate(lineas) if any(norm_texto(p) == clave for p in l)), len(lineas) - 1)
+        ancho_max = w - 180
+        size = 152
+        while size > 72:
+            f = _fuente(size)
+            if all(f.getlength(" ".join(l)) <= ancho_max for l in lineas):
+                break
+            size -= 6
+        f = _fuente(size)
+        paso = size * 1.15
+        alto = len(lineas) * paso
+        y_inicio = 510  # Zona segura y>=480 (fuera de UI superior e inferior de YouTube Shorts)
+
+        # Banda negra ahumada suave detrás del bloque de texto (sin bordes duros)
+        smoke = Image.new("L", (w, h), 0)
+        sd = ImageDraw.Draw(smoke)
+        sd.rectangle((0, int(y_inicio - 70), w, int(y_inicio + alto + 55)), fill=215)
+        smoke = smoke.filter(ImageFilter.GaussianBlur(75))
+        img = Image.composite(Image.new("RGB", (w, h), (5, 6, 8)), img, smoke)
+        draw = ImageDraw.Draw(img)
+
+        y = y_inicio
+        stroke = max(7, size // 18)
+        for i, l in enumerate(lineas):
+            t = " ".join(l)
+            x = (w - f.getlength(t)) / 2
+            color_txt = (255, 212, 64) if i == idx_clave else (255, 255, 255)
+            # Sombra profunda sutil + contorno negro limpio
+            draw.text((x + 4, y + 6), t, font=f, fill=(0, 0, 0), stroke_width=stroke + 2, stroke_fill=(0, 0, 0))
+            draw.text((x, y), t, font=f, fill=color_txt, stroke_width=stroke, stroke_fill=(0, 0, 0))
+            y += paso
+
+    img.save(salida, quality=92)
     # YouTube limita la miniatura a 2 MB
-    calidad = 90
+    calidad = 92
     while os.path.getsize(salida) > 2 * 1024 * 1024 and calidad > 60:
         calidad -= 8
         img.save(salida, quality=calidad)
@@ -1120,8 +1447,20 @@ def cmd_thumbs(carpeta, pieza=None):
         destino = os.path.join(carpeta, "largo" if pid == "largo" else "shorts")
         salida = os.path.join(destino, "largo_miniatura.jpg" if pid == "largo" else f"{pid}_miniatura.jpg")
         fondo = fondo_miniatura(carpeta, pid, datos)
-        crear_miniatura(fondo, mini.get("texto", datos["titulo"]), mini.get("palabra", ""), fmt, salida, colores,
-                        duelo=bool(mini.get("duelo")))
+        if mini.get("figura"):  # id de imagen (p. ej. "S1_01"): retrato con rostro claro y luz, no un busto oscuro
+            fondo = os.path.join(carpeta, "imagenes", mini["figura"] + ".png")
+        if fmt == "16:9" and fondo and os.path.isfile(fondo):
+            # patrón top del nicho (references/estilo.md): figura a un lado + 2-4 líneas enormes con promesa hacia "tú"
+            lineas = mini.get("lineas") or [" ".join(l) for l in _dos_lineas(mini.get("texto", datos["titulo"]).split(), "")]
+            crear_miniatura_lateral(fondo, lineas, salida, clave=mini.get("clave", -1), zoom=mini.get("zoom", 1.4),
+                                    fx=mini.get("fx", 0.5), fy=mini.get("fy", 0.2), figura_izq=mini.get("izq", True))
+        elif fmt == "9:16" and mini.get("lineas") and fondo and os.path.isfile(fondo):
+            # portada de Short: rostro grande + 2-3 líneas enormes (references/estilo.md); también es el fotograma 0
+            crear_portada_short(fondo, mini["lineas"], salida, clave=mini.get("clave", -1), zoom=mini.get("zoom", 1.0),
+                                fx=mini.get("fx", 0.5), fy=mini.get("fy", 0.3))
+        else:
+            crear_miniatura(fondo, mini.get("texto", datos["titulo"]), mini.get("palabra", ""), fmt, salida, colores,
+                            duelo=bool(mini.get("duelo")))
         res[pid] = {"archivo": os.path.relpath(salida, carpeta).replace(os.sep, "/"),
                     "fondo": os.path.basename(fondo) if fondo else None}
     set_etapa(m, "miniaturas", "listo", piezas=res)
@@ -1146,18 +1485,33 @@ def capitulos(datos, tiempos):
     return limpios if len(limpios) >= 3 else []
 
 
+def creditos_pieza(carpeta, pid):
+    """Créditos de las obras de Wikimedia (buscar_arte.py) usadas en esta pieza: CC BY/BY-SA exigen atribución."""
+    ruta = os.path.join(carpeta, "imagenes", "creditos.json")
+    if not os.path.exists(ruta):
+        return []
+    cred = json.load(open(ruta, encoding="utf-8"))
+    mias = [c for eid, c in cred.items() if (eid.startswith("L") if pid == "largo" else eid.startswith(pid + "_"))]
+    return sorted({f"- {c['titulo'][5:].rsplit('.', 1)[0]}: {c['autor']} ({c['licencia']}), Wikimedia Commons" for c in mias})
+
+
 def cmd_copy(carpeta):
     m = leer_manifest(carpeta)
     guion = leer_guion(carpeta)
     render = m["etapas"]["render"].get("piezas", {})
     paquete = {}
+    os.makedirs(os.path.join(carpeta, "copy"), exist_ok=True)
     for pid, fmt, datos in piezas(guion):
         tiempos = render.get(pid, {}).get("escenas", {})
         caps = capitulos(datos, tiempos) if pid == "largo" else []
         hashtags = [h if h.startswith("#") else f"#{h}" for h in datos.get("hashtags", [])][:3]
         desc = datos["descripcion"].strip()
         if caps:
-            desc += "\n\nCAPÍTULOS\n" + "\n".join(f"{fmt_tc(t)} {n}" for t, n in caps)
+            etq_caps = "CHAPTERS" if cargar_marca().get("idioma") == "en" else "CAPÍTULOS"
+            desc += f"\n\n{etq_caps}\n" + "\n".join(f"{fmt_tc(t)} {n}" for t, n in caps)
+        cred = creditos_pieza(carpeta, pid)
+        if cred:
+            desc += "\n\nImágenes:\n" + "\n".join(cred)
         if hashtags:
             desc += "\n\n" + " ".join(hashtags)
         tags = datos.get("tags", [])
@@ -1372,19 +1726,24 @@ def main(argv=None):
         except (AttributeError, ValueError):
             pass
     ap = argparse.ArgumentParser(description="Director de producción — La Mente Observadora")
+    ap.add_argument("--marca", help="id de brands_db.json (p. ej. watchful_stoic_mind); por defecto la_mente_observadora")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("new"); p.add_argument("tema"); p.add_argument("--fecha")
-    for nombre in ("validate", "prompts", "status", "copy"):
+    for nombre in ("validate", "prompts", "status", "copy", "package"):
         sub.add_parser(nombre).add_argument("carpeta")
     p = sub.add_parser("approve"); p.add_argument("carpeta"); p.add_argument("etapa", choices=["guiones", "imagenes"])
     p = sub.add_parser("render"); p.add_argument("carpeta"); p.add_argument("--pieza")
     p.add_argument("--placeholders", action="store_true", help="prueba: rellena escenas sin material con el loop de assets")
+    p.add_argument("--engine", default="auto", choices=["auto", "remotion", "ffmpeg"], help="motor de render (auto usa Remotion si existe scene_plan.json)")
     p = sub.add_parser("thumbs"); p.add_argument("carpeta"); p.add_argument("--pieza")
     p = sub.add_parser("temas", help="PAUSA 0: puntúa output/_temas/<fecha>/temas.json y escribe TEMAS.md")
     p.add_argument("--fecha")
     p = sub.add_parser("elegir", help="crea la producción con el tema n de la PAUSA 0")
     p.add_argument("n", type=int); p.add_argument("--fecha")
     a = ap.parse_args(argv)
+    if a.marca:
+        global BRAND_ID
+        BRAND_ID = a.marca
 
     try:
         if a.cmd == "temas":
@@ -1419,11 +1778,14 @@ def main(argv=None):
         elif a.cmd == "status":
             print(cmd_status(c))
         elif a.cmd == "render":
-            r = cmd_render(c, a.pieza, a.placeholders)
+            r = cmd_render(c, a.pieza, a.placeholders, engine_mode=a.engine)
             for pid, info in r.items():
                 print(f"  {pid:<6} {info['archivo']}  {fmt_tc(info['duracion'])}"
                       + (f"  ({len(info['placeholders'])} placeholders)" if info["placeholders"] else ""))
             print(f"Listo para revisar: {os.path.join(c, 'REVISION.md')}")
+        elif a.cmd == "package":
+            out_md = cmd_package(c)
+            print(f"PAUSA ÚNICA lista: {out_md}")
         elif a.cmd == "thumbs":
             for pid, info in cmd_thumbs(c, a.pieza).items():
                 print(f"  {pid:<6} {info['archivo']}")

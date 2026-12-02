@@ -6,6 +6,8 @@
 - **Credenciales:** están en `~/.vidstudio/` y nunca se leen. Si el token caduca, `reporte.py` escribe `canales/reportes/ALERTA.json` y hay que pedirle al usuario que ejecute `python publicar.py x --autorizar`.
 - **Calendario continuo** (decisión del usuario, 2026-12-02: "no esperar, publicar sin parar"): largo el día siguiente al último Short programado y luego S1–S7 uno al día, a las 22:00Z (18:00 locales; la hora es HIPÓTESIS y se ajusta con el informe). `--reprogramar` cambia la fecha de lo ya subido según `paquete.json`.
 - **Enlazar** (obligatorio): `python publicar.py output/<prod> --enlazar`. Pone "▶ Análisis completo: <link>" en cada Short y crea la playlist. Es idempotente.
-- **Pasos manuales para recordarle al usuario:**
-  1. En Studio, en S1, poner el largo como "Video relacionado", cuando el largo ya sea público.
+- **Pasos de Studio** (la API no puede fijar comentarios ni poner "Video relacionado", y el token no tiene `youtube.force-ssl`). Los hace Claude en Chrome (Claude in Chrome), **solo cuando cada pieza ya es pública**:
+  1. En S1, poner el largo como "Video relacionado". El selector solo lista videos públicos, así que se hace el día que sale el largo.
   2. Fijar un comentario con el link al largo en cada Short, y otro con la playlist en el largo.
+  - Antes de empezar, activar el canal en https://www.youtube.com/channel_switcher; al terminar, dejar el canal que estaba activo. Nunca escribir contraseñas.
+  - Lo hecho se registra en `output/<prod>/studio_manual.json` para no repetirlo.

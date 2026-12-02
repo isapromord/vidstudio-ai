@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "sample_rate": 48000,
+  "categories": {
+    "hook_impact": {
+      "file": "sfx/boom_deep.wav",
+      "volume": 0.55,
+      "duration": 1.8
+    },
+    "scene_transition": {
+      "file": "sfx/rm_whoosh.wav",
+      "volume": 0.32,
+      "duration": 0.154
+    },
+    "chapter_card": {
+      "file": "sfx/metallic_hit.wav",
+      "volume": 0.42,
+      "duration": 2.2
+    },
+    "diagram_node": {
+      "file": "sfx/tick_stoic.wav",
+      "volume": 0.3,
+      "duration": 0.18
+    },
+    "quote_reveal": {
+      "file": "sfx/rm_page_turn.wav",
+      "volume": 0.34,
+      "duration": 0.4
+    },
+    "tension_riser": {
+      "file": "sfx/riser_tension_2s.wav",
+      "volume": 0.26,
+      "duration": 2.0
+    },
+    "key_stat": {
+      "file": "sfx/ding_gold.wav",
+      "volume": 0.24,
+      "duration": 1.4
+    },
+    "duel_clash": {
+      "file": "sfx/sub_drop_deep.wav",
+      "volume": 0.5,
+      "duration": 1.4
+    },
+    "cta_close": {
+      "file": "sfx/rm_whip.wav",
+      "volume": 0.3,
+      "duration": 0.173
+    },
+    "ambient_drone": {
+      "file": "sfx/low_drone_pulse.wav",
+      "volume": 0.18,
+      "duration": 6.0
+    }
+  }
+}

@@ -1,4 +1,4 @@
 {
- "modo": "supervisado",
- "nota": "Cambiar a \"automatico\" cuando las decisiones del modo supervisado salgan bien (plan 2026-12-01)."
+ "modo": "automatico",
+ "nota": "Cambiado a automatico el 2026-12-02 por indicación del usuario: Claude decide guion y correcciones de calidad sin preguntar. Sigue subiendo solo privado/programado, así el usuario puede revisar antes de que sea público."
 }

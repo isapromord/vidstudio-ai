@@ -24,7 +24,7 @@ Es un archivo markdown editable: si cambia el método, se edita aquí y se anota
    - Qué conservar: lo que la gente cita en comentarios.
    - Nuestra versión mejorada (HIPÓTESIS) y una prueba barata.
    - Cautelas: tamaño de muestra, efecto canal.
-5. Pasar al guion con el skill `mente-observadora-director`.
+5. Pasar al guion con el skill `mente-observadora`.
 
 ## Fuentes de apoyo
 NexLev (`search_viral_videos_small_channels` para candidatos al panel, `youtube_channel_videos`) y vidIQ. Mantener la cadena de fuentes descrita en `canales/PLAYBOOK.md`.

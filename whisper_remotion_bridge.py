@@ -105,16 +105,34 @@ def align_words_with_script(whisper_words, script_text):
     gn = [_norm(w) for w in script_tokens]
     wn = [_norm(w["word"]) for w in whisper_words]
     sm = difflib.SequenceMatcher(None, wn, gn, autojunk=False)
-    aligned = [dict(w) for w in whisper_words]
+    aligned = []
     for op, i1, i2, j1, j2 in sm.get_opcodes():
+        orig = [dict(w) for w in whisper_words[i1:i2]]
         if op == "equal":
-            for k in range(i2 - i1):
-                aligned[i1 + k]["word"] = script_tokens[j1 + k]
+            for k, w in enumerate(orig):
+                w["word"] = script_tokens[j1 + k]
+            aligned += orig
         elif op == "replace":
             a, b = "".join(wn[i1:i2]), "".join(gn[j1:j2])
-            if difflib.SequenceMatcher(None, a, b).ratio() >= 0.45 and (i2 - i1) == (j2 - j1):
-                for k in range(i2 - i1):
-                    aligned[i1 + k]["word"] = script_tokens[j1 + k]
+            if difflib.SequenceMatcher(None, a, b).ratio() < 0.45:
+                aligned += orig
+            elif (i2 - i1) == (j2 - j1):
+                for k, w in enumerate(orig):
+                    w["word"] = script_tokens[j1 + k]
+                aligned += orig
+            else:
+                # Whisper partió o juntó palabras ("para se" por "parece"): se reparte el tramo por longitud.
+                t0, t1 = orig[0]["start"], orig[-1]["end"]
+                toks = script_tokens[j1:j2]
+                total = sum(len(t) for t in toks) or 1
+                prob = min(w.get("prob", 0.95) for w in orig)
+                t = t0
+                for tok in toks:
+                    d = (t1 - t0) * len(tok) / total
+                    aligned.append({"word": tok, "start": t, "end": t + d, "prob": prob})
+                    t += d
+        else:  # "delete": palabras que Whisper oyó y no están en el guion; se conservan
+            aligned += orig
     return aligned
 
 
@@ -381,6 +399,8 @@ def prepare_remotion_bundle(
             "quote": sp.get("quote"),
             "scale": sp.get("scale"),
             "archive": sp.get("archive"),
+            "status": sp.get("status"),
+            "duel": sp.get("duel"),
             "dataInsight": sp.get("data_insight"),
         })
 

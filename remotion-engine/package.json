@@ -1,0 +1,32 @@
+{
+  "name": "vidstudio-remotion-engine",
+  "version": "2.0.0",
+  "description": "VidStudio v2 - Hybrid Remotion engine for Watchful Stoic Mind and La Mente Observadora",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "@remotion/media": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "compositions": "remotion compositions"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

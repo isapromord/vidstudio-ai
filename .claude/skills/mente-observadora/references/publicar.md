@@ -11,3 +11,11 @@
   2. Fijar un comentario con el link al largo en cada Short, y otro con la playlist en el largo.
   - Antes de empezar, activar el canal en https://www.youtube.com/channel_switcher; al terminar, dejar el canal que estaba activo. Nunca escribir contraseñas.
   - Lo hecho se registra en `output/<prod>/studio_manual.json` para no repetirlo.
+- **Lo que pone la API** (`publicar.py`, comprobar en `publicado.json`):
+  - privado + `publishAt`, `selfDeclaredMadeForKids=false`, contenido sintético declarado;
+  - categoría 27 (Educación) e idioma `es`;
+  - título, descripción con capítulos y créditos, tags, miniatura y playlist.
+- **Lo que solo se puede hacer en Studio** (Chrome, con el video aún programado, el mismo día que se sube):
+  1. **A/B de miniaturas** en el largo (`estilo.md`).
+  2. **Pantalla final del largo:** Editor → End screen → plantilla "1 video + suscribirse", con "Best for viewer", en los últimos 20 s.
+  3. Comprobar en la lista de contenido que ninguna pieza tenga una restricción ni un aviso de copyright.

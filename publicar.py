@@ -138,6 +138,7 @@ def main():
     ap.add_argument("--pieza")
     ap.add_argument("--programar")
     ap.add_argument("--enlazar", action="store_true", help="link al largo en cada Short + playlist (tras subir)")
+    ap.add_argument("--reprogramar", action="store_true", help="aplica a lo ya subido la fecha 'programar' de copy/paquete.json")
     ap.add_argument("--canal", default="UCXGyhNMxudnwj8-po90wldg")  # La Mente Observadora
     ap.add_argument("--perfil", help="token por canal: 'watchful' usa ~/.vidstudio/token_watchful.json")
     ap.add_argument("--autorizar", action="store_true", help="solo autoriza el perfil e imprime el canal (id y nombre)")
@@ -151,7 +152,7 @@ def main():
         return
     pq = json.load(open(os.path.join(a.carpeta, "copy", "paquete.json"), encoding="utf-8"))
     piezas = [k for k in pq if not a.pieza or k == a.pieza]
-    yt = servicio(a.perfil) if (a.subir or a.enlazar) else None
+    yt = servicio(a.perfil) if (a.subir or a.enlazar or a.reprogramar) else None
     if yt:
         ids = [c["id"] for c in yt.channels().list(part="id", mine=True).execute()["items"]]
         if a.perfil and a.canal == "UCXGyhNMxudnwj8-po90wldg":
@@ -162,6 +163,22 @@ def main():
     hecho = json.load(open(reg)) if os.path.exists(reg) else {}
     if a.enlazar:
         enlazar(yt or servicio(a.perfil), a.carpeta, pq, hecho)
+        return
+    if a.reprogramar:
+        # cambia la fecha de salida de piezas ya subidas (siguen privadas hasta esa hora)
+        for k in piezas:
+            if k not in hecho or not pq[k].get("programar"):
+                continue
+            vid = hecho[k].rsplit("/", 1)[1]
+            st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            if st.get("privacyStatus") != "private":
+                print(f"  {k}: ya es {st.get('privacyStatus')}, no se toca"); continue
+            body = {"privacyStatus": "private", "publishAt": pq[k]["programar"],
+                    "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False)}
+            if "containsSyntheticMedia" in st:
+                body["containsSyntheticMedia"] = st["containsSyntheticMedia"]
+            yt.videos().update(part="status", body={"id": vid, "status": body}).execute()
+            print(f"  {k}: {st.get('publishAt')} -> {pq[k]['programar']}")
         return
     for k in piezas:
         p = pq[k]

@@ -71,7 +71,7 @@ Verificar en cada pieza:
 → `references/estilo.md`
 
 **8. Subir y cerrar.** → `references/publicar.md`
-- Poner `programar` en `copy/paquete.json`: el largo el martes, y S1-S7 uno al día desde el miércoles.
+- Poner `programar` en `copy/paquete.json` **sin dejar días vacíos**: el largo sale el día siguiente al último Short ya programado (buscarlo en `output/*/copy/paquete.json` + `publicado.json`; si no hay ninguno, hoy), y S1-S7 uno al día a continuación, a las 22:00Z (18:00 locales). Si algo ya subido debe moverse: `python publicar.py output/<carpeta> --reprogramar`.
 - `python publicar.py output/<carpeta> --subir`, luego `--enlazar`; comprobar `publicado.json`.
 - `python aprendizaje.py actualizar --no-interactivo`.
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.

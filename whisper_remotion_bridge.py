@@ -100,43 +100,44 @@ def _norm(w):
 
 
 def align_words_with_script(whisper_words, script_text):
-    """Corrige ortografía y tildes de faster-whisper usando el guion original."""
-    script_tokens = [t for t in script_text.split() if t.strip()]
+    """El texto sale SIEMPRE del guion (la voz TTS lo lee literal); faster-whisper solo aporta los tiempos.
+    Whisper "base" se salta frases enteras y oye palabras que no existen (2026-12-07)."""
+    script_tokens = [t for t in script_text.split() if _norm(t)]
+    if not whisper_words:
+        return []
     gn = [_norm(w) for w in script_tokens]
     wn = [_norm(w["word"]) for w in whisper_words]
-    sm = difflib.SequenceMatcher(None, wn, gn, autojunk=False)
     aligned = []
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
-        orig = [dict(w) for w in whisper_words[i1:i2]]
-        if op == "equal":
-            for k, w in enumerate(orig):
-                w["word"] = script_tokens[j1 + k]
-            aligned += orig
-        elif op == "replace":
-            a, b = "".join(wn[i1:i2]), "".join(gn[j1:j2])
-            if difflib.SequenceMatcher(None, a, b).ratio() < 0.45:
-                aligned += orig
-            elif (i2 - i1) == (j2 - j1):
-                for k, w in enumerate(orig):
-                    w["word"] = script_tokens[j1 + k]
-                aligned += orig
-            else:
-                # Whisper partió o juntó palabras ("para se" por "parece"): se reparte el tramo por longitud.
-                t0, t1 = orig[0]["start"], orig[-1]["end"]
-                toks = script_tokens[j1:j2]
-                total = sum(len(t) for t in toks) or 1
-                prob = min(w.get("prob", 0.95) for w in orig)
-                t = t0
-                for tok in toks:
-                    d = (t1 - t0) * len(tok) / total
-                    aligned.append({"word": tok, "start": t, "end": t + d, "prob": prob})
-                    t += d
-        else:  # "delete": palabras que Whisper oyó y no están en el guion; se conservan
-            aligned += orig
+
+    def repartir(toks, t0, t1, prob):
+        total = sum(len(t) for t in toks) or 1
+        t = t0
+        for tok in toks:
+            d = (t1 - t0) * len(tok) / total
+            aligned.append({"word": tok, "start": t, "end": t + d, "prob": prob})
+            t += d
+
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wn, gn, autojunk=False).get_opcodes():
+        orig, toks = whisper_words[i1:i2], script_tokens[j1:j2]
+        if op == "delete":  # palabra inventada por Whisper
+            continue
+        if op == "equal" or len(orig) == len(toks):
+            aligned += [{**w, "word": tok} for w, tok in zip(orig, toks)]
+            continue
+        # tramo que Whisper omitió, partió o juntó: ocupa el hueco entre las palabras vecinas
+        t0 = aligned[-1]["end"] if aligned else 0.0
+        t1 = whisper_words[i2]["start"] if i2 < len(whisper_words) else max(whisper_words[-1]["end"], t0 + 0.25 * len(toks))
+        if orig and orig[-1]["end"] - orig[0]["start"] >= 0.12 * len(toks):
+            t0, t1 = orig[0]["start"], orig[-1]["end"]
+        elif t1 - t0 < 0.12 * len(toks) and aligned:  # sin hueco: comparte el tiempo de la palabra anterior
+            prev = aligned.pop()
+            t0, toks = prev["start"], [prev["word"]] + toks
+        repartir(toks, t0, max(t1, t0 + 0.05), 0.5)
     return aligned
 
 
-def extract_word_captions(wav_path, script_text, language="en"):
+def extract_word_captions(wav_path, escenas, timings, language="en"):
+    """Transcribe y alinea escena por escena: un fallo de Whisper no se arrastra a la siguiente."""
     from faster_whisper import WhisperModel
 
     tmp16 = wav_path + ".16k.wav"
@@ -150,27 +151,28 @@ def extract_word_captions(wav_path, script_text, language="en"):
             os.remove(tmp16)
 
     model = WhisperModel("base", device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(
-        audio_np,
-        language=language,
-        word_timestamps=True,
-        condition_on_previous_text=False,
-        vad_filter=True,
-        temperature=0.0,
-    )
-    raw_words = []
-    for seg in segments:
-        for w in seg.words:
-            tok = w.word.strip()
-            if tok:
-                raw_words.append({
-                    "word": tok,
-                    "start": float(w.start),
-                    "end": float(w.end),
-                    "prob": round(float(getattr(w, "probability", 0.95)), 3),
-                })
+    aligned = []
+    for e, tm in zip(escenas, timings):
+        ini, fin = tm["inicio"], tm["inicio"] + tm["duracion"]
+        segments, _ = model.transcribe(
+            audio_np[int(ini * 16000):int(fin * 16000)],
+            language=language,
+            word_timestamps=True,
+            condition_on_previous_text=False,
+            vad_filter=False,
+            temperature=0.0,
+        )
+        raw_words = [
+            {
+                "word": w.word.strip(),
+                "start": ini + float(w.start),
+                "end": min(fin, ini + float(w.end)),
+                "prob": round(float(getattr(w, "probability", 0.95)), 3),
+            }
+            for seg in segments for w in seg.words if w.word.strip()
+        ] or [{"word": "", "start": ini, "end": fin, "prob": 0.0}]
+        aligned += align_words_with_script(raw_words, e["narracion"])
 
-    aligned = align_words_with_script(raw_words, script_text)
     captions = []
     for i, w in enumerate(aligned):
         start_ms = int(round(w["start"] * 1000))
@@ -348,8 +350,7 @@ def prepare_remotion_bundle(
     is_short = fmt == "9:16"
     lang = marca.get("idioma", "es")
     voz_path, timings = synthesize_scenes_audio(escenas_guion, marca["voice"], work_dir, is_short=is_short, language=lang)
-    full_script = " ".join(e["narracion"] for e in escenas_guion)
-    captions = extract_word_captions(voz_path, full_script, language=lang)
+    captions = extract_word_captions(voz_path, escenas_guion, timings, language=lang)
 
     # Limpiar y poblar public/active_render/
     if os.path.isdir(ACTIVE_PUBLIC):

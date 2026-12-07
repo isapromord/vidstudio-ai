@@ -27,7 +27,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
     ? scene.comparison.rightItems
     : ["Observes without flinching", "Holds strategic silence", "Controls the frame effortlessly"];
 
-  const rows = Math.max(leftItems.length, rightItems.length, 3);
+  const rows = Math.max(leftItems.length, rightItems.length);
   const headOp = interpolate(frame, [0, Math.round(0.4 * fps)], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -36,7 +36,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
   return (
     <AbsoluteFill
       style={{
-        padding: isVertical ? "270px 72px 470px 72px" : "84px 110px 210px 110px",
+        padding: isVertical ? "400px 72px 470px 72px" : "84px 110px 210px 110px",
         display: "flex",
         flexDirection: "column",
         gap: 28,
@@ -46,7 +46,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
         <div
           style={{
             fontFamily: FONTS.sans,
-            fontSize: 18,
+            fontSize: isVertical ? 26 : 18,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
             color: palette.gold,
@@ -58,7 +58,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
         <div
           style={{
             fontFamily: FONTS.serif,
-            fontSize: isVertical ? 46 : 50,
+            fontSize: isVertical ? 62 : 50,
             fontWeight: 800,
             color: palette.white,
           }}
@@ -83,7 +83,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
             backgroundColor: "rgba(230,57,70,0.18)",
             borderBottom: `3px solid ${palette.crimson}`,
             fontFamily: FONTS.display,
-            fontSize: isVertical ? 26 : 30,
+            fontSize: isVertical ? 34 : 30,
             letterSpacing: "0.1em",
             color: "#FF636E",
           }}
@@ -97,7 +97,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
             backgroundColor: "rgba(229,193,88,0.16)",
             borderBottom: `3px solid ${palette.gold}`,
             fontFamily: FONTS.display,
-            fontSize: isVertical ? 26 : 30,
+            fontSize: isVertical ? 34 : 30,
             letterSpacing: "0.1em",
             color: palette.gold,
           }}
@@ -133,7 +133,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
                   backgroundColor: "rgba(20,22,30,0.85)",
                   border: "1px solid rgba(230,57,70,0.32)",
                   fontFamily: FONTS.sans,
-                  fontSize: isVertical ? 24 : 26,
+                  fontSize: isVertical ? 34 : 26,
                   color: "#D3D7DF",
                   lineHeight: 1.32,
                 }}
@@ -147,7 +147,7 @@ export const WeakVsStoicMatrixScene: React.FC<SceneProps> = ({
                   backgroundColor: "rgba(22,20,16,0.88)",
                   border: "1px solid rgba(229,193,88,0.45)",
                   fontFamily: FONTS.sans,
-                  fontSize: isVertical ? 24 : 26,
+                  fontSize: isVertical ? 34 : 26,
                   color: palette.white,
                   fontWeight: 600,
                   lineHeight: 1.32,

@@ -10,7 +10,7 @@ Uso:
 Elige entre los 3 resultados más relevantes y aplica el etalonaje oscuro del canal (--sin-grado lo quita).
 Salida: imagenes/<ID>.png (1920x1080 o 1080x1920), imagenes/creditos.json y copy/creditos.md.
 """
-import argparse, html, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, html, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "VidStudioArt/1.0 (educational video tool)"}
@@ -19,12 +19,26 @@ TAM = {"16:9": (1920, 1080), "9:16": (1080, 1920)}
 MIN_LADO = 900
 
 
+def abrir(req, timeout, intentos=4):
+    """urlopen que, ante un 429 de Wikimedia, espera lo que pide Retry-After (60 s si no lo dice)."""
+    for i in range(intentos):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as ex:
+            if ex.code != 429 or i == intentos - 1:
+                raise
+            ra = ex.headers.get("Retry-After", "")
+            espera = int(ra) + 1 if ra.isdigit() else 60
+            print(f"[429] Wikimedia pide esperar {espera} s", flush=True)
+            time.sleep(espera)
+
+
 def buscar(consulta, n=12):
     q = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": n,
          "gsrsearch": f"{consulta} filetype:bitmap", "prop": "imageinfo", "iiurlwidth": 2400,
          "iiprop": "url|size|extmetadata", "iiextmetadatafilter": "LicenseShortName|Artist"}
     req = urllib.request.Request(API + "?" + urllib.parse.urlencode(q), headers=UA)
-    d = json.load(urllib.request.urlopen(req, timeout=30))
+    d = json.load(abrir(req, 30))
     out = []
     for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
         ii = p["imageinfo"][0]
@@ -53,7 +67,7 @@ GRADO = "eq=saturation=0.45:contrast=1.18:brightness=-0.06,colorbalance=bs=0.08:
 def descargar(c, destino, fmt, grado=True):
     w, h = TAM[fmt]
     tmp = os.path.join(tempfile.mkdtemp(), "src")
-    with urllib.request.urlopen(urllib.request.Request(c["url"], headers=UA), timeout=60) as r, open(tmp, "wb") as f:
+    with abrir(urllib.request.Request(c["url"], headers=UA), 60) as r, open(tmp, "wb") as f:
         f.write(r.read())
     # cubrir el cuadro; recorte centrado en horizontal y alto (25 %) en vertical, donde suelen estar las caras
     vf = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}:(iw-{w})/2:(ih-{h})*0.25"
@@ -118,6 +132,9 @@ def main():
         descargar(c, destino, fmt, grado=not a.sin_grado)
         usados.add(c["titulo"])
         creditos[eid] = c
+        with open(ruta_cred, "w", encoding="utf-8") as f:   # tras cada imagen: si algo falla, el crédito no se pierde
+            json.dump(creditos, f, ensure_ascii=False, indent=2)
+        time.sleep(2)
         print(f"[OK] {eid} <- {c['titulo']} ({c['licencia']})", flush=True)
     if not a.prueba:
         json.dump(creditos, open(ruta_cred, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

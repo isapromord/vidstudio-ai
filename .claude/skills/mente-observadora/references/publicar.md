@@ -19,3 +19,5 @@
   1. **A/B de miniaturas** en el largo (`estilo.md`).
   2. **Pantalla final del largo:** Editor → End screen → plantilla "1 video + suscribirse", con "Best for viewer", en los últimos 20 s.
   3. Comprobar en la lista de contenido que ninguna pieza tenga una restricción ni un aviso de copyright.
+  4. Comprobar que cada Short muestra su portada. Si sale un fotograma, repetir `thumbnails.set` cuando termine de procesarse (pasó el 2026-12-07 con los 7).
+  - La A/B de un video programado aparece como "Ineligible: not public" hasta que sale: es normal.

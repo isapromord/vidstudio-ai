@@ -1,0 +1,2099 @@
+{
+ "fecha": "2026-12-07",
+ "canales": [
+  {
+   "id": "UCA9dxPME2zmsv2LhHdmOHNg",
+   "nombre": "Psych Loop",
+   "tipo": "pequeño",
+   "por_que": "3 videos >170K en nov-2026, animación dibujada",
+   "nombre_yt": "Psych Loop",
+   "subs": 14300,
+   "n": 29,
+   "mediana": 6900,
+   "max": 601000,
+   "hits": 9,
+   "tasa_hit": 0.31,
+   "dur_mediana_min": 17.0,
+   "videos": [
+    {
+     "id": "o320e_rwzGM",
+     "titulo": "Psychology of Intelligence: Learn Anything So Fast It's Almost Unfair",
+     "vistas": 5200,
+     "dur_s": 969,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "1UB3kkoLBRo",
+     "titulo": "10 Habits of Highly Intelligent People That Go Unnoticed (Psychology)",
+     "vistas": 2900,
+     "dur_s": 1000,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "Gia-uv47TRg",
+     "titulo": "Psychology of Happiness: Habits That Bring Back Joy Into Your Life Instantly",
+     "vistas": 7700,
+     "dur_s": 1114,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "WjLikjjtcDQ",
+     "titulo": "Psychology Of Consistency (And Why You Always FAIL)",
+     "vistas": 1700,
+     "dur_s": 1041,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "53osD35dS1A",
+     "titulo": "Psychology of People: Who Sleep With the TV On",
+     "vistas": 601000,
+     "dur_s": 1021,
+     "x_mediana": 87.1
+    },
+    {
+     "id": "EmENYnvZ3ss",
+     "titulo": "10 Boring Habits That Will Make You Dangerously Articulate",
+     "vistas": 10000,
+     "dur_s": 1021,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "alspc-W3sjU",
+     "titulo": "Psychology of People Who Don't Use Social Media",
+     "vistas": 11000,
+     "dur_s": 908,
+     "x_mediana": 1.6
+    },
+    {
+     "id": "UMu8z_OC1Rs",
+     "titulo": "Psychology of Identity: How to Find Your True Self",
+     "vistas": 2900,
+     "dur_s": 1101,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "8r_q19HRQY8",
+     "titulo": "Psychology of People Who Go Quiet When They’re Hurt",
+     "vistas": 2100,
+     "dur_s": 973,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "AQt-JezrCvg",
+     "titulo": "Stop Caring What People Think of You",
+     "vistas": 3600,
+     "dur_s": 1084,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "e6VJysMLxhM",
+     "titulo": "Psychology of Rest: Recover So Well It Makes You Dangerous",
+     "vistas": 4000,
+     "dur_s": 1037,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "GoXnGezqsDw",
+     "titulo": "The Psychology of Men Who Never Grow Up",
+     "vistas": 9500,
+     "dur_s": 1050,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "_NnPZsYttjw",
+     "titulo": "Why Some People Are Meant to Walk Alone",
+     "vistas": 6900,
+     "dur_s": 925,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "WjSJrXBWfpY",
+     "titulo": "Psychology of People: Who Want to Do Everything",
+     "vistas": 7500,
+     "dur_s": 1006,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "t_IjA77dIQ4",
+     "titulo": "Psychology of Resilience: Build a Mind So Strong It Scares People",
+     "vistas": 5700,
+     "dur_s": 1035,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "fnuokO-jw-8",
+     "titulo": "Teach Yourself Anything So Well It Feels Unfair",
+     "vistas": 589000,
+     "dur_s": 1047,
+     "x_mediana": 85.4
+    },
+    {
+     "id": "059STf8eaC0",
+     "titulo": "Psychology of Charisma (Why the Quietest Person in the Room Is the Most Liked)",
+     "vistas": 31000,
+     "dur_s": 1013,
+     "x_mediana": 4.5
+    },
+    {
+     "id": "WCudC22UnC4",
+     "titulo": "Psychology of Composure: Be So Calm It Makes People Nervous",
+     "vistas": 3000,
+     "dur_s": 1034,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "ukMk6C6DpIM",
+     "titulo": "Psychology of Verbal Intelligence: How To Articulate Your Thoughts Intelligently",
+     "vistas": 292000,
+     "dur_s": 1103,
+     "x_mediana": 42.3
+    },
+    {
+     "id": "AW-Whfoh2pE",
+     "titulo": "Psychology of Social Intelligence: How to Read Anyone Instantly",
+     "vistas": 79000,
+     "dur_s": 1068,
+     "x_mediana": 11.4
+    },
+    {
+     "id": "IHNQ-2_MMoc",
+     "titulo": "Why Your Brain Can’t Stop Scrolling (It’s Not Dopamine)",
+     "vistas": 840,
+     "dur_s": 870,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "A1w_6bZh8Es",
+     "titulo": "The Psychology of Feeling Stuck in Life",
+     "vistas": 3800,
+     "dur_s": 907,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "kb8N9tVsyro",
+     "titulo": "The Hidden Intelligence of People Who Can Fix Anything",
+     "vistas": 26000,
+     "dur_s": 1026,
+     "x_mediana": 3.8
+    },
+    {
+     "id": "zRkUQID-Rgk",
+     "titulo": "Psychology of Intelligence: Learn Faster Than Everyone Around You",
+     "vistas": 6400,
+     "dur_s": 949,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "uaVR4gSYEvE",
+     "titulo": "Psychology of People: Who Always Say “I’ll Do It Tomorrow",
+     "vistas": 2400,
+     "dur_s": 1029,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "_e5EyXB84u8",
+     "titulo": "Psychology of Self-Transformation: Change Your Life So Fast It Feels Illegal",
+     "vistas": 26000,
+     "dur_s": 1009,
+     "x_mediana": 3.8
+    },
+    {
+     "id": "F0hn0qZXWr0",
+     "titulo": "Psychology of Sleep: How To Sleep Less Hours And Wake Up Fresh",
+     "vistas": 3400,
+     "dur_s": 961,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "h4xzm78X3UI",
+     "titulo": "Psychology of Discipline (And How to Trick Your Brain Into Craving It)",
+     "vistas": 30000,
+     "dur_s": 1008,
+     "x_mediana": 4.3
+    },
+    {
+     "id": "Ui8Bu0G7W5E",
+     "titulo": "Psychology of Life (And How To Spend It Wisely)",
+     "vistas": 434000,
+     "dur_s": 977,
+     "x_mediana": 62.9
+    }
+   ]
+  },
+  {
+   "id": "UCOpAZi8PX8V5v0vx9_gyoEg",
+   "nombre": "MindToAct",
+   "tipo": "pequeño",
+   "por_que": "1.05M 'Psychology of Intelligence'",
+   "nombre_yt": "MindToAct",
+   "subs": 10100,
+   "n": 30,
+   "mediana": 807,
+   "max": 62000,
+   "hits": 8,
+   "tasa_hit": 0.27,
+   "dur_mediana_min": 16.9,
+   "videos": [
+    {
+     "id": "TXzU3uT5jSQ",
+     "titulo": "The Application Of Procedural Memory ( How Practice Becomes Ability)",
+     "vistas": 139,
+     "dur_s": 925,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "2Z5nNDfOzhs",
+     "titulo": "Why Skill Is Better Than Knowledge ( The Psychology Of Doing)",
+     "vistas": 345,
+     "dur_s": 975,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "IeaA_aWlons",
+     "titulo": "What Goes Through the Mind of Talented People ( How Exceptional Minds Think)",
+     "vistas": 394,
+     "dur_s": 939,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "izUhYBiCgeA",
+     "titulo": "Why Some People Learn Once and Remember for Years.",
+     "vistas": 261,
+     "dur_s": 1139,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "2VJFHIK1omE",
+     "titulo": "The Psychology of Borrowed Ambition.",
+     "vistas": 421,
+     "dur_s": 825,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "6i9lUsv7Mes",
+     "titulo": "Why Intelligent People Are Quietly Giving Up On Ambition.",
+     "vistas": 2800,
+     "dur_s": 927,
+     "x_mediana": 3.5
+    },
+    {
+     "id": "QE42VG0WVlM",
+     "titulo": "Why Some People Know How to Love Better Than Other.( Loving Your Partner Better)",
+     "vistas": 425,
+     "dur_s": 981,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "Y2X0xTrdG_I",
+     "titulo": "The Psychology of Not Caring.",
+     "vistas": 323,
+     "dur_s": 938,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "8ITFsQo632Y",
+     "titulo": "The Psychology of Intellectual Harvesting.",
+     "vistas": 348,
+     "dur_s": 1009,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "IOAW6b9lM_A",
+     "titulo": "Why Some People Grow Old Happily While Others Don't.",
+     "vistas": 4000,
+     "dur_s": 939,
+     "x_mediana": 5.0
+    },
+    {
+     "id": "fNRwKC3TMpQ",
+     "titulo": "The Psychology of Achieving a Happy Old Age",
+     "vistas": 679,
+     "dur_s": 1018,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "Eg-mTonO2Zw",
+     "titulo": "The Psychology of Dangerous Conditioning(How Conditioning Works)",
+     "vistas": 642,
+     "dur_s": 1023,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "oe-Sj40b-vs",
+     "titulo": "The Psychology of Financial Freedom (7 Habits That Change How You Handle Money)",
+     "vistas": 255,
+     "dur_s": 1021,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "EwQpCZgEslI",
+     "titulo": "The Psychology of Mechanical Intelligence: Why Some People Can Fix Anything.",
+     "vistas": 9500,
+     "dur_s": 960,
+     "x_mediana": 11.8
+    },
+    {
+     "id": "TUaLPVJixmE",
+     "titulo": "Psychology of Building a Better Life (How to Raise Your Standards)",
+     "vistas": 1500,
+     "dur_s": 905,
+     "x_mediana": 1.9
+    },
+    {
+     "id": "dJG0o0iQy8A",
+     "titulo": "How to Stay Positive Throughout the Day (The Psychology Behind It)",
+     "vistas": 1000,
+     "dur_s": 1016,
+     "x_mediana": 1.2
+    },
+    {
+     "id": "Cqa-j4SK_oA",
+     "titulo": "The Dark Psychology of Getting Ahead by Cheating( And How To Put It In Check)",
+     "vistas": 344,
+     "dur_s": 1008,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "CGPNVNn12s0",
+     "titulo": "The Psychology of Verbal Intelligence (How to Become More Articulate)",
+     "vistas": 5800,
+     "dur_s": 1024,
+     "x_mediana": 7.2
+    },
+    {
+     "id": "bn0iYYBAffU",
+     "titulo": "THE PSYCHOLOGY OF SELLING THE FUTURE.",
+     "vistas": 395,
+     "dur_s": 1016,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "r1X9AoqkuT4",
+     "titulo": "The Psychology of the Progress Principle (Why Small Wins Change Everything)",
+     "vistas": 2900,
+     "dur_s": 1096,
+     "x_mediana": 3.6
+    },
+    {
+     "id": "BJZeqvi9Kt0",
+     "titulo": "The Psychology of Intelligence vs Money (Why Being Smart Doesn’t Make You Rich)",
+     "vistas": 1800,
+     "dur_s": 1134,
+     "x_mediana": 2.2
+    },
+    {
+     "id": "BZNlNPN-Mpo",
+     "titulo": "Psychology of the Mentally Untouchable (How to Become Unbreakable)",
+     "vistas": 679,
+     "dur_s": 1076,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "yBofgOPdb08",
+     "titulo": "The Psychology of the Rebirth Effect (Why Some People Become Different After Life Breaks Them)",
+     "vistas": 2400,
+     "dur_s": 1114,
+     "x_mediana": 3.0
+    },
+    {
+     "id": "4ZP8iP4ETpQ",
+     "titulo": "The Psychology of Thinking Big (Why Some People See Possibilities Others Don't)",
+     "vistas": 62000,
+     "dur_s": 1113,
+     "x_mediana": 76.8
+    },
+    {
+     "id": "L0ueMOL4MBE",
+     "titulo": "Why Some People Steal Things They Don't Need: The Psychology of Kleptomania.",
+     "vistas": 843,
+     "dur_s": 1166,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "it1Ynm7Rcoc",
+     "titulo": "The Psychology of Language ( Why Words Are More Powerful Than You Think)",
+     "vistas": 1500,
+     "dur_s": 1150,
+     "x_mediana": 1.9
+    },
+    {
+     "id": "eag9WhOOzzo",
+     "titulo": "The Psychology of Wealth: Why Some People Build Wealth and Others Don't.",
+     "vistas": 22000,
+     "dur_s": 1266,
+     "x_mediana": 27.3
+    },
+    {
+     "id": "Yr1liZFwOic",
+     "titulo": "Why You Act Differently When You Know Who You Are (The Psychology of Identity)",
+     "vistas": 14000,
+     "dur_s": 844,
+     "x_mediana": 17.3
+    },
+    {
+     "id": "oRPhDg4NKAo",
+     "titulo": "The Psychology of Anger (Why You Get Angry and How to Control It)",
+     "vistas": 1100,
+     "dur_s": 791,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "VoaoLMHPZok",
+     "titulo": "The Psychology of Becoming Successful (How Success Changes You)",
+     "vistas": 772,
+     "dur_s": 815,
+     "x_mediana": 1.0
+    }
+   ]
+  },
+  {
+   "id": "UC-JsncTv1hj0iV1-R09zggQ",
+   "nombre": "ALEX Decoded",
+   "tipo": "pequeño",
+   "por_que": "195K con 634 subs y 11 videos",
+   "nombre_yt": "ALEX Decoded",
+   "subs": 643,
+   "n": 12,
+   "mediana": 392,
+   "max": 200000,
+   "hits": 3,
+   "tasa_hit": 0.25,
+   "dur_mediana_min": 20.1,
+   "videos": [
+    {
+     "id": "1tAMx8ET62A",
+     "titulo": "How To Become Disciplined Without Forcing Your Self | Psychology Of Discipline. ",
+     "vistas": 135,
+     "dur_s": 1801,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "P6FCWJqYftM",
+     "titulo": "How To Stop Caring, And How To Embrace Uncertainty - Michel Montaigne.",
+     "vistas": 427,
+     "dur_s": 1434,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "PxpsO-r0eWI",
+     "titulo": "Why Do You Stay In A Toxic Relashionship Even When You Know It's Hurting You ?",
+     "vistas": 578,
+     "dur_s": 1453,
+     "x_mediana": 1.5
+    },
+    {
+     "id": "YcWBIoyaafQ",
+     "titulo": "Why Are Millennials So Depressed ?",
+     "vistas": 222,
+     "dur_s": 481,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "5hLvjl3qhGc",
+     "titulo": "The Psychology Of Gen X: The Bridge Generation Nobody Talks About",
+     "vistas": 254,
+     "dur_s": 486,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "aTTByLbf1Dw",
+     "titulo": "Why Some People Go Quiet When They're Hurt? And How To Deal With Them ?",
+     "vistas": 230,
+     "dur_s": 619,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "daEC24SAzME",
+     "titulo": "Why We Imagine Fake Scenarios Before Sleep ?",
+     "vistas": 317,
+     "dur_s": 918,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "lVgzNbWgHW0",
+     "titulo": "Every Level Of Consciousness.",
+     "vistas": 393,
+     "dur_s": 1142,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "GDA0an5Tdqk",
+     "titulo": "The Psychology Of Not Giving A F*ck",
+     "vistas": 200000,
+     "dur_s": 1789,
+     "x_mediana": 510.2
+    },
+    {
+     "id": "hkDvbu1yWrQ",
+     "titulo": "The Psychology Of People Who Don't Post Their Photos On Social Media",
+     "vistas": 15000,
+     "dur_s": 1230,
+     "x_mediana": 38.3
+    },
+    {
+     "id": "WveVY0rvd6k",
+     "titulo": "Why You Struggle To Explain What You Think ? And How To Articulate Your Thoughts Intelligently",
+     "vistas": 392,
+     "dur_s": 1246,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "AVFxNc55FvI",
+     "titulo": "Psychology Of Self-Worth, And How To Stop Seeking External Validation.",
+     "vistas": 2100,
+     "dur_s": 1180,
+     "x_mediana": 5.4
+    }
+   ]
+  },
+  {
+   "id": "UChMrMzP1iRBBnA5c-SQJDpA",
+   "nombre": "Psychology Decoded",
+   "tipo": "pequeño",
+   "por_que": "506K y 140K",
+   "nombre_yt": "Psychology Decoded",
+   "subs": null,
+   "n": 30,
+   "mediana": 946,
+   "max": 521000,
+   "hits": 10,
+   "tasa_hit": 0.33,
+   "dur_mediana_min": 13.2,
+   "videos": [
+    {
+     "id": "F28W4x4aPWY",
+     "titulo": "Psychology of Intelligence: Learn Languages So Fast It's Almost Unfair",
+     "vistas": 377,
+     "dur_s": 1134,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "6KZIjnoKWmQ",
+     "titulo": "Why Your Brain Needs Voices to Fall Asleep",
+     "vistas": 128,
+     "dur_s": 705,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "3UYF57t2AyQ",
+     "titulo": "Why Doing Nothing Feels Better Than Doing What You Love",
+     "vistas": 552,
+     "dur_s": 846,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "o1SZ75t8tro",
+     "titulo": "Psychology of Intelligence: How to Become Dangerously Self-Educated",
+     "vistas": 893,
+     "dur_s": 1089,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "PY0M8WFjSB8",
+     "titulo": "Psychology of Intelligence: Why ADHD Brains Learn Faster Than Everyone",
+     "vistas": 526,
+     "dur_s": 1068,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "8urzNblqlCA",
+     "titulo": "Psychology of Mechanical Intelligence: Why Some Minds Can Fix Anything",
+     "vistas": 4700,
+     "dur_s": 761,
+     "x_mediana": 5.0
+    },
+    {
+     "id": "1a-yPIMK94k",
+     "titulo": "Psychology of Intelligence: How Surgeons Memorize So Much (It’s Almost Unfair)",
+     "vistas": 20000,
+     "dur_s": 1489,
+     "x_mediana": 21.1
+    },
+    {
+     "id": "tyG1Zv-X6qA",
+     "titulo": "Psychology of Laziness: How to Actually Become Disciplined (It's Not Your Fault)",
+     "vistas": 1200,
+     "dur_s": 803,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "TLcWHj7pCoI",
+     "titulo": "Psychology of Verbal Intelligence: How to Articulate Your Thoughts More Clearly",
+     "vistas": 15000,
+     "dur_s": 647,
+     "x_mediana": 15.9
+    },
+    {
+     "id": "XbbgLyFear4",
+     "titulo": "Psychology of Intelligence: Why Prisoners Learn Faster Than College Students",
+     "vistas": 139000,
+     "dur_s": 1252,
+     "x_mediana": 146.9
+    },
+    {
+     "id": "p3rJ6QnprmY",
+     "titulo": "Psychology of Resilience: Build a Mind So Strong No One Can Break It",
+     "vistas": 23000,
+     "dur_s": 845,
+     "x_mediana": 24.3
+    },
+    {
+     "id": "Xup7CE8wIOs",
+     "titulo": "How to Build a Career When You Have Too Many Interests",
+     "vistas": 3700,
+     "dur_s": 715,
+     "x_mediana": 3.9
+    },
+    {
+     "id": "RCTfPU_7i-k",
+     "titulo": "The Psychology of Fast Learners: Why You're Being Left Behind",
+     "vistas": 2600,
+     "dur_s": 1079,
+     "x_mediana": 2.7
+    },
+    {
+     "id": "D46pSh2rYpg",
+     "titulo": "The Psychology of Men Who Never Grow Up",
+     "vistas": 5500,
+     "dur_s": 651,
+     "x_mediana": 5.8
+    },
+    {
+     "id": "-Uyi1EVI9Ks",
+     "titulo": "The Psychology of Addiction (And How to Beat It Without Willpower)",
+     "vistas": 1700,
+     "dur_s": 1145,
+     "x_mediana": 1.8
+    },
+    {
+     "id": "eAFKBM31e6k",
+     "titulo": "Be So Calm It Makes People Nervous (Psychology of Composure)",
+     "vistas": 1000,
+     "dur_s": 1025,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "TjNEp_HE9FU",
+     "titulo": "The Psychology of Rest (Recharge So Well It Makes You Dangerous)",
+     "vistas": 267,
+     "dur_s": 992,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "aTUv5ZTYQwk",
+     "titulo": "Why Some People Are Meant to Walk Alone (Psychology Explains)",
+     "vistas": 11000,
+     "dur_s": 788,
+     "x_mediana": 11.6
+    },
+    {
+     "id": "cD6vtGS8xHY",
+     "titulo": "Why Discipline Is Hard — and How to Trick Your Brain Into Craving It",
+     "vistas": 25000,
+     "dur_s": 1052,
+     "x_mediana": 26.4
+    },
+    {
+     "id": "WNw5PadpdH0",
+     "titulo": "Psychology of Intelligence: Memorize Anything So Fast It's Almost Unfair",
+     "vistas": 521000,
+     "dur_s": 1343,
+     "x_mediana": 550.7
+    },
+    {
+     "id": "1RxkTS0MgK0",
+     "titulo": "The Psychology of People Who Treat Their Birthday Like Just Another Day",
+     "vistas": 405,
+     "dur_s": 306,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "sc5--a0d9VM",
+     "titulo": "Why Some People Can’t Focus on Just One Thing — The Psychology of Polymaths",
+     "vistas": 501,
+     "dur_s": 632,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "_0kSqAXg2LY",
+     "titulo": "The Rarest Personality Type Usually Succeeds Late in Life — Here’s Why Carl Jung Believed It",
+     "vistas": 779,
+     "dur_s": 778,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "Bs1xS5G1BOI",
+     "titulo": "If You Constantly Imagine Fake Scenarios, Psychology Says This",
+     "vistas": 1100,
+     "dur_s": 305,
+     "x_mediana": 1.2
+    },
+    {
+     "id": "iRskazTax6I",
+     "titulo": "The Secret Reason The Happiest People Live ‘Small",
+     "vistas": 268,
+     "dur_s": 532,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "R344CLX7Fks",
+     "titulo": "If You Do These 10 Things, Psychology Says You're Extraordinary",
+     "vistas": 395,
+     "dur_s": 740,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "nXJazVByI_8",
+     "titulo": "If You Love Doing These 6 Things Alone, Your Brain Works Completely Different",
+     "vistas": 45,
+     "dur_s": 791,
+     "x_mediana": 0.0
+    },
+    {
+     "id": "9VcJ6dhUyUE",
+     "titulo": "People Who Don't Talk Much Have These 7 Rare Traits",
+     "vistas": 130,
+     "dur_s": 732,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "QhM0Fg-iWQo",
+     "titulo": "If You Clean Your House Every Day, Psychology Says You Have These 7 Rare Traits",
+     "vistas": 56,
+     "dur_s": 626,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "OCvRi5KLPvc",
+     "titulo": "People With High IQ Do These 10 Things Differently",
+     "vistas": 102,
+     "dur_s": 532,
+     "x_mediana": 0.1
+    }
+   ]
+  },
+  {
+   "id": "UCUkLkWZW1eq1bQJsJzaAPyA",
+   "nombre": "Mind Upgrade",
+   "tipo": "pequeño",
+   "por_que": "445K Machiavelli sales, 17 videos",
+   "nombre_yt": "Mind Upgrade",
+   "subs": null,
+   "n": 18,
+   "mediana": 2200,
+   "max": 480000,
+   "hits": 7,
+   "tasa_hit": 0.39,
+   "dur_mediana_min": 21.6,
+   "videos": [
+    {
+     "id": "Xh86RfHYRVg",
+     "titulo": "Machiavelli Warned: Hard Work Is a Trap | 5 Money Paradox ",
+     "vistas": 1300,
+     "dur_s": 998,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "PczSSpBoJyQ",
+     "titulo": "Why You Are Vulnerable to Persuasion | Lessons From the Man Who Sold the Eiffel Tower",
+     "vistas": 357,
+     "dur_s": 1610,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "0JxsOPjlhYc",
+     "titulo": "Machiavelli's Dark Money Psychology | 99% of People Build Wealth Backwards",
+     "vistas": 2200,
+     "dur_s": 1320,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "dHRYY0IaQMs",
+     "titulo": "How to Make Better Decisions | Machiavelli",
+     "vistas": 6100,
+     "dur_s": 1268,
+     "x_mediana": 2.8
+    },
+    {
+     "id": "DESHnYoj0GE",
+     "titulo": "Machiavelli's Dark Negotiation Psychology | 99% of People Don't Know These Negotiation Secrets",
+     "vistas": 64000,
+     "dur_s": 1330,
+     "x_mediana": 29.1
+    },
+    {
+     "id": "DmJnEVnMA6s",
+     "titulo": "Machiavelli's Dark Sales Psychology | 99% of People Don't Know These Selling Secrets",
+     "vistas": 480000,
+     "dur_s": 1134,
+     "x_mediana": 218.2
+    },
+    {
+     "id": "mWyxLFh6oN4",
+     "titulo": "How to Create Connections With Powerful People | Machiavelli’s 13 Laws for Social Climbing",
+     "vistas": 52000,
+     "dur_s": 1244,
+     "x_mediana": 23.6
+    },
+    {
+     "id": "bfIRCCNswAU",
+     "titulo": "Machiavelli on Money: How to Win the Financial Game",
+     "vistas": 196000,
+     "dur_s": 1761,
+     "x_mediana": 89.1
+    },
+    {
+     "id": "CiR-XP4emyc",
+     "titulo": "Why the Most Foolish People End Up in Power – Machiavelli Philosophy",
+     "vistas": 2200,
+     "dur_s": 1793,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "SuSKaffUBhU",
+     "titulo": "Why People Disrespect You (And How Machiavelli Fixes It)",
+     "vistas": 11000,
+     "dur_s": 1407,
+     "x_mediana": 5.0
+    },
+    {
+     "id": "ndk5SyYYywg",
+     "titulo": "How to Handle Difficult People — Machiavelli's Approach",
+     "vistas": 26000,
+     "dur_s": 1958,
+     "x_mediana": 11.8
+    },
+    {
+     "id": "LhzzAsOHo6I",
+     "titulo": "Machiavelli on Building Unshakable Discipline",
+     "vistas": 15000,
+     "dur_s": 1518,
+     "x_mediana": 6.8
+    },
+    {
+     "id": "vhfGQVhqMdk",
+     "titulo": "Never React, Never Explain, Never Chase | Machiavelli’s 10 Rules of Power",
+     "vistas": 1600,
+     "dur_s": 1775,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "-S8OB-N7pdI",
+     "titulo": "The Career Strategy for People With Too Many Interests",
+     "vistas": 947,
+     "dur_s": 383,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "m20qYTC5HME",
+     "titulo": "How to Make Your Brain Crave Hard Things",
+     "vistas": 280,
+     "dur_s": 340,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "RN5MQa528WA",
+     "titulo": "How To Reprogram Your Mind Before Sleeps? (Subconscious Mind Activation)",
+     "vistas": 548,
+     "dur_s": 958,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "JTwqger4ovg",
+     "titulo": "7 Undiscovered Ways You Can Become Quietly Rich and Increase Your Power - Machiavelli ",
+     "vistas": 1100,
+     "dur_s": 1037,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "0gsVRgui04c",
+     "titulo": "Nietzsche's 7 Rules for People Who Feel Everything But Say Nothing.",
+     "vistas": 551,
+     "dur_s": 1111,
+     "x_mediana": 0.3
+    }
+   ]
+  },
+  {
+   "id": "UCmZLnuIpTzQHosSDwkOHJGw",
+   "nombre": "Dark Psyche Philos",
+   "tipo": "pequeño",
+   "por_que": "433K Machiavelli, mismo nicho que el nuestro",
+   "nombre_yt": "Dark Psyche Philos",
+   "subs": null,
+   "n": 23,
+   "mediana": 497,
+   "max": 492000,
+   "hits": 5,
+   "tasa_hit": 0.22,
+   "dur_mediana_min": 32.0,
+   "videos": [
+    {
+     "id": "zqLmwtdmHbw",
+     "titulo": "This Knowledge Will Make You a Genius or a Monster | Machiavelli’s 7 Dark Psychology",
+     "vistas": 684,
+     "dur_s": 1499,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "SVjZMkfyFaM",
+     "titulo": "Never React, Never Explain, Just Ignore | Machiavelli's 7 Dark Psychology",
+     "vistas": 806,
+     "dur_s": 2050,
+     "x_mediana": 1.6
+    },
+    {
+     "id": "ULiPgMZmUnE",
+     "titulo": "How to Win When No One Supports You | Machiavelli's 7 Psychology Tricks",
+     "vistas": 492000,
+     "dur_s": 1891,
+     "x_mediana": 989.9
+    },
+    {
+     "id": "xSUTBPq1i_Q",
+     "titulo": "The Dark Psychology of Ignoring a Woman | The Art of Silence & Emotional Control | Machiavelli",
+     "vistas": 1000,
+     "dur_s": 1997,
+     "x_mediana": 2.0
+    },
+    {
+     "id": "akb9_1TalCY",
+     "titulo": "10 Machiavellian Dark Psychology Tactics Used by Manipulators",
+     "vistas": 1000,
+     "dur_s": 2286,
+     "x_mediana": 2.0
+    },
+    {
+     "id": "6-cFKsQ6N8Q",
+     "titulo": "7 Machiavellian Laws Every Man Must Understand About Relationships",
+     "vistas": 2800,
+     "dur_s": 1987,
+     "x_mediana": 5.6
+    },
+    {
+     "id": "mAd_g53np0c",
+     "titulo": "Become So Disciplined Nobody Can Control You — Machiavelli’s Psychology",
+     "vistas": 258,
+     "dur_s": 1980,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "t9fIbs85E3I",
+     "titulo": "DARK CONFIDENCE | Machiavelli’s 7 Psychology of Fearless Men",
+     "vistas": 57000,
+     "dur_s": 2101,
+     "x_mediana": 114.7
+    },
+    {
+     "id": "6FEYOx5oGEU",
+     "titulo": "How to Become Unreadable | Machiavelli's 7 Dark Psychology Laws",
+     "vistas": 340,
+     "dur_s": 1471,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "GNQcRZKEEnc",
+     "titulo": "99% of Men Make These Mistakes With Women — (Machiavelli's Laws)",
+     "vistas": 873,
+     "dur_s": 1591,
+     "x_mediana": 1.8
+    },
+    {
+     "id": "goBclQeCqDE",
+     "titulo": "Stop Being Nice: Machiavelli's 7 Laws of Human Nature",
+     "vistas": 457,
+     "dur_s": 1520,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "5UIGCXesDIs",
+     "titulo": "Machiavelli's 7 Psychological Laws That Make You Impossible to Manipulate",
+     "vistas": 488,
+     "dur_s": 1918,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "1ATPkYQOVwg",
+     "titulo": "The Art of Becoming Clever | Think Like Machiavelli",
+     "vistas": 456,
+     "dur_s": 2230,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "Wl-6oLvib5g",
+     "titulo": "Play Smart, Stay Hidden, Win Everything | Machiavelli's 7 Psychology Tricks",
+     "vistas": 221,
+     "dur_s": 1549,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "wK4kEoucRgo",
+     "titulo": "Fear vs Love: The Brutal Truth About Human Control | Machiavelli",
+     "vistas": 195,
+     "dur_s": 1531,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "t2TTFotrOxQ",
+     "titulo": "Fear vs Respect: What Actually Gives You Power? | Machiavelli",
+     "vistas": 497,
+     "dur_s": 1703,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "Qrk0lM-WOC4",
+     "titulo": "Why People Secretly Hate You More Than You Think | Machiavelli",
+     "vistas": 325,
+     "dur_s": 1338,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "KawGeBPDRhs",
+     "titulo": "The Men Every Woman Wants | Machiavelli’s Dark Psychology of Attraction",
+     "vistas": 219,
+     "dur_s": 1637,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "Mi5T5djheWo",
+     "titulo": "7 Psychological Secrets Women Don't Want You to Know | Machiavelli",
+     "vistas": 5400,
+     "dur_s": 1687,
+     "x_mediana": 10.9
+    },
+    {
+     "id": "x5eOgvWS_P4",
+     "titulo": "How to Use Your Enemies to Gain Dangerous Power | Machiavelli",
+     "vistas": 570,
+     "dur_s": 2318,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "L3Z2SoZdv-M",
+     "titulo": "How People Secretly Manipulate You Every Day | Machiavelli",
+     "vistas": 1800,
+     "dur_s": 2072,
+     "x_mediana": 3.6
+    },
+    {
+     "id": "XIPK7zPyJkY",
+     "titulo": "Why Being A Good Person Is Dangerous (Machiavelli Was Right)",
+     "vistas": 347,
+     "dur_s": 2175,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "6UE0bBGzofY",
+     "titulo": "7 Laws of Power That Are Secretly Controlling Your Life | Robert Greene",
+     "vistas": 159,
+     "dur_s": 3241,
+     "x_mediana": 0.3
+    }
+   ]
+  },
+  {
+   "id": "UCZqZWu3zb3iSHneTrwj68vg",
+   "nombre": "Behavior Decoded with Greene",
+   "tipo": "pequeño",
+   "por_que": "296K Machiavelli/Greene",
+   "nombre_yt": "Behavior Decoded with Greene",
+   "subs": null,
+   "n": 30,
+   "mediana": 759,
+   "max": 20000,
+   "hits": 6,
+   "tasa_hit": 0.2,
+   "dur_mediana_min": 23.7,
+   "videos": [
+    {
+     "id": "zQILOdyVoAw",
+     "titulo": "How to Read People Like a Book Before You Trust Them!  Robert Greene Motivational Speech",
+     "vistas": 160,
+     "dur_s": 2508,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "JUMRIZiNpRY",
+     "titulo": "How to Make Anyone Obsessed With You — Robert Greene's Dark Psychology",
+     "vistas": 131,
+     "dur_s": 2736,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "98L8N_MEUj4",
+     "titulo": "The Psychology of Making People Respect You Instantly!  Dr. Robert Greene",
+     "vistas": 126,
+     "dur_s": 2470,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "lXAUcxQkHHA",
+     "titulo": "Why No One Is Your Real Friend  Stop Expecting Loyalty  Robert Greene Motivational Speech",
+     "vistas": 122,
+     "dur_s": 2616,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "P4mcNWfb_8E",
+     "titulo": "Stop Chasing People Who Ignore You  Robert Greene Motivational Speech",
+     "vistas": 137,
+     "dur_s": 2323,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "cgsQEmTV3z8",
+     "titulo": "NEVER Tolerate These 7 Behaviors — Machiavelli’s Brutal Guide to Power & Betrayal -- Robert Greene",
+     "vistas": 386,
+     "dur_s": 1487,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "QZyrlO90K_k",
+     "titulo": "The Art of Becoming Clever by Machiavelli -- Robert Greene",
+     "vistas": 323,
+     "dur_s": 2250,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "6JeH_yy5LxU",
+     "titulo": "When You Stop Chasing, Life Starts Aligning — Machiavelli’s Lesson on Self-Worth -- Robert Greene",
+     "vistas": 329,
+     "dur_s": 2131,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "gkX5uAn9FsA",
+     "titulo": "How to Stay Unshaken in Any Confrontation – Machiavelli’s Lesson -- Robert Greene",
+     "vistas": 504,
+     "dur_s": 1485,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "pnbYAPZZOgM",
+     "titulo": "If You Are Alone, Watch This – Robert Greene",
+     "vistas": 1100,
+     "dur_s": 1549,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "AuTuG51EY2U",
+     "titulo": "HOW TO MAKE WOMEN CHASE YOU  THE PSYCHOLOGY OF ATTRACTION -- Robert Greene",
+     "vistas": 546,
+     "dur_s": 1071,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "5F_3LlQRP6I",
+     "titulo": "How to Make People Fear Disrespecting You! | Robert Greene Motivational Speech",
+     "vistas": 8700,
+     "dur_s": 1122,
+     "x_mediana": 11.5
+    },
+    {
+     "id": "n5Leg2YJaRw",
+     "titulo": "7 Habits That Make You Attractive and Mentally Strong  Robert Greene Motivational Speech",
+     "vistas": 5400,
+     "dur_s": 1670,
+     "x_mediana": 7.1
+    },
+    {
+     "id": "qw4cYEVLDYo",
+     "titulo": "21 Ruthless Laws of Power How to Outsmart the World (Robert Greene’s Machiavellian Blueprint)",
+     "vistas": 968,
+     "dur_s": 1184,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "EblrhT0x8PQ",
+     "titulo": "Become So Sharp That People Regret Underestimating You -- Robert Greene",
+     "vistas": 1400,
+     "dur_s": 1669,
+     "x_mediana": 1.8
+    },
+    {
+     "id": "8dWKX9M7zVg",
+     "titulo": "Stop Wasting Your Potential and Become the Strongest Version of Yourself  -- Robert Greene",
+     "vistas": 2700,
+     "dur_s": 1309,
+     "x_mediana": 3.6
+    },
+    {
+     "id": "_k5ixiZhHpw",
+     "titulo": "6 GIFTS You Must NEVER Accept From ANYONE Its a TRAP -- Robert Greene",
+     "vistas": 1600,
+     "dur_s": 1420,
+     "x_mediana": 2.1
+    },
+    {
+     "id": "Kvy-wmFBOAo",
+     "titulo": "The Dark Psychology of Value How to Force Others to Respect You --  Robert Greene",
+     "vistas": 20000,
+     "dur_s": 1364,
+     "x_mediana": 26.4
+    },
+    {
+     "id": "PZPJ2BmYLZw",
+     "titulo": "Carl Jung Exposed 6 People You Should Never Trust -- Robert Greene",
+     "vistas": 529,
+     "dur_s": 1101,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "hbI1id47HbA",
+     "titulo": "Psychology of People Who Don't Post their Photos on Social Media  Robert Greene -- Best Motivation",
+     "vistas": 2800,
+     "dur_s": 1225,
+     "x_mediana": 3.7
+    },
+    {
+     "id": "WS9XwAOFGOA",
+     "titulo": "When You Look Poor, Everything Works Against You  Machiavelli -- Robert Greene",
+     "vistas": 0,
+     "dur_s": 1276,
+     "x_mediana": 0.0
+    },
+    {
+     "id": "_nNuwip2ecU",
+     "titulo": "Women Don't Care What You Do For Them... They Are Loyal To One Thing Only! -- Robert Greene",
+     "vistas": 759,
+     "dur_s": 1406,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "unzhrjDgjIo",
+     "titulo": "People Who Secretly Hate You Do These 7 Things Machiavelli -- Robert Greene",
+     "vistas": 1000,
+     "dur_s": 1635,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "c_qLg0PwJw8",
+     "titulo": "Ask These 3 Questions To Shut Any Fool's Mouth -- Robert Greene",
+     "vistas": 1100,
+     "dur_s": 1419,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "k660uPYX9ic",
+     "titulo": "If You Have Few or No Friends, You Likely Have These 7 Rare Traits -- Robert Greene",
+     "vistas": 822,
+     "dur_s": 1471,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "1VlQ8CO1yM0",
+     "titulo": "NEVER Explain Yourself. It Signals Weakness Machiavelli -- Robert Greene",
+     "vistas": 492,
+     "dur_s": 944,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "jy5FuNjKjnM",
+     "titulo": "7 Ways People Secretly Test Your Boundaries -- Robert Greene",
+     "vistas": 257,
+     "dur_s": 1389,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "3enjOw7fxxc",
+     "titulo": "7 Signs You’re Becoming A Dangerous Man  Machiavelli Dark Psychology -- Robert Greene",
+     "vistas": 864,
+     "dur_s": 1353,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "eODcW5fENxc",
+     "titulo": "9 Things You Should NEVER Do in Public (Machiavelli Warned Us) -- Robert Greene",
+     "vistas": 7300,
+     "dur_s": 1064,
+     "x_mediana": 9.6
+    },
+    {
+     "id": "PN0k61lVfY0",
+     "titulo": "The Day You Realize That the People You Help Always Betray You – Robert Greene",
+     "vistas": 114,
+     "dur_s": 597,
+     "x_mediana": 0.2
+    }
+   ]
+  },
+  {
+   "id": "UCT3aYSVsf3beVD8OFACy3_A",
+   "nombre": "The Machavellian Law",
+   "tipo": "pequeño",
+   "por_que": "44K reciente en Machiavelli",
+   "nombre_yt": "The Machavellian Law",
+   "subs": 1370,
+   "n": 23,
+   "mediana": 1000,
+   "max": 85000,
+   "hits": 7,
+   "tasa_hit": 0.3,
+   "dur_mediana_min": 23.0,
+   "videos": [
+    {
+     "id": "6p6q3u7kZ3o",
+     "titulo": "They Underestimated You—Now Build a MINDSET So Dangerous They Can Never Ignore You Again|Machiavelli",
+     "vistas": 0,
+     "dur_s": 1379,
+     "x_mediana": 0.0
+    },
+    {
+     "id": "EeHyiWKC8rY",
+     "titulo": "How to Become So Valuable That Opportunities Start Chasing You | Machiavelli",
+     "vistas": 85000,
+     "dur_s": 1273,
+     "x_mediana": 85.0
+    },
+    {
+     "id": "w7r625gv5mY",
+     "titulo": "The Art of Building Yourself in Silence Until Your Success Becomes Impossible to Ignore |Machiavelli",
+     "vistas": 715,
+     "dur_s": 1164,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "cPvqwY68LiU",
+     "titulo": "How to Get Someone Out of Your Head and Never Look Back | Machiavelli",
+     "vistas": 3100,
+     "dur_s": 1251,
+     "x_mediana": 3.1
+    },
+    {
+     "id": "LLW0aQro4bM",
+     "titulo": "Never Let OTHERS Hold Your Power — The Ruthless Strategy of Self-Made Men | Machiavelli's Rules",
+     "vistas": 1600,
+     "dur_s": 1237,
+     "x_mediana": 1.6
+    },
+    {
+     "id": "hPdQ2lLQ5HM",
+     "titulo": "The Mindset Shift: The Psychology of Changing How You Think, Act & Become Your Best Self|Machiavelli",
+     "vistas": 569,
+     "dur_s": 1836,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "1z6cjRlVv_Y",
+     "titulo": "When People Can't Control You, They Reveal What They Really Are | Machiavelli's  Psychology",
+     "vistas": 4900,
+     "dur_s": 1591,
+     "x_mediana": 4.9
+    },
+    {
+     "id": "obxchqqcpr4",
+     "titulo": "Become More Observant, Smarter, & Impossible to Read—The Psychology of a Calculated Man| Machiavelli",
+     "vistas": 2200,
+     "dur_s": 1323,
+     "x_mediana": 2.2
+    },
+    {
+     "id": "EZT-tnzFElc",
+     "titulo": "Move in Silence, Think Ten Steps Ahead, and Let Your Results Speak | Machiavelli",
+     "vistas": 15000,
+     "dur_s": 1472,
+     "x_mediana": 15.0
+    },
+    {
+     "id": "SdrsAbVbS7U",
+     "titulo": "Become Impossible to Read, Impossible to Manipulate, and Impossible to Control | Machiavelli",
+     "vistas": 679,
+     "dur_s": 1200,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "mY_BsS4TyOM",
+     "titulo": "How to Build a Sharp Mind, Unbreakable Discipline, and Unshakable Confidence | Machiavelli",
+     "vistas": 2000,
+     "dur_s": 1219,
+     "x_mediana": 2.0
+    },
+    {
+     "id": "-uWaJTEV968",
+     "titulo": "How to Become Exceptionally Intelligent,Emotionally Detached, and Impossible to Outsmart|Machiavelli",
+     "vistas": 21000,
+     "dur_s": 1609,
+     "x_mediana": 21.0
+    },
+    {
+     "id": "IrDor27S5lY",
+     "titulo": "Master Yourself So Completely That Anger, Fear, Desire, and Pressure Cannot Control You |Machiavelli",
+     "vistas": 1000,
+     "dur_s": 1284,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "lp7N33SrhiY",
+     "titulo": "Become Hard to Distract, Hard to Manipulate, and Almost Impossible to Defeat | Machiavelli",
+     "vistas": 27000,
+     "dur_s": 1145,
+     "x_mediana": 27.0
+    },
+    {
+     "id": "WkUHVVw6Iw8",
+     "titulo": "Train Your Mind Until Distraction,Emotion,and Temptation Can No Longer Steal Your Future|Machiavelli",
+     "vistas": 580,
+     "dur_s": 1351,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "XROwInFyedU",
+     "titulo": "Become So Mentally Strong That Nothing Can Emotionally Control You | Machiavelli",
+     "vistas": 330,
+     "dur_s": 1332,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "ZB7zkGLGFkc",
+     "titulo": "Become So Mentally Strong That Rejection, Chaos, and Betrayal Cannot Break You | Machiavelli",
+     "vistas": 692,
+     "dur_s": 1476,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "76wzX0pHYkA",
+     "titulo": "Stop Letting Other People Control Your Mood, Decisions, and Peace | Machiavelli",
+     "vistas": 364,
+     "dur_s": 1603,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "HEpteNMvDgs",
+     "titulo": "How to Detach From People Who Drain, Use, and Disrespect You | Machiavelli",
+     "vistas": 3300,
+     "dur_s": 1460,
+     "x_mediana": 3.3
+    },
+    {
+     "id": "Q8Q9HouLO4A",
+     "titulo": "Trust No One Fully, Reveal Nothing Freely, Win Everything Quietly | Machiavelli's Rules for Kings",
+     "vistas": 248,
+     "dur_s": 1561,
+     "x_mediana": 0.2
+    },
+    {
+     "id": "AMYE0utp4-g",
+     "titulo": "Think Like a King, Move Like a Shadow, and Let Results Silence Everyone | Machiavelli",
+     "vistas": 727,
+     "dur_s": 1576,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "NQOxHR603ks",
+     "titulo": "Become Disciplined, Unreadable, and Self-Controlled—So No One Can Use Your Weaknesses | Machiavelli",
+     "vistas": 279,
+     "dur_s": 1573,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "Wa9hYc6fxH0",
+     "titulo": "Don't React. Don't Explain. Just Vanish. | Machiavelli",
+     "vistas": 1000,
+     "dur_s": 1435,
+     "x_mediana": 1.0
+    }
+   ]
+  },
+  {
+   "id": "UCSa00XXwEvE8-c8Ifa6EdxA",
+   "nombre": "Dark Philosophy Coded",
+   "tipo": "pequeño",
+   "por_que": "59K reciente, 41 min (1.66K subs: era pequeño, no grande)",
+   "nombre_yt": "Dark Philosophy Coded",
+   "subs": null,
+   "n": 19,
+   "mediana": 357,
+   "max": 72000,
+   "hits": 3,
+   "tasa_hit": 0.16,
+   "dur_mediana_min": 29.8,
+   "videos": [
+    {
+     "id": "Bl_IsFI-sOU",
+     "titulo": "Don't Explain Yourself: How Intelligent People Handle Difficult Personalities - Machiavellian",
+     "vistas": 153,
+     "dur_s": 1013,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "dxQO2APuA2I",
+     "titulo": "Talk to Yourself Like This and Your Life Will Change",
+     "vistas": 146,
+     "dur_s": 2052,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "md-TgfepuFU",
+     "titulo": "Why You Feel Like a Stranger in Your Own Life (And How to Fix It)",
+     "vistas": 47,
+     "dur_s": 1198,
+     "x_mediana": 0.1
+    },
+    {
+     "id": "5LES8-69qMk",
+     "titulo": "When the Builders Quietly Walk Away: How Dying Systems Collapse Overnight — Spengler & Machiavelli",
+     "vistas": 599,
+     "dur_s": 1786,
+     "x_mediana": 1.7
+    },
+    {
+     "id": "qDO-o6XWBf0",
+     "titulo": "Harden Your Mind Before the World Tests You | Machiavelli",
+     "vistas": 214,
+     "dur_s": 2232,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "AV-txUBkb2c",
+     "titulo": "8 Ruthless Lessons That Make You Dangerously Smart – Machiavelli",
+     "vistas": 202,
+     "dur_s": 2343,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "hx3CFPfyy3I",
+     "titulo": "Why Decaying Empires Strip-Mine Their Most Capable People",
+     "vistas": 91,
+     "dur_s": 1630,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "VVlNAK2y4k8",
+     "titulo": "NEVER Call Out A Manipulator—Do This Instead (Machiavelli’s Secret)",
+     "vistas": 370,
+     "dur_s": 1560,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "5Gv8N_fwj_E",
+     "titulo": "The Dark Truth About Strategic Thinking: Why You Are Being Left Behind",
+     "vistas": 2000,
+     "dur_s": 1569,
+     "x_mediana": 5.6
+    },
+    {
+     "id": "FcDpTfWe1Tw",
+     "titulo": "Don't Be Free — Become Expensive Machiavelli Machiavelli Laws",
+     "vistas": 798,
+     "dur_s": 1783,
+     "x_mediana": 2.2
+    },
+    {
+     "id": "NGkVjIyAg_o",
+     "titulo": "Machiavelli's Dark Sales Psychology | 99% of People Don't Know These Selling Secrets",
+     "vistas": 256,
+     "dur_s": 1135,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "z64JH6RGYFo",
+     "titulo": "When You Look Poor, Everything Works Against You Machiavelli",
+     "vistas": 4500,
+     "dur_s": 1525,
+     "x_mediana": 12.6
+    },
+    {
+     "id": "xdHHE9ELPDQ",
+     "titulo": "9 Machiavelli Principles That Force People To Respect You | Machiavellian Philosophy",
+     "vistas": 72000,
+     "dur_s": 2491,
+     "x_mediana": 201.7
+    },
+    {
+     "id": "rwLzKXb0HcU",
+     "titulo": "How to Win When No One Supports You  Machiavelli's 7 Psychology Tricks",
+     "vistas": 133,
+     "dur_s": 1891,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "0WPapvUVOLM",
+     "titulo": "Master Your Time, Tongue, Temper & Trust — Then Watch Everyone Respect You  Machiavelli",
+     "vistas": 357,
+     "dur_s": 2136,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "1qjHYWTe8co",
+     "titulo": "The World Will Break You… Unless You Become Ruthless – Machiavelli",
+     "vistas": 517,
+     "dur_s": 2290,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "rVyCo18EFvs",
+     "titulo": "How to Outsmart People Before They Realize What You’re Doing | Machiavelli's 10 Rules of Power",
+     "vistas": 233,
+     "dur_s": 1628,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "-yurQ6iNgtQ",
+     "titulo": "How Machiavelli Would Outsmart Everyone – His 21 Laws of Power",
+     "vistas": 372,
+     "dur_s": 1832,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "eiBwENfkbhM",
+     "titulo": "Never React, Never Explain, Just Ignore  Machiavelli’s 7 Dark Psychology Tricks",
+     "vistas": 454,
+     "dur_s": 2125,
+     "x_mediana": 1.3
+    }
+   ]
+  },
+  {
+   "id": "UCDYq8s2gxA-TshcZ8SbNj2Q",
+   "nombre": "Dark Psychology Coded",
+   "tipo": "grande",
+   "por_que": "272K subs, mediana 30K, Machiavelli (grande)",
+   "nombre_yt": "Dark Psychology Coded",
+   "subs": null,
+   "n": 30,
+   "mediana": 32000,
+   "max": 271000,
+   "hits": 3,
+   "tasa_hit": 0.1,
+   "dur_mediana_min": 35.8,
+   "videos": [
+    {
+     "id": "ufCCZdB0TcQ",
+     "titulo": "How to Make Your Next Move Before Others Make Theirs | Machiavelli's 10 Rules of Power",
+     "vistas": 260000,
+     "dur_s": 1593,
+     "x_mediana": 8.1
+    },
+    {
+     "id": "gnyUDf_Csu4",
+     "titulo": "How to Become Valuable to Powerful People | Machiavelli's 7 Laws of Influence",
+     "vistas": 66000,
+     "dur_s": 1948,
+     "x_mediana": 2.1
+    },
+    {
+     "id": "kBJjOhmisQ0",
+     "titulo": "Why Powerful People Never Beg, Never Chase, or Never Lose Control | Machiavelli",
+     "vistas": 27000,
+     "dur_s": 2406,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "sBxun7hBB-o",
+     "titulo": "Don't Become the Genius Who Never Wins | Machiavelli",
+     "vistas": 40000,
+     "dur_s": 1994,
+     "x_mediana": 1.2
+    },
+    {
+     "id": "I40uJvN20HI",
+     "titulo": "Before You Build Your Empire, Remember Machiavelli’s Warning",
+     "vistas": 43000,
+     "dur_s": 1672,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "EAUoMy5uJv8",
+     "titulo": "How to Become a Modern Polymath in a World of Average Thinkers — Machiavelli",
+     "vistas": 24000,
+     "dur_s": 2026,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "-DXyo54Aaqw",
+     "titulo": "Become Dangerously Focused So That Nothing Can Stop You | Machiavelli’s 7 Rules",
+     "vistas": 28000,
+     "dur_s": 2358,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "GGFU2NKHs5U",
+     "titulo": "How to Identify the Right People in Your Life | Machiavelli",
+     "vistas": 25000,
+     "dur_s": 1753,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "GIS4hM2FPK8",
+     "titulo": "How to Rebuild Yourself When Life Breaks You | Machiavelli",
+     "vistas": 31000,
+     "dur_s": 2949,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "TMGjZl1sU-s",
+     "titulo": "How to Outsmart Difficult People Without Losing Control | Machiavelli",
+     "vistas": 74000,
+     "dur_s": 2028,
+     "x_mediana": 2.3
+    },
+    {
+     "id": "mWUWxYnLMac",
+     "titulo": "Master Your Shadow Through Absolute Solitude | Jungian Psychology",
+     "vistas": 11000,
+     "dur_s": 2334,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "ihlyq6He8Tc",
+     "titulo": "7 Rules of Machiavelli Everyone Should Know",
+     "vistas": 18000,
+     "dur_s": 2244,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "uR4muWDHvSc",
+     "titulo": "Why You Must Be Delusional to Win in Life | Machiavelli",
+     "vistas": 27000,
+     "dur_s": 1659,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "Z8VW8QsU4Vo",
+     "titulo": "Become Obsessed With Your Appearance | Machiavelli",
+     "vistas": 131000,
+     "dur_s": 2648,
+     "x_mediana": 4.1
+    },
+    {
+     "id": "50_CipTJ9HQ",
+     "titulo": "Think Like a Genius, Act Like a Strategist | Machiavelli",
+     "vistas": 37000,
+     "dur_s": 2184,
+     "x_mediana": 1.2
+    },
+    {
+     "id": "yqckiPdw7ks",
+     "titulo": "7 Behaviors That Make People Respect You | Machiavelli",
+     "vistas": 77000,
+     "dur_s": 2549,
+     "x_mediana": 2.4
+    },
+    {
+     "id": "wJNSVloN5r8",
+     "titulo": "Think Strategically, Detect Lies & Make Smarter Decisions | Machiavelli",
+     "vistas": 19000,
+     "dur_s": 2180,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "JebRCwERdT0",
+     "titulo": "10 Lessons to Control Any Situation Like Machiavelli",
+     "vistas": 54000,
+     "dur_s": 1826,
+     "x_mediana": 1.7
+    },
+    {
+     "id": "82dh4-zPdSo",
+     "titulo": "How to Make People Value You | Machiavelli’s 7 Psychological Lessons",
+     "vistas": 23000,
+     "dur_s": 2336,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "sjs3DZQW9aM",
+     "titulo": "After This Video, You’ll Unlock a Dangerous Level of Awareness | Machiavelli",
+     "vistas": 47000,
+     "dur_s": 1835,
+     "x_mediana": 1.5
+    },
+    {
+     "id": "8WWjFx8yLrE",
+     "titulo": "The Art of Becoming Clever | Machiavelli",
+     "vistas": 271000,
+     "dur_s": 2528,
+     "x_mediana": 8.5
+    },
+    {
+     "id": "m7IHs8ZSvTY",
+     "titulo": "7 Life Lessons Most People Learn Too Late | Machiavelli",
+     "vistas": 28000,
+     "dur_s": 1880,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "cwke4lP6WOA",
+     "titulo": "Why Smart Men Never Explain Themselves to Toxic People | Machiavelli",
+     "vistas": 17000,
+     "dur_s": 696,
+     "x_mediana": 0.5
+    },
+    {
+     "id": "WfxqJSsxU_g",
+     "titulo": "Life Will Keep Hurting You Until You Learn This | Machiavelli’s Psychological",
+     "vistas": 20000,
+     "dur_s": 2147,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "mHrjq7rwwd0",
+     "titulo": "If You Do These 6 Things Alone, Your Intelligence Is Dangerous | Machiavelli",
+     "vistas": 71000,
+     "dur_s": 2765,
+     "x_mediana": 2.2
+    },
+    {
+     "id": "-jRxBbLZdlo",
+     "titulo": "Why Marcus Aurelius and Machiavelli Are Two Sides of One Coin",
+     "vistas": 11000,
+     "dur_s": 1980,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "GV8J8W5IBYU",
+     "titulo": "Never Let the World Ruin Your Peace Again | Machiavelli",
+     "vistas": 37000,
+     "dur_s": 2289,
+     "x_mediana": 1.2
+    },
+    {
+     "id": "qncnXFocV_0",
+     "titulo": "Your Attention Is Gold — Guard It Ruthlessly | Machiavelli",
+     "vistas": 33000,
+     "dur_s": 2660,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "SLttYaJUDco",
+     "titulo": "Say Nothing. Show Nothing. Control Everything | Machiavelli’s Rules",
+     "vistas": 34000,
+     "dur_s": 2144,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "wj3LCDPPkw8",
+     "titulo": "These 6 Thinking Levels Separate Elite Minds from the Masses | Machiavelli",
+     "vistas": 20000,
+     "dur_s": 1459,
+     "x_mediana": 0.6
+    }
+   ]
+  },
+  {
+   "id": "UC6shovtsiRBN5gLz6K8Jw5g",
+   "nombre": "Machiavellian Stoic",
+   "tipo": "mediano",
+   "por_que": "48.7K subs, mediana 7.5K, Machiavelli",
+   "nombre_yt": "Machiavellian Stoic",
+   "subs": 49500,
+   "n": 30,
+   "mediana": 7850,
+   "max": 213000,
+   "hits": 3,
+   "tasa_hit": 0.1,
+   "dur_mediana_min": 28.5,
+   "videos": [
+    {
+     "id": "mzbIXfQst_0",
+     "titulo": "NEVER REACT. NEVER EXPLAIN. JUST IGNORE. — Machiavelli's 7 Laws of Psychological Power",
+     "vistas": 26000,
+     "dur_s": 1693,
+     "x_mediana": 3.3
+    },
+    {
+     "id": "eMA2gcGNqKg",
+     "titulo": "Detach From Everyone. Watch What Happens — Seneca",
+     "vistas": 6500,
+     "dur_s": 1688,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "nDPaSZ7m4I8",
+     "titulo": "5 Signs You're the Man No One Dares to Cross — Dark Psychology",
+     "vistas": 5800,
+     "dur_s": 1414,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "EVrKIs06uY4",
+     "titulo": "5 Secrets You Must NEVER Share With a Coworker — Machiavelli's Warning",
+     "vistas": 11000,
+     "dur_s": 1324,
+     "x_mediana": 1.4
+    },
+    {
+     "id": "OjbQT8YHazk",
+     "titulo": "6 DANGEROUS Situations Where You MUST NEVER Show Emotion — Dark Psychology",
+     "vistas": 6300,
+     "dur_s": 1788,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "B-2TIsqqGHo",
+     "titulo": "NEVER Defend Yourself to People Who Already Decided You're Guilty — Machiavelli's Warning",
+     "vistas": 5300,
+     "dur_s": 1761,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "514MUlLetKw",
+     "titulo": "4 Siblings Who Will BETRAY You Before Any Enemy Ever Could — Machiavelli",
+     "vistas": 6200,
+     "dur_s": 1642,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "toId4j3ii1I",
+     "titulo": "NEVER Trust the Person Who Knows the Most About You — Machiavelli's Warning",
+     "vistas": 3100,
+     "dur_s": 1815,
+     "x_mediana": 0.4
+    },
+    {
+     "id": "xnTTxAKZcXY",
+     "titulo": "NEVER Reveal Your Income To Your Family — Machiavelli's Warning",
+     "vistas": 2600,
+     "dur_s": 1762,
+     "x_mediana": 0.3
+    },
+    {
+     "id": "-H53RwO8iSM",
+     "titulo": "6 People Who Become Your BIGGEST Problem When You Start Winning — Machiavelli",
+     "vistas": 6500,
+     "dur_s": 1586,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "aSOahW2eSCE",
+     "titulo": "7 Things You Do Every Day That Tell People You're an Easy Target | Dark Psychology",
+     "vistas": 4800,
+     "dur_s": 1877,
+     "x_mediana": 0.6
+    },
+    {
+     "id": "HOMh02ZSpE4",
+     "titulo": "5 Things People Do Right Before They BETRAY You — Machiavelli",
+     "vistas": 7600,
+     "dur_s": 1582,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "Ksx3GFbdZTk",
+     "titulo": "5 Questions You Must NEVER Answer — No Matter Who Asks | Machiavelli",
+     "vistas": 6300,
+     "dur_s": 1660,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "GqoIBRiuDBI",
+     "titulo": "4 Signs Your “Best Friend” Is Your HIDDEN Enemy — Machiavelli",
+     "vistas": 7100,
+     "dur_s": 1971,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "K6Dzk983_uo",
+     "titulo": "3 Things PREDATORS Notice About You in the FIRST 5 Seconds — Dark Psychology",
+     "vistas": 18000,
+     "dur_s": 1859,
+     "x_mediana": 2.3
+    },
+    {
+     "id": "sTeBn61zCp4",
+     "titulo": "Nobody Cares About YOU — They Care About What You PROVIDE | Dark Psychology",
+     "vistas": 8100,
+     "dur_s": 1821,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "6sYcXTMrtjw",
+     "titulo": "Say This to the WRONG Person… It Will Cost You EVERYTHING | Machiavelli",
+     "vistas": 5300,
+     "dur_s": 1687,
+     "x_mediana": 0.7
+    },
+    {
+     "id": "xzzaYK-LWto",
+     "titulo": "6 Behaviors That Tell Predators You're the EASIEST Target — Dark Psychology",
+     "vistas": 10000,
+     "dur_s": 1685,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "FMExXmIdhd4",
+     "titulo": "The Exact Moment People Decide If You're WEAK or DANGEROUS — Machiavelli",
+     "vistas": 8300,
+     "dur_s": 1604,
+     "x_mediana": 1.1
+    },
+    {
+     "id": "7_LXZNHqHVA",
+     "titulo": "6 Secrets You MUST Take To Your GRAVE — Or They Will Use Them Against You | Machiavelli",
+     "vistas": 45000,
+     "dur_s": 1625,
+     "x_mediana": 5.7
+    },
+    {
+     "id": "uF7LVEO-Ax4",
+     "titulo": "5 Micro-Tests People Use to See If They Can BREAK You — Machiavelli",
+     "vistas": 8100,
+     "dur_s": 1726,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "vBdnmqN2aGA",
+     "titulo": "Your Family Is the BIGGEST Threat to Your Success — Machiavelli",
+     "vistas": 19000,
+     "dur_s": 1644,
+     "x_mediana": 2.4
+    },
+    {
+     "id": "8a6yD3gBu_0",
+     "titulo": "5 Things You Must NEVER Tell Your Woman (Even If She Asks) — Machiavelli",
+     "vistas": 22000,
+     "dur_s": 1931,
+     "x_mediana": 2.8
+    },
+    {
+     "id": "HWJcPaEER7M",
+     "titulo": "4 Family Members You Must NEVER Trust — Machiavelli",
+     "vistas": 213000,
+     "dur_s": 1678,
+     "x_mediana": 27.1
+    },
+    {
+     "id": "wNh_KKJ-2Vo",
+     "titulo": "When They Disrespect You, Execute THIS Silent Move — Machiavelli",
+     "vistas": 6800,
+     "dur_s": 1792,
+     "x_mediana": 0.9
+    },
+    {
+     "id": "pEp7ewfFj0E",
+     "titulo": "6 Behaviors That Make You IMPOSSIBLE to Manipulate — Machiavelli",
+     "vistas": 10000,
+     "dur_s": 2065,
+     "x_mediana": 1.3
+    },
+    {
+     "id": "uAjznlky-Hk",
+     "titulo": "6 People Who Will Betray You Before Your Enemies — Machiavelli’s Warning",
+     "vistas": 16000,
+     "dur_s": 1946,
+     "x_mediana": 2.0
+    },
+    {
+     "id": "OlayqCjp2u0",
+     "titulo": "Why Stupid People Think They're Intelligent — Schopenhauer",
+     "vistas": 6100,
+     "dur_s": 1641,
+     "x_mediana": 0.8
+    },
+    {
+     "id": "uIARhOiNu0Q",
+     "titulo": "5 Things You MUST Give Up NOW to Vibrate Higher — Machiavelli",
+     "vistas": 8100,
+     "dur_s": 1937,
+     "x_mediana": 1.0
+    },
+    {
+     "id": "ITwGfdoo4ms",
+     "titulo": "If Someone Plays Dirty With You, END THEM. — Machiavelli's 10 Ruthless Laws",
+     "vistas": 16000,
+     "dur_s": 2214,
+     "x_mediana": 2.0
+    }
+   ]
+  }
+ ]
+}

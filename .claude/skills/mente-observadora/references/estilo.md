@@ -38,6 +38,11 @@ Estudio de las top del nicho (FrnvSaw9qSY 2.5M, yByI5qv30Sw 1.1M, vvh6RV-1wf0 1M
   - D: franja + ilustración, "DEJA QUE HABLEN".
 
   Medir su CTR en el informe.
+  Leída el 2026-12-07: seguía en curso, sin ganadora.
+- **Segundo caso** ("7 peticiones", 2026-12-07). La A/B prueba:
+  - A: lateral, Maquiavelo, "TE CREEN DEMASIADO FÁCIL" (herida);
+  - B: lateral, el amigo que sonríe mientras el otro firma, "TE SONRÍE Y TE USA" (sospecha);
+  - C: franja + ilustración roja, manos que piden, "NO RESPONDAS HOY" (orden).
 - **Shorts** (`crear_portada_short`; estudio de portadas top: TfqzUNxWt0I 18M, jI8tmsamDqI 67K, OsQWEola0r0 52K):
   - Lo que gana es un **ROSTRO grande** que llene la pantalla. Nunca objetos sin cara (muñeco, cadena, vela, silueta).
   - Texto: 2-3 líneas enormes en y≈980-1400 y x 100-980, con la línea clave en amarillo.

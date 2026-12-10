@@ -1,6 +1,6 @@
 # Piloto automático: ciclo semanal de La Mente Observadora (español)
 
-Lo ejecuta la tarea programada de Claude los lunes, después del informe de Windows de las 08:00. Cada run empieza sin memoria.
+Lo ejecuta la tarea programada de Claude los lunes y jueves (2 largos + 14 Shorts por semana), después del informe de Windows de las 08:00. Cada run empieza sin memoria.
 
 **Instrucción completa:** seguir la skill `.claude/skills/mente-observadora/SKILL.md`, pasos 0 a 8, en orden y sin saltarse ninguno.
 Leer sus `references/` cuando el paso lo indique.

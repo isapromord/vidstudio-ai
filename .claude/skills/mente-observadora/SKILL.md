@@ -5,7 +5,9 @@ description: Produce y publica La Mente Observadora (canal en español, UCXGyhNM
 
 # La Mente Observadora — un solo camino
 
-Cada semana: **1 largo 16:9 de 15-20 min + 7 Shorts 9:16 de 45-55 s**, todo en `output/<fecha>_<slug>/`.
+Cada ciclo: **1 largo 16:9 de 15-20 min + 7 Shorts 9:16 de 45-55 s**, todo en `output/<fecha>_<slug>/`.
+**Dos ciclos por semana (lunes y jueves) = 2 largos + 14 Shorts (2 al día).** Decisión del usuario del 2026-12-09.
+**Objetivo único: videos con el máximo potencial viral.** El canal es de Claude y se lleva como dueño. No importa cuánto tarde cada video; importan la investigación, el tema, el gancho, la miniatura y los enlaces.
 Repo `C:\Users\howar\Desktop\APPS\MIS APPS\vidstudio-ai`; Python siempre con `PYTHONIOENCODING=utf-8`.
 Modo en `canales/autopiloto.json`: `supervisado` = **una sola pausa, el guion**; `automatico` = ninguna.
 
@@ -34,11 +36,19 @@ Anotar qué funcionó en la producción previa (vistas a 7 días contra la media
 **2. Tema.** Skill `observatorio` (`python observatorio.py actualizar`, panel `canales/observatorio/panel_es.json`).
 Si NexLev o vidIQ fallan, cadena de fuentes de `canales/PLAYBOOK.md` §2b.
 Escribir `output/_temas/<hoy>/temas.json` con 3 candidatos y evidencia real (esquema en `references/datos.md`). Excluir temas ya producidos.
+**Criterio viral:** elegir por evidencia, nunca por intuición, en este orden:
+1. **Outliers:** videos del panel o de canales pequeños (`nexlev search_viral_videos_small_channels`) con vistas mucho mayores que los suscriptores de su canal, en los últimos 90 días.
+2. **Reglas CONFIRMADAS** del canal. Hoy son: Maquiavelo en el título (×2) y manipulación (×1.5).
+3. **Promesa o amenaza directa hacia "tú"**, que se entienda en 3 segundos.
+
+Cada candidato lleva el ID del outlier en el que se inspira y su cociente vistas/suscriptores.
 `python director.py temas --fecha <hoy>` → `python director.py elegir 1 --fecha <hoy>` (otro número solo si una regla CONFIRMADA lo justifica).
 
 **3. Guion.** Escribir `guion/guion.json` según `references/guion.md`, con:
 - `"arte"` en cada escena hero que tenga una obra real;
-- una sola `"prueba"` 80/20.
+- una sola `"prueba"` 80/20;
+- **gancho viral:** los primeros 3 s del largo y de cada Short abren con la amenaza o la promesa, sin introducción. El largo hace una "promesa de lista" (p. ej. "la ley 7 es la más peligrosa") que retenga hasta el final;
+- **cada Short termina** invitando al largo ("el análisis completo, en el video enlazado").
 
 `python director.py validate <carpeta>` hasta que pase.
 ✋ **Supervisado:** notificar "Guion listo: <tema>. Responde 'apruebo'" y esperar. Después: `python director.py approve <carpeta> guiones`.
@@ -76,7 +86,14 @@ Verificar en cada pieza:
 → `references/estilo.md`
 
 **8. Subir y cerrar.** → `references/publicar.md`
-- Poner `programar` en `copy/paquete.json` **sin dejar días vacíos**: el largo sale el día siguiente al último Short ya programado (buscarlo en `output/*/copy/paquete.json` + `publicado.json`; si no hay ninguno, hoy), y S1-S7 uno al día a continuación, a las 22:00Z (18:00 locales). Si algo ya subido debe moverse: `python publicar.py output/<carpeta> --reprogramar`.
+- **Calendario continuo.** Poner `programar` en `copy/paquete.json` sin dejar huecos libres:
+  - **Huecos:** Shorts a las **16:00Z y 22:00Z** (12:00 y 18:00 locales, 2 al día; la hora es HIPÓTESIS y se ajusta con el informe). El largo ocupa un hueco de **22:00Z**.
+  - **Orden:** buscar el último hueco ocupado en `output/*/copy/paquete.json` + `publicado.json`. Si no hay ninguno, el próximo hueco desde ahora. El largo va en el siguiente hueco de 22:00Z, y S1–S7 en los huecos libres que siguen.
+  - **Mover lo ya subido:** `python publicar.py output/<carpeta> --reprogramar`.
+- **Enlazar siempre** (obligatorio, para que el tráfico pase de un video a otro):
+  - `--enlazar`: cada Short apunta a su largo, y todos los videos quedan en la playlist;
+  - en la descripción del largo, "▶ Video anterior: <link del largo anterior>" antes de subir;
+  - pantalla final y comentarios fijados vía la tarea de Studio.
 - `python publicar.py output/<carpeta> --subir`, luego `--enlazar`; comprobar `publicado.json`.
 - `python aprendizaje.py actualizar --no-interactivo`.
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.

@@ -95,6 +95,11 @@ Verificar en cada pieza:
   - en la descripción del largo, "▶ Video anterior: <link del largo anterior>" antes de subir;
   - pantalla final y comentarios fijados vía la tarea de Studio.
 - `python publicar.py output/<carpeta> --subir`, luego `--enlazar`; comprobar `publicado.json`.
+- **Verificar miniaturas (obligatorio, exigencia del usuario del 2026-12-09):** ya ha pasado que se suban videos sin miniatura o con la equivocada.
+  - Ejecutar `python publicar.py output/<carpeta> --verificar --corregir`. Compara la miniatura que sirve YouTube en cada video (portada vertical en los Shorts) con su archivo local, y vuelve a subir la que no coincida.
+  - **Mirar** `output/<carpeta>/verificacion_miniaturas.jpg` (local a la izquierda, YouTube a la derecha).
+  - Si sigue saliendo `FALLAN`: PushNotification con las piezas, y parar.
+  - En el largo, comprobar en Studio que la A/B tiene sus 3 variantes.
 - `python aprendizaje.py actualizar --no-interactivo`.
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Notificar: "<tema> programado. Decisión: <regla y su dato>. Prueba: <variable>", más los pasos manuales de Studio.

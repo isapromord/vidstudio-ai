@@ -5,6 +5,7 @@ Uso:
   python publicar.py output/<produccion> --subir         # sube TODO como privado
   python publicar.py output/<produccion> --subir --pieza S1
   python publicar.py output/<produccion> --enlazar   # DESPUÉS de subir todo: link al largo en los Shorts + playlist
+  python publicar.py output/<produccion> --verificar --corregir   # DESPUÉS de subir: cada video lleva SU miniatura
   python publicar.py output/<produccion> --subir --programar 2026-11-10T14:00:00Z   # largo programado; Shorts privados
 
 Credenciales (NO están en el repo): coloca client_secret.json en ~/.vidstudio/
@@ -131,6 +132,74 @@ def enlazar(yt, carpeta, pq, hecho):
     print("  playlist: https://www.youtube.com/playlist?list=" + pid)
 
 
+def _huella(img, vertical):
+    """Imagen en gris reducida a 18x32 (Shorts) o 32x18 (largo) para comparar."""
+    from PIL import Image
+    return list(img.convert("L").resize((18, 32) if vertical else (32, 18), Image.BILINEAR).getdata())
+
+
+def verificar_miniaturas(yt, carpeta, pq, hecho, corregir=False, umbral=6.0):
+    """Comprueba que cada video subido lleva SU miniatura (y no la automática ni la de otra pieza).
+
+    Compara la miniatura que devuelve la API (fhd/maxres en el largo, shortsAspectRatio en los Shorts)
+    con el archivo local de copy/paquete.json: diferencia media de gris por píxel (0-255), OK si < umbral (medido 2026-12-09: la correcta ~0.1, la de otro Short del mismo estilo 21-32).
+    Con corregir=True vuelve a subir la que falle. Deja una hoja local|YouTube en verificacion_miniaturas.jpg.
+    Devuelve la lista de piezas que siguen mal (vacía = todo bien).
+    """
+    import glob, io, time, requests
+    from PIL import Image
+    from googleapiclient.http import MediaFileUpload
+    mal, filas = [], []
+    for k in [k for k in pq if k in hecho]:
+        p, vid = pq[k], hecho[k].rsplit("/", 1)[1]
+        vertical = p.get("formato") == "9:16"
+        local = Image.open(os.path.join(carpeta, p["miniatura"])).convert("RGB")
+        # Con prueba A/B en el largo, YouTube puede servir cualquiera de las variantes subidas en Studio.
+        validas = [local] + ([Image.open(x).convert("RGB") for x in sorted(glob.glob(os.path.join(carpeta, "largo", "ab_*.jpg")))]
+                             if not vertical else [])
+        for intento in (1, 2):
+            th = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
+            claves = ["shortsAspectRatio"] if vertical else ["fhd", "maxres", "standard", "high"]
+            dif, remota, motivo = 999.0, None, "YouTube no tiene portada vertical propia" if vertical else "sin miniatura"
+            for c in [c for c in claves if c in th]:
+                r = requests.get(th[c]["url"], timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+                if r.status_code != 200:
+                    continue
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                if not vertical and im.width * 9 < im.height * 16:  # 4:3 con bandas negras: quedarse con la franja 16:9
+                    h = im.width * 9 // 16
+                    im = im.crop((0, (im.height - h) // 2, im.width, (im.height - h) // 2 + h))
+                d = min(sum(abs(x - y) for x, y in zip(_huella(v, vertical), _huella(im, vertical))) / (18 * 32) for v in validas)
+                if d < dif:
+                    dif, remota, motivo = d, im, f"diferencia {d:.1f} ({c})"
+                if dif < umbral:
+                    break
+            if dif < umbral or not corregir or intento == 2:
+                break
+            print(f"  {k}: {motivo} -> vuelvo a subir la miniatura")
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(os.path.join(carpeta, p["miniatura"]))).execute()
+            time.sleep(20)  # YouTube tarda en servir la nueva
+        ok = dif < umbral
+        print(f"  {k} {vid}: {'OK' if ok else 'MAL'} ({motivo})")
+        if not ok:
+            mal.append(k)
+        alto = 480
+        par = [im.resize((int(im.width * alto / im.height), alto)) for im in (local, remota or Image.new("RGB", local.size, (90, 0, 0)))]
+        fila = Image.new("RGB", (par[0].width + par[1].width + 10, alto), (0, 160, 0) if ok else (200, 0, 0))
+        fila.paste(par[0], (0, 0)); fila.paste(par[1], (par[0].width + 10, 0))
+        filas.append(fila)
+    if filas:
+        hoja = Image.new("RGB", (max(f.width for f in filas), sum(f.height + 10 for f in filas)), (0, 0, 0))
+        y = 0
+        for f in filas:
+            hoja.paste(f, (0, y)); y += f.height + 10
+        hoja.thumbnail((1600, 99999))
+        hoja.save(os.path.join(carpeta, "verificacion_miniaturas.jpg"), quality=85)
+    json.dump({"fecha": time.strftime("%Y-%m-%d %H:%M"), "mal": mal, "ok": not mal},
+              open(os.path.join(carpeta, "verificacion_miniaturas.json"), "w"), indent=1)
+    return mal
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("carpeta")
@@ -142,6 +211,8 @@ def main():
     ap.add_argument("--canal", default="UCXGyhNMxudnwj8-po90wldg")  # La Mente Observadora
     ap.add_argument("--perfil", help="token por canal: 'watchful' usa ~/.vidstudio/token_watchful.json")
     ap.add_argument("--autorizar", action="store_true", help="solo autoriza el perfil e imprime el canal (id y nombre)")
+    ap.add_argument("--verificar", action="store_true", help="comprueba que cada video subido lleva su miniatura correcta")
+    ap.add_argument("--corregir", action="store_true", help="con --verificar: vuelve a subir las miniaturas que fallen")
     a = ap.parse_args()
     global IDIOMA
     IDIOMA = "en" if a.perfil == "watchful" else "es"
@@ -152,7 +223,7 @@ def main():
         return
     pq = json.load(open(os.path.join(a.carpeta, "copy", "paquete.json"), encoding="utf-8"))
     piezas = [k for k in pq if not a.pieza or k == a.pieza]
-    yt = servicio(a.perfil) if (a.subir or a.enlazar or a.reprogramar) else None
+    yt = servicio(a.perfil) if (a.subir or a.enlazar or a.reprogramar or a.verificar) else None
     if yt:
         ids = [c["id"] for c in yt.channels().list(part="id", mine=True).execute()["items"]]
         if a.perfil and a.canal == "UCXGyhNMxudnwj8-po90wldg":
@@ -161,6 +232,13 @@ def main():
             sys.exit(f"Canal equivocado: autorizado {ids}, esperado {a.canal}. Borra ~/.vidstudio/token.json y elige el canal correcto.")
     reg = os.path.join(a.carpeta, "publicado.json")
     hecho = json.load(open(reg)) if os.path.exists(reg) else {}
+    if a.verificar:
+        faltan = [k for k in pq if k not in hecho]
+        if faltan:
+            print("  sin subir todavía:", ", ".join(faltan))
+        mal = verificar_miniaturas(yt, a.carpeta, pq, hecho, corregir=a.corregir)
+        print("MINIATURAS OK" if not mal and not faltan else f"FALLAN: {mal + faltan}")
+        sys.exit(1 if (mal or faltan) else 0)
     if a.enlazar:
         enlazar(yt or servicio(a.perfil), a.carpeta, pq, hecho)
         return

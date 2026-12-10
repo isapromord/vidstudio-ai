@@ -118,7 +118,11 @@ Verificar en cada pieza:
 - **No doblar ni traducir títulos al inglés.** El texto en pantalla (subtítulos karaoke, titulares, citas) va grabado en español: audio o título en inglés sobre eso da mala experiencia y mala retención (no hay casos de éxito así). Si algún día se quiere público en inglés, se hace un video en inglés completo para Watchful; `legacy/doblar.py` sirve de base.
 - **Idioma:** todo video lleva `defaultLanguage=es` y `defaultAudioLanguage=es` (el 2026-12-10 había 35 de 42 marcados como inglés; corregido y fijado en Studio > Configuración > Valores de subida).
 - **Listas temáticas:** además de la playlist de la producción, añadir cada pieza a su lista temática de `canales/listas_tematicas.json`. La pestaña Inicio muestra tráiler (Maquiavelo vs Séneca), destacado para suscriptores (último largo) y la lista de largos de Maquiavelo; cambiar el destacado al publicar cada largo nuevo.
-- **Comunidad:** ideas listas (encuesta de dilema, votar el próximo tema, cita, "¿te ha pasado?", avance del largo, quiz), 2-3 por semana. Publicar en nombre del canal requiere el permiso del usuario: no publicar hasta tenerlo.
+- **Comunidad (permiso del usuario 2026-12-10): 3 publicaciones por semana, programadas, a las 23:00 UTC.** En cada ciclo del lunes Claude escribe `output/<prod>/comunidad/publicaciones.json` (esquema en `comunidad.py`), genera las tarjetas con `python comunidad.py output/<prod>` (mirarlas antes) y las programa en YouTube con Chrome (Crear > Publicación > Programar; la API no permite publicaciones). Rotación:
+  1. **Avance** (día después del largo): texto con el gancho del largo + enlace, con el video adjunto.
+  2. **Encuesta de dilema** (2 días después): situación cotidiana del tema del largo, 4 opciones; los resultados alimentan los próximos temas.
+  3. **Tarjeta de cita** (lunes siguiente): frase REAL y verificable con fuente (obra y autor), retrato de dominio público, pregunta para comentar.
+  Alternativas cuando convenga: "tú eliges el próximo video" (encuesta con 3 temas de la investigación), quiz "¿quién lo dijo?", "¿te ha pasado?". Sin enlaces externos ni pedir nada más que comentar o votar. El informe semanal anota los votos y comentarios de cada publicación.
 
 ## Recopilatorio mensual (decisión del usuario, 2026-12-10)
 El primer ciclo de cada mes añade un **recopilatorio largo de 45-60 min** con el material ya producido del tema más fuerte (hoy: "Todas las leyes de Maquiavelo…").

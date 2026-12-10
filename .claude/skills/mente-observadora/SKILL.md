@@ -114,6 +114,13 @@ Verificar en cada pieza:
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Notificar: "<tema> programado. Decisión: <regla y su dato>. Prueba: <variable>", más los pasos manuales de Studio.
 
+## Recopilatorio mensual (decisión del usuario, 2026-12-10)
+El primer ciclo de cada mes añade un **recopilatorio largo de 45-60 min** con el material ya producido del tema más fuerte (hoy: "Todas las leyes de Maquiavelo…").
+- Se monta con escenas y voz ya renderizadas de los largos anteriores: intro nueva de 60-90 s con gancho, transiciones y cierre nuevos, capítulos por ley.
+- Miniatura y título propios (3 variantes A/B como cualquier largo). Va al hueco de largo del ciclo, sin quitar el largo nuevo de la semana siguiente.
+- Enlaza en la descripción y en la pantalla final a los largos originales. Avisa en el informe cuántas horas de visualización sumó a 7 y 28 días: es la palanca para las 4.000/8.000 h.
+- Evitar el "contenido reutilizado" de YouTube: aporta estructura nueva (orden, intro, conexiones entre leyes), nunca un pegado sin cambios.
+
 ## Comandos útiles
 - `python estado.py`: panel de pendientes (`canales/ESTADO.md`). Responde a "¿cómo va?" leyéndolo primero.
 - `python director.py status <carpeta>`: inventario de lo que falta.

@@ -87,7 +87,7 @@ Verificar en cada pieza:
 
 **8. Subir y cerrar.** → `references/publicar.md`
 - **Calendario continuo.** Poner `programar` en `copy/paquete.json` sin dejar huecos libres:
-  - **Huecos:** Shorts a las **16:00Z y 22:00Z** (12:00 y 18:00 locales, 2 al día; la hora es HIPÓTESIS y se ajusta con el informe). El largo ocupa un hueco de **22:00Z**.
+  - **Huecos:** Shorts a las **18:00Z y 00:00Z** (14:00 y 20:00 en RD, 12:00 y 18:00 en México; 2 al día. HIPÓTESIS del 2026-12-09, ver `references/publicar.md`). El largo ocupa un hueco de **22:00Z**.
   - **Orden:** buscar el último hueco ocupado en `output/*/copy/paquete.json` + `publicado.json`. Si no hay ninguno, el próximo hueco desde ahora. El largo va en el siguiente hueco de 22:00Z, y S1–S7 en los huecos libres que siguen.
   - **Mover lo ya subido:** `python publicar.py output/<carpeta> --reprogramar`.
 - **Enlazar siempre** (obligatorio, para que el tráfico pase de un video a otro):

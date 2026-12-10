@@ -23,6 +23,7 @@ import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(RAIZ)  # vive en legacy/
 sys.path.insert(0, RAIZ)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

@@ -12,7 +12,15 @@ Credenciales (NO están en el repo): coloca client_secret.json en ~/.vidstudio/
 El primer --subir abre el navegador para autorizar; el token queda en ~/.vidstudio/token.json.
 Nunca se publica como público desde este script.
 """
-import argparse, json, os, sys
+import argparse, json, os, socket, sys
+
+# 2026-12-10: la ruta IPv6 a googleapis.com se cuelga en esta red (timeout 10060) y httplib2 la prueba primero.
+# Preferir IPv4 cuando exista; si no hay IPv4 se usa lo que haya. Afecta a todo script que importe publicar.
+_getaddrinfo = socket.getaddrinfo
+def _preferir_ipv4(*a, **k):
+    r = _getaddrinfo(*a, **k)
+    return [x for x in r if x[0] == socket.AF_INET] or r
+socket.getaddrinfo = _preferir_ipv4
 
 CARPETA_CRED = os.path.join(os.path.expanduser("~"), ".vidstudio")
 SECRET = os.path.join(CARPETA_CRED, "client_secret.json")
@@ -95,7 +103,8 @@ def enlazar(yt, carpeta, pq, hecho):
         sn["description"] = f"▶ {'Full analysis' if IDIOMA == 'en' else 'Análisis completo'}: {largo}\n\n" + sn["description"]
         yt.videos().update(part="snippet", body={"id": vid, "snippet": {
             "title": sn["title"], "description": sn["description"], "categoryId": sn["categoryId"],
-            "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", IDIOMA)}}).execute()
+            "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", IDIOMA),
+            "defaultAudioLanguage": IDIOMA}}).execute()
         print(" ", k, "descripción con link al largo")
     reg = os.path.join(carpeta, "playlist.json")
     if os.path.exists(reg):

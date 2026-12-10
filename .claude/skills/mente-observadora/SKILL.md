@@ -114,6 +114,13 @@ Verificar en cada pieza:
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Notificar: "<tema> programado. Decisión: <regla y su dato>. Prueba: <variable>", más los pasos manuales de Studio.
 
+## Doblaje al inglés y listas temáticas (decisión del usuario, 2026-12-10)
+- **Cada largo lleva versión en inglés en el MISMO video** (no se reactiva Watchful). Tras renderizar, Claude escribe `guion/guion_en.json` (traducción adaptada, escena por escena; mismo esquema que el de la producción 2026-12-07) y corre `python doblar.py output/<prod> --localizar`: genera `largo/audio_en.wav` encajado en la duración de cada escena (-14 LUFS) y pone título y descripción en inglés por API. Si `doblaje_en.json` lista escenas que no caben, acortar ese texto y repetir.
+- **Subir la pista en Studio:** Video > Idiomas > English > Audio. Comprimir antes a <10 MB (`ffmpeg -i audio_en.wav -ac 1 -c:a aac -b:a 72k audio_en.m4a`). El 2026-12-10 Studio NO ofrecía la opción de Audio (hipótesis: requiere el Programa de Socios). Mientras no aparezca, la pista queda lista en `largo/` y la tarea diaria de Studio vuelve a mirar; el día que aparezca, subir las pistas pendientes.
+- **Idioma:** todo video lleva `defaultLanguage=es` y `defaultAudioLanguage=es` (el 2026-12-10 había 35 de 42 marcados como inglés; corregido y fijado en Studio > Configuración > Valores de subida).
+- **Listas temáticas:** además de la playlist de la producción, añadir cada pieza a su lista temática de `canales/listas_tematicas.json` (largos de Maquiavelo, manipulación, Shorts de Maquiavelo, Shorts de manipulación, estoicismo). La pestaña Inicio del canal muestra tráiler (Maquiavelo vs Séneca), destacado para suscriptores (último largo) y la lista de largos de Maquiavelo; cambiar el destacado al publicar cada largo nuevo.
+- **Comunidad:** ideas listas (encuesta de dilema, votar el próximo tema, cita, "¿te ha pasado?", avance del largo, quiz), 2-3 por semana. Publicar en nombre del canal requiere el permiso del usuario: no publicar hasta tenerlo.
+
 ## Recopilatorio mensual (decisión del usuario, 2026-12-10)
 El primer ciclo de cada mes añade un **recopilatorio largo de 45-60 min** con el material ya producido del tema más fuerte (hoy: "Todas las leyes de Maquiavelo…").
 - Se monta con escenas y voz ya renderizadas de los largos anteriores: intro nueva de 60-90 s con gancho, transiciones y cierre nuevos, capítulos por ley.

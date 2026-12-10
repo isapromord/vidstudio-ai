@@ -101,10 +101,12 @@ Verificar en cada pieza:
   - Si sigue saliendo `FALLAN`: PushNotification con las piezas, y parar.
   - En el largo, comprobar en Studio que la A/B tiene sus 3 variantes.
 - `python aprendizaje.py actualizar --no-interactivo`.
+- `python estado.py`: rehace `canales/ESTADO.md`, el panel único de pendientes que mira el usuario.
 - Commit sin `output/` ni tokens, con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Notificar: "<tema> programado. Decisión: <regla y su dato>. Prueba: <variable>", más los pasos manuales de Studio.
 
 ## Comandos útiles
+- `python estado.py`: panel de pendientes (`canales/ESTADO.md`). Responde a "¿cómo va?" leyéndolo primero.
 - `python director.py status <carpeta>`: inventario de lo que falta.
 - `thumbs <carpeta>` y `copy <carpeta>`: regeneran miniaturas y copy por separado.
 - `<carpeta>` acepta solo el nombre dentro de `output/`.

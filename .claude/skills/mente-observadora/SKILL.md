@@ -32,16 +32,23 @@ Anotar qué funcionó en la producción previa (vistas a 7 días contra la media
 - Guardarlo en `output/<prod>/ab_resultado.json` y anotar la idea y el estilo ganadores (lateral / franja + ilustración) en `canales/aprendizaje/reglas.md`.
 - Con 3 resultados en la misma dirección, la regla pasa a CONFIRMADA y se actualiza `references/estilo.md`.
 - Revisar también las top nuevas del panel fijo (snapshot del Observatorio de hoy) por si apareció otro patrón.
+**Studio con Chrome (la API no da estos datos):**
+- **Shorts, "Vistos frente a deslizados":** en cada Short de la producción anterior, anotar el % que se quedó (no deslizó) en `output/<prod>/shorts_deslizados.json` `{S1: 72, ...}` junto con su tipo de gancho. El gancho con mejor % a lo largo de las semanas pasa a regla (3 resultados iguales = CONFIRMADA). Sin cifras de referencia públicas fiables: compararnos con nosotros mismos.
+- **Analytics → Investigación** ("Búsquedas de tus espectadores" y "Brechas de contenido"): copiar los términos en `output/_temas/<hoy>/studio_investigacion.md`. Una brecha de contenido del nicho vale como evidencia de tema igual que un outlier.
 
 **2. Tema.** Skill `observatorio` (`python observatorio.py actualizar`, panel `canales/observatorio/panel_es.json`).
 Si NexLev o vidIQ fallan, cadena de fuentes de `canales/PLAYBOOK.md` §2b.
+**Investigación gratis, siempre:**
+- `python investigar.py` → outliers en español de los últimos 30 días (multiplicador = vistas / mediana del canal), rivales del panel en español, autocompletado y Trends. Sale en `output/_temas/<hoy>/candidatos.json`. Usa el token del canal; ~2.500 unidades de cuota.
+- `python comentarios.py` → lee los comentarios top de esos outliers (yt-dlp, sin cuota) y deja preguntas, peticiones y las palabras que usa el público en `output/_temas/<hoy>/comentarios.md`. Las preguntas con más likes son temas y ganchos ya pedidos; las palabras repetidas van al título.
+- Leer los outliers con criterio: descartar falsos positivos (p. ej. "Marco Aurelio" Denegri, otro personaje; canales de 50 vistas de mediana inflan el multiplicador).
 Escribir `output/_temas/<hoy>/temas.json` con 3 candidatos y evidencia real (esquema en `references/datos.md`). Excluir temas ya producidos.
 **Criterio viral:** elegir por evidencia, nunca por intuición, en este orden:
 1. **Outliers:** videos del panel o de canales pequeños (`nexlev search_viral_videos_small_channels`) con vistas mucho mayores que los suscriptores de su canal, en los últimos 90 días.
 2. **Reglas CONFIRMADAS** del canal. Hoy son: Maquiavelo en el título (×2) y manipulación (×1.5).
 3. **Promesa o amenaza directa hacia "tú"**, que se entienda en 3 segundos.
 
-Cada candidato lleva el ID del outlier en el que se inspira y su cociente vistas/suscriptores.
+Cada candidato lleva el ID del outlier en el que se inspira, su multiplicador y, si existe, la pregunta del público (comentarios.md) o la brecha de Studio que lo respalda.
 `python director.py temas --fecha <hoy>` → `python director.py elegir 1 --fecha <hoy>` (otro número solo si una regla CONFIRMADA lo justifica).
 
 **3. Guion.** Escribir `guion/guion.json` según `references/guion.md`, con:
@@ -49,6 +56,8 @@ Cada candidato lleva el ID del outlier en el que se inspira y su cociente vistas
 - una sola `"prueba"` 80/20;
 - **gancho viral:** los primeros 3 s del largo y de cada Short abren con la amenaza o la promesa, sin introducción. El largo hace una "promesa de lista" (p. ej. "la ley 7 es la más peligrosa") que retenga hasta el final;
 - **cada Short termina** invitando al largo ("el análisis completo, en el video enlazado").
+- **5 tipos de gancho** (detalle en `references/guion.md`): escribir 2-3 opciones de gancho de tipo distinto para el largo y elegir la de menor riesgo de abandono. En los 7 Shorts, repartir al menos 3 tipos y anotar el tipo en `"gancho_tipo"` de la primera escena de cada Short, para medirlo con los deslizados.
+- **Shorts en bucle:** la última frase enlaza con la primera, para que la repetición se sienta continua (más vistas por usuario).
 
 `python director.py validate <carpeta>` hasta que pase.
 ✋ **Supervisado:** notificar "Guion listo: <tema>. Responde 'apruebo'" y esperar. Después: `python director.py approve <carpeta> guiones`.

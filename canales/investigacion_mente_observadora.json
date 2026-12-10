@@ -1,20 +1,27 @@
 {
-  "_nota": "Config de investigar.py. Los canales rivales aceptan @handle o ID 'UC…'. Los que no se resuelvan se avisan y se ignoran.",
+  "_nota": "Config de investigar.py. Los canales rivales aceptan @handle o ID 'UC…'. Los que no se resuelvan se avisan y se ignoran. Rivales = panel en español (2026-12-09). Keywords ordenadas por reglas CONFIRMADAS (Maquiavelo ×2, manipulación ×1.5).",
   "canal_propio": "UCXGyhNMxudnwj8-po90wldg",
   "keywords": [
+    "maquiavelo",
+    "manipulación psicológica",
     "estoicismo",
     "marco aurelio",
     "séneca",
     "psicología oscura",
-    "manipulación psicológica",
     "narcisista",
     "carl jung sombra",
-    "maquiavelo",
     "cómo detectar a un manipulador",
     "soledad estoicismo"
   ],
   "canales_rivales": [
-    "@CaminoImplacable",
+    "UCgHC2mqiSbCynTojrAaeVmA",
+    "UCrFPqxKlO0NG5s7dnSjLe7Q",
+    "UCkR1BKln40KD5j0CaUtTACg",
+    "UCBcDGvyL2F-TL65GDvayboQ",
+    "UCX_aaCZWQwq55a9XgGULe7A",
+    "UCgFYNcIHsSleOswEFo013XQ",
+    "UC3PVVjBLZpPNehAzIna5KeQ",
+    "UCIkxddeUgbm6HOJBJ1PdDOQ",
     "@MundoEstoico",
     "@UNPOCOMEJOR"
   ],
@@ -27,10 +34,21 @@
   "presupuesto_unidades": 2500,
   "umbral_multiplicador": 3,
   "max_shorts_seg": 180,
-  "cache_horas": {"search": 20, "channels": 72, "playlist": 12, "videos": 6},
+  "cache_horas": {
+    "search": 20,
+    "channels": 72,
+    "playlist": 12,
+    "videos": 6
+  },
   "trends": {
     "activo": true,
-    "geos": ["MX", "ES", "AR", "CO", "US"],
+    "geos": [
+      "MX",
+      "ES",
+      "AR",
+      "CO",
+      "US"
+    ],
     "timeframe": "today 3-m",
     "hl": "es-419",
     "pausa_seg": 4
@@ -39,6 +57,12 @@
     "activo": true,
     "gl": "MX",
     "hl": "es",
-    "sufijos": ["", " cómo", " por qué", " frases", " señales"]
+    "sufijos": [
+      "",
+      " cómo",
+      " por qué",
+      " frases",
+      " señales"
+    ]
   }
 }

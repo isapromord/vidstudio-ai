@@ -46,6 +46,17 @@ Al menos 3 capítulos, y la primera escena lleva `capitulo`. Cada escena tiene e
 7 Shorts de 100-130 palabras (con 105-114 salen 50-54 s). Cada uno sale de una ley distinta, con texto y escenas **nuevos**.
 Estructura: hook de 3 s, diagnóstico, contraste ("el débil reacciona / la mente observadora…"), cierre pidiendo guardar.
 Regla CONFIRMADA vigente: revisar `canales/aprendizaje/reglas.md` (p. ej. el nombre del pensador en el título).
+Bucle: la última frase deja la idea abierta y conecta con la primera (p. ej. cierra "…por eso, la próxima vez que te pidan algo," y el Short abre "nunca digas que sí de inmediato"). Si el bucle rompe el llamado al largo, el llamado va en el comentario fijado y en el enlace, no en la voz.
+
+## Ganchos: 5 tipos (idea tomada de la skill abierta claude-youtube, MIT)
+| Tipo (`gancho_tipo`) | Ejemplo | Riesgo de abandono |
+|---|---|---|
+| `amenaza` | "Si alguien te hace esta pregunta, te está manipulando." | bajo si es concreta |
+| `curiosidad` | "Maquiavelo escondió esta regla en una carta que casi le cuesta la vida." | bajo, si se paga pronto |
+| `problema` | "Dices que sí a todo y luego te odias por ello. Esto lo explica." | medio |
+| `historia` | "En 1513, un hombre torturado escribió el libro más peligroso de la historia." | medio-alto: necesita tensión en la 2ª frase |
+| `prueba_social` | "Los que más poder tienen hacen esto antes de responder." | medio |
+Reglas: la primera frase sola tiene que entenderse sin contexto; nada de saludos, "hoy vamos a ver" ni el nombre del canal; la promesa se paga antes de 20 s en el Short y el avance del largo se paga en el cierre.
 
 ## IDs
 `L01…` para el largo y `S1_01…` para los Shorts, todos únicos. Ningún `visual` puede repetirse.

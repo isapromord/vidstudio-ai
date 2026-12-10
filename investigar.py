@@ -22,7 +22,8 @@ Uso
   Opciones: --config RUTA  --dias N  --sin-trends  --sin-autocompletar  --sin-cache
 
 Clave
-  Pon tu clave de YouTube Data API v3 en el archivo .env de la raíz del repo como
+  Sin YOUTUBE_API_KEY usa el token OAuth del canal (el de publicar.py). Opcional:
+  pon tu clave de YouTube Data API v3 en el archivo .env de la raíz del repo como
   YOUTUBE_API_KEY=...   (el script nunca la imprime). Google Cloud Console > APIs >
   "YouTube Data API v3" > Credenciales > Clave de API.
 
@@ -146,8 +147,9 @@ class CuotaAgotada(Exception):
 class YouTube:
     """Cliente mínimo de la Data API v3 con caché en disco y control de cuota."""
 
-    def __init__(self, clave, base, presupuesto, cache_horas, usar_cache=True):
-        self.clave = clave
+    def __init__(self, clave, base, presupuesto, cache_horas, usar_cache=True, cred=None):
+        self.clave = clave or ""
+        self.cred = cred
         self.cache_dir = os.path.join(base, "_cache")
         self.ruta_cuota = os.path.join(base, "_cuota.json")
         self.presupuesto = presupuesto
@@ -169,9 +171,16 @@ class YouTube:
 
     def _http(self, endpoint, params):
         import requests
-        p = dict(params, key=self.clave)
+        p, cab = dict(params), {}
+        if self.clave:
+            p["key"] = self.clave
+        else:  # sin clave: usa el token OAuth del canal (el mismo de publicar.py), sin mostrarlo
+            if not self.cred.valid:
+                from google.auth.transport.requests import Request
+                self.cred.refresh(Request())
+            cab["Authorization"] = "Bearer " + self.cred.token
         try:
-            r = requests.get(API + endpoint, params=p, timeout=30)
+            r = requests.get(API + endpoint, params=p, headers=cab, timeout=30)
         except Exception as e:
             raise RuntimeError(f"YouTube API {endpoint}: {type(e).__name__}: {str(e).replace(self.clave, '***')}")
         if r.status_code != 200:
@@ -712,10 +721,11 @@ def main(argv=None):
         except ImportError:
             pass
         clave = os.environ.get("YOUTUBE_API_KEY", "").strip()
-        if not clave:
-            sys.exit("ERROR: falta YOUTUBE_API_KEY. Añádela tú al archivo .env de la raíz del repo "
-                     "(YOUTUBE_API_KEY=...) o prueba con --simular.")
-        yt = YouTube(clave, base, presupuesto, cfg.get("cache_horas", {}), usar_cache=not a.sin_cache)
+        cred = None
+        if not clave:  # sin clave de API: usar el token OAuth del canal que ya autoriza publicar.py
+            import publicar
+            cred = publicar.credenciales(interactivo=False)
+        yt = YouTube(clave, base, presupuesto, cfg.get("cache_horas", {}), usar_cache=not a.sin_cache, cred=cred)
 
     t0 = ahora()
     previos = snapshots_previos(base, a.fecha)

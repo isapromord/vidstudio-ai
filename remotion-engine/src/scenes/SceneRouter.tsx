@@ -2,6 +2,7 @@ import React from "react";
 import type { BrandPalette, SceneSpec } from "../types/schema";
 import { DataInsightScene } from "./DataInsightScene";
 import { HeroParallaxScene } from "./HeroParallaxScene";
+import { IllustrationScene } from "./IllustrationScene";
 import { HistoricalArchiveScene } from "./HistoricalArchiveScene";
 import { KineticQuoteScene } from "./KineticQuoteScene";
 import { LawChapterCardScene } from "./LawChapterCardScene";
@@ -27,6 +28,8 @@ export const SceneRouter: React.FC<SceneRouterProps> = ({
   language = "en",
 }) => {
   switch (scene.archetype) {
+    case "illustration":
+      return <IllustrationScene scene={scene} palette={palette} format={format} />;
     case "hero_parallax":
       return <HeroParallaxScene scene={scene} palette={palette} format={format} language={language} />;
     case "machiavelli_stoic_duel":

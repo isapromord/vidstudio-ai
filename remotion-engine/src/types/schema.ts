@@ -10,7 +10,8 @@ export type SceneArchetype =
   | "psychological_scale"
   | "historical_archive"
   | "data_insight"
-  | "stoic_command_cta";
+  | "stoic_command_cta"
+  | "illustration";
 
 export interface BrandPalette {
   primary: string;
@@ -71,6 +72,7 @@ export interface SceneSpec {
   headline: string;
   subheadline?: string;
   heroImage?: string; // relative path inside public/active_render/
+  heroImages?: string[]; // illustration: varias imágenes de la escena, en orden
   highlightWords?: string[];
   diagramNodes?: DiagramNode[];
   comparison?: ComparisonSpec;

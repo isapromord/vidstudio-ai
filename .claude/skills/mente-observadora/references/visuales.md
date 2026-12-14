@@ -1,11 +1,18 @@
 # Visuales: gratis, sin IA de pago
 
-Solo las **escenas hero** de `guion/scene_plan.json` llevan imagen: unas 15, que son 8 del largo y la primera de cada Short. El resto son animaciones de Remotion hechas en código, en `remotion-engine/src/scenes/`. Esas escenas son:
-- `DataInsight`, `HeroParallax`, `HistoricalArchive`, `KineticQuote`, `LawChapterCard`;
-- `MachiavelliStoicDuel`, `PsychologicalScale`, `StoicCommandCTA`, `TacticDiagramSVG`, `WeakVsStoicMatrix`.
+**Desde 2026-12-13: una ilustración por cada ~6 s de narración** (exigencia del usuario: "las animaciones son las mismas en todos los videos"). Los canales nuevos que crecen usan ilustraciones a pantalla completa, una distinta cada pocos segundos, con movimiento de cámara.
+- `script_dna.py plan` asigna `illustration` a casi todas las escenas, con 1-4 imágenes cada una (`L05`, `L05_b`, `L05_c`…) y la lista completa en `imagenes_plan`.
+  - Plantillas de código solo en: capítulos (`law_chapter_card`), el cierre del largo (`stoic_command_cta`) y 1 de cada ~6 escenas del largo (lista o comparación).
+  - Los Shorts son 100 % ilustrados, sin tarjeta de cierre.
+- `IllustrationScene` (Remotion): imagen a pantalla completa; cambia de encuadre cada ~3 s (acercar, alejar, paneo, primer plano del tercio superior) y hace un fundido corto entre imágenes. Sin marcos ni rótulos.
+- **Estilo del episodio:** `guion.json` → `"estilo_visual"`: `pintura` (cálida, por defecto), `grabado`, `rojo` u `oscuro` (el anterior). Debe coincidir con el estilo de la miniatura A del largo, para que clic y video se vean iguales.
+- **Prompts:** si una escena tiene `"visuales": [..]` (uno por imagen), se usan; si no, se derivan de `"visual"` con otro encuadre (primer plano, plano general, detalle). Escribir `visuales` en las escenas largas da mucha más variedad: hacerlo siempre que se pueda.
+- **Maquiavelo:** pelo corto oscuro, sin barba, rostro delgado, túnica negra (`generar_imagenes.py` lo añade solo cuando el prompt lo nombra).
+- **Tiempo:** ~170 imágenes por producción a ~30 s cada una (~1,5 h). Lo corre el piloto: no importa que tarde.
+- Antes del render: hoja de contacto de ~20 imágenes al azar y **mirarla**.
 
 ## Orden de prioridad
-1. **Arte real** (`buscar_arte.py`): bustos, retratos y cuadros de Wikimedia Commons, unos 5 s por imagen.
+1. **Arte real** (`buscar_arte.py`), solo en las escenas con `"arte"` (retrato real clave); con estilos cálidos (`pintura`, `rojo`) usar poco, porque su etalonaje es frío: bustos, retratos y cuadros de Wikimedia Commons, unos 5 s por imagen.
    - Licencias aceptadas: Public domain, CC0, CC BY y CC BY-SA. Con CC BY y CC BY-SA el crédito es obligatorio.
    - Toma el mejor entre los 3 resultados más relevantes y recorta a 16:9 o 9:16 subiendo el encuadre hacia las caras.
    - Aplica el **etalonaje del canal** (desatura, oscurece, azul frío y viñeta) para que foto, cuadro y grabado parezcan una sola pieza. `--sin-grado` lo quita.

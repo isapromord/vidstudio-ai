@@ -43,6 +43,11 @@ Si NexLev o vidIQ fallan, cadena de fuentes de `canales/PLAYBOOK.md` §2b.
 - `python comentarios.py` → lee los comentarios top de esos outliers (yt-dlp, sin cuota) y deja preguntas, peticiones y las palabras que usa el público en `output/_temas/<hoy>/comentarios.md`. Las preguntas con más likes son temas y ganchos ya pedidos; las palabras repetidas van al título.
 - Leer los outliers con criterio: descartar falsos positivos (p. ej. "Marco Aurelio" Denegri, otro personaje; canales de 50 vistas de mediana inflan el multiplicador).
 Escribir `output/_temas/<hoy>/temas.json` con 3 candidatos y evidencia real (esquema en `references/datos.md`). Excluir temas ya producidos.
+**Temas aprobados por el usuario (estudio de canales nuevos, 2026-12-13), para probar y medir:**
+- Alternar los largos de Maquiavelo con **relaciones vistas por Carl Jung** (público femenino: "A los hombres no les importa…", 662K en un canal de 61 días) y **"lo que nadie te dice después de los 50"** (edad, familia, respeto: 566K y 349K).
+- Serie de Shorts **"Te están manipulando"**: cómo te manipulan las empresas, la publicidad o el trabajo, con historia real y fecha ("Te dieron dos días libres por un solo motivo", 1,4M; Influencia Mental: 121K subs en 67 días). 1 de cada 4 Shorts.
+- Ganchos **"3 cosas… y la tercera…"** (promesa que obliga a quedarse: "Hay tres momentos en los que debes quedarte callado, y el tercero puede ahorrarte años de sufrimiento", 1,6M).
+- El **primer recopilatorio** de 60-90 min ("para escuchar antes de dormir") se adelanta al próximo ciclo; luego, uno al mes.
 **Criterio viral:** elegir por evidencia, nunca por intuición, en este orden:
 1. **Outliers:** videos del panel o de canales pequeños (`nexlev search_viral_videos_small_channels`) con vistas mucho mayores que los suscriptores de su canal, en los últimos 90 días.
 2. **Reglas CONFIRMADAS** del canal. Hoy son: Maquiavelo en el título (×2) y manipulación (×1.5).
@@ -52,7 +57,9 @@ Cada candidato lleva el ID del outlier en el que se inspira, su multiplicador y,
 `python director.py temas --fecha <hoy>` → `python director.py elegir 1 --fecha <hoy>` (otro número solo si una regla CONFIRMADA lo justifica).
 
 **3. Guion.** Escribir `guion/guion.json` según `references/guion.md`, con:
-- `"arte"` en cada escena hero que tenga una obra real;
+- `"estilo_visual"` del episodio (`pintura`, `grabado` o `rojo`), el mismo que la miniatura A;
+- `"visuales": [..]` en las escenas largas, un prompt por cada ~6 s, con escenas distintas (no el mismo plano repetido);
+- `"arte"` solo en las escenas que necesitan un retrato real;
 - una sola `"prueba"` 80/20;
 - **gancho viral:** los primeros 3 s del largo y de cada Short abren con la amenaza o la promesa, sin introducción. El largo hace una "promesa de lista" (p. ej. "la ley 7 es la más peligrosa") que retenga hasta el final;
 - **cada Short termina** invitando al largo ("el análisis completo, en el video enlazado").
@@ -62,11 +69,11 @@ Cada candidato lleva el ID del outlier en el que se inspira, su multiplicador y,
 `python director.py validate <carpeta>` hasta que pase.
 ✋ **Supervisado:** notificar "Guion listo: <tema>. Responde 'apruebo'" y esperar. Después: `python director.py approve <carpeta> guiones`.
 
-**4. Imágenes hero** (solo las de `scene_plan.json`; el resto es animación en código). Detalle en `references/visuales.md`.
+**4. Ilustraciones** (una por cada ~6 s de narración, desde 2026-12-13). Detalle en `references/visuales.md`.
 ```
-python script_dna.py plan <carpeta> --hero-budget 8          # crea guion/scene_plan.json
+python script_dna.py plan <carpeta>                          # crea guion/scene_plan.json con imagenes_plan
 python buscar_arte.py <carpeta>                              # arte de dominio público + créditos, ~5 s/imagen
-C:\Users\howar\sd-local\Scripts\python.exe generar_imagenes.py <carpeta>   # Z-Image local, solo lo que falte, ~40 s/imagen
+C:\Users\howar\sd-local\Scripts\python.exe generar_imagenes.py <carpeta>   # Z-Image local, solo lo que falte, ~30 s/imagen (~1,5 h)
 ```
 **Mirar** las imágenes en una hoja de contacto (ffmpeg `hstack`). Si una no encaja, cambiar su `arte`, o quitarlo y regenerar.
 

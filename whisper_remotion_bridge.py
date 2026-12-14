@@ -379,6 +379,17 @@ def prepare_remotion_bundle(
             shutil.copyfile(hero_src, os.path.join(ACTIVE_PUBLIC, dst_name))
             hero_rel = f"active_render/{dst_name}"
 
+        # illustration: varias imágenes por escena (L05, L05_b…), cada una copiada a active_render/
+        hero_list = []
+        for k, rel in enumerate(sp.get("hero_images") or []):
+            cand = os.path.join(base_prod_dir, rel) if base_prod_dir else None
+            if cand and os.path.isfile(cand):
+                dst_name = f"ill_{eg['id']}_{k}{os.path.splitext(cand)[1] or '.png'}"
+                shutil.copyfile(cand, os.path.join(ACTIVE_PUBLIC, dst_name))
+                hero_list.append(f"active_render/{dst_name}")
+        if archetype == "illustration" and not hero_list:
+            archetype = "hero_parallax" if hero_rel else "kinetic_quote"
+
         # Si el arquetipo es hero_parallax pero no hay imagen, degradar a kinetic_quote
         if archetype == "hero_parallax" and not hero_rel:
             archetype = "kinetic_quote"
@@ -394,6 +405,7 @@ def prepare_remotion_bundle(
             "headline": sp.get("headline") or eg.get("capitulo") or eg["narracion"][:48],
             "subheadline": sp.get("subheadline"),
             "heroImage": hero_rel,
+            "heroImages": hero_list or None,
             "highlightWords": sp.get("highlight_words", []),
             "diagramNodes": sp.get("diagram_nodes"),
             "comparison": sp.get("comparison"),

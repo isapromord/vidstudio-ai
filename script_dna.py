@@ -22,6 +22,10 @@ import sys
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 
+SEG_POR_IMAGEN = 6.0   # una ilustración por cada ~6 s de narración (estudio 2026-12-13)
+PLANTILLA_CADA = 6     # en el largo, 1 de cada ~6 escenas usa una plantilla de código (lista/comparación)
+ENCUADRES = ["Close-up of the face, same scene:", "Wide establishing shot, same scene:", "Detail shot of the hands and objects, same scene:"]
+
 ROTATION_ARCHETYPES = [
     "tactic_diagram_svg",
     "machiavelli_stoic_duel",
@@ -116,47 +120,48 @@ def plan_production(carpeta_arg, hero_budget=8):
     }
 
     hero_prompts = []
+    imagenes_plan = []
 
-    # 1. Planificar LARGO (16:9)
+    def imagenes_de(e, fmt):
+        """1 ilustración por ~SEG_POR_IMAGEN s de narración (estimada a ~150 palabras/min), entre 1 y 4."""
+        seg = len((e.get("narracion") or "").split()) / 2.5
+        n = max(1, min(4, round(seg / SEG_POR_IMAGEN)))
+        prompts = [v for v in (e.get("visuales") or []) if v][:n]
+        base = e.get("visual", "") or (prompts[0] if prompts else "")
+        while len(prompts) < n:
+            prompts.append(f"{ENCUADRES[len(prompts) % len(ENCUADRES)]} {base}" if prompts or not base else base)
+        rutas = []
+        for k, vis in enumerate(prompts):
+            nombre = e["id"] if k == 0 else f"{e['id']}_{'bcd'[k - 1]}"
+            rutas.append(f"imagenes/{nombre}.png")
+            imagenes_plan.append({"archivo": nombre, "fmt": fmt, "visual": vis})
+        plan["hero_scenes"].append(e["id"])
+        hero_prompts.append((e["id"], fmt, base))
+        return rutas
+
+    # 1. LARGO (16:9): ilustración por escena; plantillas de código solo en capítulos, cierre y 1 de cada ~6
     largo_escenas = guion["largo"]["escenas"]
     n_largo = len(largo_escenas)
-    # Seleccionar exactamente <= hero_budget índices distribuidos (siempre 0 y último + capítulos clave)
-    hero_indices = {0, n_largo - 1}
-    cap_indices = [i for i, e in enumerate(largo_escenas) if i > 0 and e.get("capitulo")]
-    step = max(1, len(cap_indices) // max(1, hero_budget - 2)) if cap_indices else max(1, n_largo // max(1, hero_budget))
-    for idx in cap_indices[::step]:
-        if len(hero_indices) < hero_budget:
-            hero_indices.add(idx)
-    while len(hero_indices) < min(hero_budget, n_largo):
-        cand = int(len(hero_indices) * n_largo / hero_budget)
-        hero_indices.add(min(n_largo - 1, cand))
-
     planned_largo = []
     rot_cursor = 0
-    prev_arch = None
     law_counter = 0
+    sin_plantilla = 0
 
     for i, e in enumerate(largo_escenas):
-        is_hero = i in hero_indices
+        imgs = None
         if i == n_largo - 1:
             arch = "stoic_command_cta"
-        elif is_hero:
-            arch = "hero_parallax"
         elif e.get("capitulo") and i > 0:
             law_counter += 1
             arch = "law_chapter_card"
-        else:
+        elif i > 0 and sin_plantilla >= PLANTILLA_CADA - 1:
             arch = ROTATION_ARCHETYPES[rot_cursor % len(ROTATION_ARCHETYPES)]
-            if arch == prev_arch:
-                rot_cursor += 1
-                arch = ROTATION_ARCHETYPES[rot_cursor % len(ROTATION_ARCHETYPES)]
             rot_cursor += 1
-
-        prev_arch = arch
-        img_rel = f"imagenes/{e['id']}.png"
-        if is_hero:
-            plan["hero_scenes"].append(e["id"])
-            hero_prompts.append((e["id"], "16:9", e.get("visual", "")))
+            sin_plantilla = 0
+        else:
+            arch = "illustration"
+            imgs = imagenes_de(e, "16:9")
+            sin_plantilla += 1
 
         planned_largo.append({
             "id": e["id"],
@@ -164,8 +169,9 @@ def plan_production(carpeta_arg, hero_budget=8):
             "capitulo": e.get("capitulo"),
             "law_number": f"LAW #{law_counter}" if arch == "law_chapter_card" else None,
             "archetype": arch,
-            "is_hero_image": is_hero,
-            "hero_image_path": img_rel if is_hero else None,
+            "is_hero_image": bool(imgs),
+            "hero_image_path": imgs[0] if imgs else None,
+            "hero_images": imgs,
             "headline": _pick_headline(e),
             "subheadline": (e.get("narracion") or "")[:95],
             "highlight_words": _extract_highlight_words(e.get("narracion")),
@@ -173,30 +179,28 @@ def plan_production(carpeta_arg, hero_budget=8):
 
     plan["piezas"]["largo"] = {"formato": "16:9", "escenas": planned_largo}
 
-    # 2. Planificar SHORTS (9:16) — solo 1 imagen hero por Short (S*_01) + 4 escenas Remotion
-    short_cycle = ["tactic_diagram_svg", "machiavelli_stoic_duel", "weak_vs_stoic_matrix", "stoic_command_cta"]
+    # 2. SHORTS (9:16): 100 % ilustrados (sin tarjeta de cierre: el final enlaza con el principio)
     for s in guion.get("shorts", []):
         sid = s["id"]
         escenas_s = []
         for idx, e in enumerate(s["escenas"]):
-            is_hero = idx == 0
-            arch = "hero_parallax" if is_hero else short_cycle[(idx - 1) % len(short_cycle)]
-            img_rel = f"imagenes/{e['id']}.png"
-            if is_hero:
-                plan["hero_scenes"].append(e["id"])
-                hero_prompts.append((e["id"], "9:16", e.get("visual", "")))
+            imgs = imagenes_de(e, "9:16")
             escenas_s.append({
                 "id": e["id"],
                 "fase": e.get("fase", "diagnostico"),
                 "capitulo": s.get("miniatura", {}).get("texto") if idx == 0 else None,
-                "archetype": arch,
-                "is_hero_image": is_hero,
-                "hero_image_path": img_rel if is_hero else None,
+                "archetype": "illustration",
+                "is_hero_image": True,
+                "hero_image_path": imgs[0],
+                "hero_images": imgs,
                 "headline": _pick_headline(e),
                 "subheadline": (e.get("narracion") or "")[:85],
                 "highlight_words": _extract_highlight_words(e.get("narracion")),
             })
         plan["piezas"][sid] = {"formato": "9:16", "escenas": escenas_s}
+    plan["imagenes_plan"] = imagenes_plan
+    plan["estilo_visual"] = guion.get("estilo_visual") or guion["largo"].get("estilo_visual") or "pintura"
+    hero_indices = [x for x in planned_largo if x["is_hero_image"]]
 
     out_json = os.path.join(carpeta, "guion", "scene_plan.json")
     with open(out_json, "w", encoding="utf-8") as f:
@@ -204,9 +208,9 @@ def plan_production(carpeta_arg, hero_budget=8):
 
     os.makedirs(os.path.join(carpeta, "flow"), exist_ok=True)
     hoja = [
-        f"# Hoja de Imágenes Hero v2 ({len(hero_prompts)} imágenes totales en vez de ~434)",
+        f"# Hoja de imágenes ({len(imagenes_plan)} ilustraciones en {len(hero_prompts)} escenas)",
         "",
-        "Solo estas escenas requieren imagen generada; el resto se anima 100% en Remotion.",
+        "Una ilustración por cada ~6 s de narración; capítulos, cierre y 1 de cada ~6 escenas del largo son plantillas de código.",
         "",
     ]
     for eid, fmt, vis in hero_prompts:
@@ -216,8 +220,8 @@ def plan_production(carpeta_arg, hero_budget=8):
         f.write("\n".join(hoja))
 
     print(
-        f"OK Scene Plan -> {out_json} | largo={n_largo} escenas ({len(hero_indices)} hero) "
-        f"| shorts={len(guion.get('shorts', []))} | TOTAL hero images={len(hero_prompts)}"
+        f"OK Scene Plan -> {out_json} | largo={n_largo} escenas ({len(hero_indices)} ilustradas) "
+        f"| shorts={len(guion.get('shorts', []))} | ilustraciones={len(imagenes_plan)}"
     )
     return out_json
 

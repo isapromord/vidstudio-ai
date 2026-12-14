@@ -5,12 +5,14 @@
   "tema": "…",
   "prueba": {"variable": "<una sola variable>", "piezas": ["<pieza>"]},
   "largo": {
+    "estilo_visual": "pintura|grabado|rojo|oscuro (el mismo estilo que la miniatura A; vale aquí o en la raíz)",
     "titulo_opciones": ["5 opciones"], "titulo": "≤100 caracteres",
     "descripcion": "2 primeras líneas con la keyword principal…",
     "tags": ["15-20"], "hashtags": ["#3 oficiales"],
     "miniatura": {"texto": "2-5 PALABRAS", "palabra": "clave (caja amarilla)", "escena": "L03", "duelo": true},
     "escenas": [{"id": "L01", "fase": "hook|ley|cierre", "capitulo": "solo al iniciar capítulo",
                  "narracion": "texto narrado", "visual": "descripción visual única, en inglés",
+                 "visuales": ["un prompt en inglés por cada ~6 s de narración (opcional; si falta se deriva de visual)"],
                  "arte": "búsqueda en inglés de una obra real (opcional)"}]
   },
   "shorts": [{"id": "S1", "titulo": "…", "descripcion": "…", "tags": [], "hashtags": ["#shorts", "…"],

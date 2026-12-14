@@ -17,6 +17,17 @@ import argparse, json, os, sys, time
 # SDXL base y Juggernaut XL lo ignoraban; FLUX.2 klein 4B se veía bien pero tardaba ~120 s.
 MODELO = "Tongyi-MAI/Z-Image-Turbo"
 ESTILO = "Dark cinematic photograph, chiaroscuro lighting, film grain, no text."
+# Estilo del episodio (guion.json → "estilo_visual"), el mismo de las miniaturas de miniaturas_ia.py (estudio 2026-12-13)
+ESTILOS = {
+    "oscuro": ESTILO,
+    "pintura": "Warm cinematic digital painting, golden and amber light, rich detail, painterly brush strokes, "
+               "Renaissance Italy atmosphere, full frame composition, no text, no letters.",
+    "grabado": "Vintage sepia pen-and-ink engraving illustration, fine cross-hatching, aged parchment texture, "
+               "classic 19th century book illustration, full frame, no text, no letters.",
+    "rojo": "Dramatic epic digital painting, intense red and orange light, glowing embers, high contrast, cinematic, "
+            "painterly, full frame, no text, no letters.",
+}
+MAQUIAVELO = "Niccolò Machiavelli has short cropped dark hair, a clean-shaven narrow face, thin lips and a black Renaissance robe."
 TAMANOS = {"16:9": (1344, 768), "9:16": (768, 1344)}
 
 
@@ -43,13 +54,19 @@ def main():
 
     carpeta = a.carpeta if os.path.isdir(a.carpeta) else os.path.join("output", a.carpeta)
     todas = escenas(carpeta)
+    ruta_plan = os.path.join(carpeta, "guion", "scene_plan.json")
+    plan = json.load(open(ruta_plan, encoding="utf-8")) if os.path.exists(ruta_plan) else {}
+    guion = json.load(open(os.path.join(carpeta, "guion", "guion.json"), encoding="utf-8"))
+    estilo = ESTILOS.get(guion.get("estilo_visual") or guion.get("largo", {}).get("estilo_visual") or plan.get("estilo_visual") or "oscuro", ESTILO)
+    if plan.get("imagenes_plan"):  # ilustración por escena (varias por escena: L05, L05_b, L05_c…)
+        todas = [(x["archivo"], x["fmt"], x["visual"]) for x in plan["imagenes_plan"]]
     if a.ids:
-        quiero = set(a.ids.split(","))
+        ids = set(a.ids.split(","))
+        quiero = {t[0] for t in todas if t[0] in ids or t[0].split("_")[0] in ids or t[0].rsplit("_", 1)[0] in ids}
     else:
-        plan = os.path.join(carpeta, "guion", "scene_plan.json")
-        if not os.path.exists(plan):
+        if not plan:
             sys.exit("Falta guion/scene_plan.json: ejecuta antes `python script_dna.py plan <carpeta>` o pasa --ids")
-        quiero = set(json.load(open(plan, encoding="utf-8"))["hero_scenes"])
+        quiero = {t[0] for t in todas} if plan.get("imagenes_plan") else set(plan["hero_scenes"])
     trabajo = [t for t in todas if t[0] in quiero]
     faltan = quiero - {t[0] for t in trabajo}
     if faltan:
@@ -60,7 +77,7 @@ def main():
         trabajo = [t for t in trabajo if not os.path.exists(os.path.join(destino, t[0] + ".png"))]
     if a.prueba or not trabajo:
         for eid, fmt, vis in trabajo:
-            print(f"{eid} ({fmt}): {vis}. {ESTILO}")
+            print(f"{eid} ({fmt}): {vis}. {estilo}")
         print(f"{len(trabajo)} imágenes por generar")
         return
 
@@ -85,7 +102,7 @@ def main():
         for v in range(1, a.variantes + 1):
             t0 = time.time()
             seed = a.seed + i * 100 + v
-            img = pipe(prompt=f"{vis}. {ESTILO}", width=w, height=h,
+            img = pipe(prompt=f"{vis}. {MAQUIAVELO if 'achiavel' in vis or 'Florentine' in vis else ''} {estilo}", width=w, height=h,
                        num_inference_steps=a.steps, guidance_scale=0.0,
                        generator=torch.Generator("cpu").manual_seed(seed)).images[0]
             ruta = os.path.join(cand, f"{eid}_{v}.png")

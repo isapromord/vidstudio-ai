@@ -121,18 +121,20 @@ def plan_production(carpeta_arg, hero_budget=8):
 
     hero_prompts = []
     imagenes_plan = []
+    # el recopilatorio (60-90 min) puede ir algo más lento: "seg_por_imagen": 8 en guion.json
+    seg_img = float(guion.get("seg_por_imagen") or guion["largo"].get("seg_por_imagen") or SEG_POR_IMAGEN)
 
     def imagenes_de(e, fmt):
-        """1 ilustración por ~SEG_POR_IMAGEN s de narración (estimada a ~150 palabras/min), entre 1 y 4."""
+        """1 ilustración por ~seg_img s de narración (estimada a ~150 palabras/min), entre 1 y 8."""
         seg = len((e.get("narracion") or "").split()) / 2.5
-        n = max(1, min(4, round(seg / SEG_POR_IMAGEN)))
+        n = max(1, min(8, round(seg / seg_img)))
         prompts = [v for v in (e.get("visuales") or []) if v][:n]
         base = e.get("visual", "") or (prompts[0] if prompts else "")
         while len(prompts) < n:
             prompts.append(f"{ENCUADRES[len(prompts) % len(ENCUADRES)]} {base}" if prompts or not base else base)
         rutas = []
         for k, vis in enumerate(prompts):
-            nombre = e["id"] if k == 0 else f"{e['id']}_{'bcd'[k - 1]}"
+            nombre = e["id"] if k == 0 else f"{e['id']}_{'bcdefgh'[k - 1]}"
             rutas.append(f"imagenes/{nombre}.png")
             imagenes_plan.append({"archivo": nombre, "fmt": fmt, "visual": vis})
         plan["hero_scenes"].append(e["id"])

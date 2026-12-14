@@ -9,6 +9,7 @@
 - **Prompts:** si una escena tiene `"visuales": [..]` (uno por imagen), se usan; si no, se derivan de `"visual"` con otro encuadre (primer plano, plano general, detalle). Escribir `visuales` en las escenas largas da mucha más variedad: hacerlo siempre que se pueda.
 - **Maquiavelo:** pelo corto oscuro, sin barba, rostro delgado, túnica negra (`generar_imagenes.py` lo añade solo cuando el prompt lo nombra).
 - **Tiempo:** ~170 imágenes por producción a ~30 s cada una (~1,5 h). Lo corre el piloto: no importa que tarde.
+- **Recopilatorio:** el mismo estilo ilustrado, con `"seg_por_imagen": 8` en `guion.json` (~600 imágenes, ~5 h). Ver la sección del recopilatorio en `SKILL.md`.
 - Antes del render: hoja de contacto de ~20 imágenes al azar y **mirarla**.
 
 ## Orden de prioridad

@@ -135,12 +135,15 @@ Verificar en cada pieza:
   3. **Tarjeta de cita** (lunes siguiente): frase REAL y verificable con fuente (obra y autor), retrato de dominio público, pregunta para comentar.
   Alternativas cuando convenga: "tú eliges el próximo video" (encuesta con 3 temas de la investigación), quiz "¿quién lo dijo?", "¿te ha pasado?". Sin enlaces externos ni pedir nada más que comentar o votar. El informe semanal anota los votos y comentarios de cada publicación.
 
-## Recopilatorio mensual (decisión del usuario, 2026-12-10)
-El primer ciclo de cada mes añade un **recopilatorio largo de 45-60 min** con el material ya producido del tema más fuerte (hoy: "Todas las leyes de Maquiavelo…").
-- Se monta con escenas y voz ya renderizadas de los largos anteriores: intro nueva de 60-90 s con gancho, transiciones y cierre nuevos, capítulos por ley.
-- Miniatura y título propios (3 variantes A/B como cualquier largo). Va al hueco de largo del ciclo, sin quitar el largo nuevo de la semana siguiente.
+## Recopilatorio mensual (decisión del usuario, 2026-12-10; estilo ilustrado desde 2026-12-13)
+El primer ciclo de cada mes añade un **recopilatorio de 60-90 min** ("para escuchar antes de dormir") sobre el tema más fuerte (hoy: "Todas las leyes de Maquiavelo…"). El primero se adelanta al próximo ciclo.
+- **Se monta como una producción nueva, con el estilo ilustrado** (exigencia del usuario: nada de las plantillas antiguas). No se pegan escenas ya renderizadas de los largos anteriores: esos usaban las plantillas repetidas.
+  1. `guion.json` con la narración de los largos anteriores del tema, reordenada y conectada: intro nueva de 60-90 s con gancho, transiciones nuevas entre leyes, capítulos por ley y cierre nuevo. Se vuelve a locutar entera.
+  2. `"estilo_visual"` igual al de la miniatura A, `"visuales"` en las escenas largas y `"seg_por_imagen": 8` (una ilustración cada ~8 s: ~600 imágenes en 80 min, unas 5 h en el PC; lo corre el piloto en segundo plano).
+  3. Mismo flujo que un largo: `script_dna.py plan` → `generar_imagenes.py` → hoja de contacto → render.
+- Miniatura y título propios (3 variantes A/B con `miniaturas_ia.py`, como cualquier largo). Va al hueco de largo del ciclo, sin quitar el largo nuevo de la semana siguiente.
 - Enlaza en la descripción y en la pantalla final a los largos originales. Avisa en el informe cuántas horas de visualización sumó a 7 y 28 días: es la palanca para las 4.000/8.000 h.
-- Evitar el "contenido reutilizado" de YouTube: aporta estructura nueva (orden, intro, conexiones entre leyes), nunca un pegado sin cambios.
+- Evitar el "contenido reutilizado" de YouTube: aporta estructura nueva (orden, intro, conexiones entre leyes), imágenes nuevas y voz nueva; nunca un pegado sin cambios.
 
 ## Comandos útiles
 - `python estado.py`: panel de pendientes (`canales/ESTADO.md`). Responde a "¿cómo va?" leyéndolo primero.

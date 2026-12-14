@@ -25,18 +25,6 @@ export const StoicVideo: React.FC<RemotionProductionProps> = (props) => {
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       <AmbientBackdrop palette={palette} accent="gold" />
 
-      {/* Optional Frame 0 Cover for 9:16 Shorts */}
-      {format === "9:16" && shortCoverPath ? (
-        <Sequence from={0} durationInFrames={2} name="ShortCoverFrame0">
-          <AbsoluteFill>
-            <Img
-              src={staticFile(shortCoverPath)}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </AbsoluteFill>
-        </Sequence>
-      ) : null}
-
       {/* Sequential Hybrid Scenes */}
       {scenes.map((scene) => (
         <Sequence
@@ -63,6 +51,18 @@ export const StoicVideo: React.FC<RemotionProductionProps> = (props) => {
 
       {/* Mastered -14 LUFS Audio Track (ElevenLabs/Edge Voice + Dark Music + SFX) */}
       <AudioLayer audioMasterPath={audioMasterPath} />
+      {/* Frame 0 cover for 9:16 Shorts: last child so it paints above scenes and captions */}
+      {format === "9:16" && shortCoverPath ? (
+        <Sequence from={0} durationInFrames={2} name="ShortCoverFrame0">
+          <AbsoluteFill>
+            <Img
+              src={staticFile(shortCoverPath)}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          </AbsoluteFill>
+        </Sequence>
+      ) : null}
+
     </AbsoluteFill>
   );
 };

@@ -27,6 +27,9 @@ ESTILOS = {
     "rojo": "Dramatic epic digital painting, intense red and orange light, glowing embers, high contrast, cinematic, "
             "painterly, full frame, no text, no letters.",
 }
+# Pergaminos, cartas y libros salían con letras inventadas (chino incluido, 2026-12-14): pedir la superficie en blanco
+ESCRITOS = ("scroll", "parchment", "letter", "book", "page", "sign", "map", "inscription", "document", "note", "manuscript", "tablet")
+SIN_ESCRITURA = "The surface is completely blank: no writing, no characters, no letters, no symbols."
 MAQUIAVELO = "Niccolò Machiavelli has short cropped dark hair, a clean-shaven narrow face, thin lips and a black Renaissance robe."
 TAMANOS = {"16:9": (1344, 768), "9:16": (768, 1344)}
 
@@ -102,7 +105,7 @@ def main():
         for v in range(1, a.variantes + 1):
             t0 = time.time()
             seed = a.seed + i * 100 + v
-            img = pipe(prompt=f"{vis}. {MAQUIAVELO if 'achiavel' in vis or 'Florentine' in vis else ''} {estilo}", width=w, height=h,
+            img = pipe(prompt=f"{vis}. {MAQUIAVELO if 'achiavel' in vis or 'Florentine' in vis else ''} {SIN_ESCRITURA if any(w in vis.lower() for w in ESCRITOS) else ''} {estilo}", width=w, height=h,
                        num_inference_steps=a.steps, guidance_scale=0.0,
                        generator=torch.Generator("cpu").manual_seed(seed)).images[0]
             ruta = os.path.join(cand, f"{eid}_{v}.png")

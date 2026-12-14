@@ -70,6 +70,10 @@ C:\Users\howar\sd-local\Scripts\python.exe generar_imagenes.py <carpeta>   # Z-I
 ```
 **Mirar** las imágenes en una hoja de contacto (ffmpeg `hstack`). Si una no encaja, cambiar su `arte`, o quitarlo y regenerar.
 
+**4b. Miniaturas (la pieza MÁS importante, exigencia del usuario) — antes del render**, para que el fotograma 0 de cada Short ya lleve su portada:
+escribir `largo/miniaturas_ia.json` (3 variantes del largo: `grabado`, `calido`, `rojo`, cada una con una idea distinta; y una `estatua` por Short) y ejecutar
+`C:\Users\howar\sd-local\Scripts\python.exe miniaturas_ia.py <carpeta>`. **Mirar** `largo/miniaturas_ia_hoja.jpg` junto a las top del nicho. Reglas y ejemplos en `references/estilo.md`. `director.py thumbs` ya no pisa las que salen de aquí.
+
 **5. Textos de las escenas de código.** `script_dna` corta el `headline` a media frase y los arquetipos traen textos en inglés. En `scene_plan.json`, escribir en español, con titulares de 2 a 5 palabras:
 - `headline` en todas;
 - `comparison` {leftTitle, rightTitle, leftItems, rightItems} en weak_vs_stoic_matrix;

@@ -18,7 +18,21 @@
 - **Zonas seguras de Shorts (1080x1920):** dejar libres la franja superior (y<200), la inferior (y>1440, donde van el título, el canal y el audio) y la columna derecha de botones (x>900, y>900). Para revisarlo, superponerlas con `drawbox` en un fotograma por escena; sobre fondo negro, a simple vista no se distinguen.
 - **Shorts:** la miniatura es el fotograma 0, con la zona segura en y=480.
 
-## Miniaturas del largo: la pieza que más clics decide (exigencia del usuario, 2026-12-02)
+## Miniaturas: estándar desde 2026-12-13 (`miniaturas_ia.py`, exigencia del usuario: "lo más importante es el thumbnail")
+Estudio del 2026-12-13: 519 videos del nicho (90 días) y 72 de canales con menos de 13 meses y más de 50K vistas. Mismo tema y gancho casi igual que nuestro "7 peticiones" (162 vistas) → "NUNCA accedas de inmediato…" de Schopenhauer Práctico (canal de 1.1K subs) hizo **207K**. La diferencia es la miniatura. Nuestras laterales con fondo negro quedan **retiradas**.
+- **Herramienta:** `largo/miniaturas_ia.json` + `C:\Users\howar\sd-local\Scripts\python.exe miniaturas_ia.py output/<carpeta>` (Z-Image local, ~30 s/imagen; `--solo-texto` recompone sin regenerar). Escribe `largo/ab_A|B|C.jpg` (A también como `largo_miniatura.jpg`), las portadas de Shorts en `shorts/<S>_miniatura.jpg` y `largo/miniaturas_ia_hoja.jpg` para **mirarlas**.
+- **Largo: 3 variantes, una por estilo, cada una con una idea distinta** (sospecha / calma / poder):
+  - `grabado`: sepia a pluma, Maquiavelo con sonrisa astuta y mano en la barbilla mirando a cámara, en una ESCENA (alguien le grita y lo señala). Texto oscuro arriba a la izquierda, la línea clave en rojo oscuro. Ref.: "ES UNA TRAMPA— NO ACEPTES" (207K).
+  - `calido`: foto cálida, hombre de 60+ años con el dedo en los labios en un estudio con libros. Serif negra enorme, la palabra clave en caja amarilla. Ref.: "NO HABLES DE TU VIDA" (477K). Habla al público de más de 45 años.
+  - `rojo`: pintura épica roja/naranja, Maquiavelo sereno con caras furiosas detrás. Impact blanco, la clave en naranja. Ref.: "DEJA DE SER BUENO…" (887K).
+- **Texto:** 2-4 palabras con una ORDEN o ADVERTENCIA hacia "tú" ("NO REACCIONES", "NO EXPLIQUES NADA", "EL QUE GRITA PIERDE"). Nunca una descripción ("TE CREEN DEMASIADO FÁCIL" falló). No repetir el título.
+- **Personaje:** mira a cámara con un gesto (sonrisa astuta, dedo en los labios, mano en la barbilla) y la imagen cuenta una escena. Maquiavelo: pelo corto oscuro, sin barba, rostro delgado, túnica negra.
+- **Shorts — estilo `estatua`:** estatua de mármol con vetas doradas del filósofo del Short (cara en el tercio superior), letras doradas: línea corta + PALABRA CLAVE enorme + cinta dorada. Texto entre y≈820 y 1440. Ref.: "APRENDE A CALLAR" (1.6M).
+- **Si el video ya tiene una A/B creada**, la API devuelve 403 al cambiar la miniatura: se cambia en Studio → A/B Testing → New test → Thumbnail only → subir las 3 → Set test → **Save**.
+- **Primer caso** (2026-12-13, aplicado a todo lo programado): largo "Cuando te falten el respeto" A grabado "TE ESTÁ PROBANDO— NO REACCIONES", B cálido "NO EXPLIQUES NADA", C rojo "EL QUE GRITA PIERDE"; y portadas estatua en los 8 Shorts programados.
+- La A/B sigue siendo obligatoria y la ganadora se registra en `aprendizaje`.
+
+## Miniaturas del largo: estándar anterior (hasta 2026-12-12, solo como historial)
 Estudio de las top del nicho (FrnvSaw9qSY 2.5M, yByI5qv30Sw 1.1M, vvh6RV-1wf0 1M, TJ8XmXuHL04 470K, dcRKRP7jKC0 284K). `crear_miniatura_lateral` lo aplica:
 - **Dos patrones ganadores (los dos son válidos; la A/B decide):**
   1. **Lateral** (top de la búsqueda en español): fondo negro, figura grande a un lado (rostro claro, luz dramática) que se funde en negro, y el texto al otro lado. Nunca fondo gris.

@@ -158,6 +158,7 @@ def verificar_miniaturas(yt, carpeta, pq, hecho, corregir=False, umbral=6.0):
     import glob, io, time, requests
     from PIL import Image
     from googleapiclient.http import MediaFileUpload
+    from googleapiclient.errors import HttpError
     mal, filas = [], []
     for k in [k for k in pq if k in hecho]:
         p, vid = pq[k], hecho[k].rsplit("/", 1)[1]
@@ -186,7 +187,11 @@ def verificar_miniaturas(yt, carpeta, pq, hecho, corregir=False, umbral=6.0):
             if dif < umbral or not corregir or intento == 2:
                 break
             print(f"  {k}: {motivo} -> vuelvo a subir la miniatura")
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(os.path.join(carpeta, p["miniatura"]))).execute()
+            try:
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(os.path.join(carpeta, p["miniatura"]))).execute()
+            except HttpError as e:  # con una prueba A/B activa la API da 403: se cambia en Studio (A/B Testing → New test)
+                motivo += f" | la API no deja cambiarla ({e.status_code}); si tiene A/B, cambiarla en Studio"
+                break
             time.sleep(20)  # YouTube tarda en servir la nueva
         ok = dif < umbral
         print(f"  {k} {vid}: {'OK' if ok else 'MAL'} ({motivo})")

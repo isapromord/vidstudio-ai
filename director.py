@@ -1440,12 +1440,21 @@ def cmd_thumbs(carpeta, pieza=None):
     guion = leer_guion(carpeta)
     colores = cargar_marca()["colors"]
     res = m["etapas"]["miniaturas"].get("piezas", {})
+    # las de miniaturas_ia.py (estándar desde 2026-12-13) mandan: no pisarlas con las del estilo antiguo
+    spec_ia = os.path.join(carpeta, "largo", "miniaturas_ia.json")
+    hechas_ia = set()
+    if os.path.exists(spec_ia):
+        for v in json.load(open(spec_ia, encoding="utf-8")).get("variantes", []):
+            hechas_ia.add(v.get("pieza") or ("largo" if v["id"] == "A" else None))
     for pid, fmt, datos in piezas(guion):
         if pieza not in (None, pid):
             continue
         mini = datos.get("miniatura", {})
         destino = os.path.join(carpeta, "largo" if pid == "largo" else "shorts")
         salida = os.path.join(destino, "largo_miniatura.jpg" if pid == "largo" else f"{pid}_miniatura.jpg")
+        if pid in hechas_ia and os.path.exists(salida):
+            res[pid] = {"archivo": os.path.relpath(salida, carpeta).replace(os.sep, "/"), "fondo": "miniaturas_ia"}
+            continue
         fondo = fondo_miniatura(carpeta, pid, datos)
         if mini.get("figura"):  # id de imagen (p. ej. "S1_01"): retrato con rostro claro y luz, no un busto oscuro
             fondo = os.path.join(carpeta, "imagenes", mini["figura"] + ".png")

@@ -63,6 +63,7 @@ Cada candidato lleva el ID del outlier en el que se inspira, su multiplicador y,
 - una sola `"prueba"` 80/20;
 - **gancho viral:** los primeros 3 s del largo y de cada Short abren con la amenaza o la promesa, sin introducción. El largo hace una "promesa de lista" (p. ej. "la ley 7 es la más peligrosa") que retenga hasta el final;
 - **cada Short termina** invitando al largo ("el análisis completo, en el video enlazado").
+- **Rotación entre videos** (`references/guion.md`, contra la desmonetización por contenido repetitivo): apertura, molde de título y estilo de miniatura distintos de los videos anteriores; campo `"aporte"` obligatorio.
 - **5 tipos de gancho** (detalle en `references/guion.md`): escribir 2-3 opciones de gancho de tipo distinto para el largo y elegir la de menor riesgo de abandono. En los 7 Shorts, repartir al menos 3 tipos y anotar el tipo en `"gancho_tipo"` de la primera escena de cada Short, para medirlo con los deslizados.
 - **Shorts en bucle:** la última frase enlaza con la primera, para que la repetición se sienta continua (más vistas por usuario).
 
